@@ -67,7 +67,7 @@ Die Farbe kehrt zurück, und Odran nennt die Spielfigur wieder beim Namen. Flug 
 - Versteckte Höhle hinter einem Wasserfall im Flüsterwald
 - Der Fischer im Moor fängt nach dem Endkampf endlich seinen Fisch
 
-## Orte und Stimmungsbilder (Referenzbilder von Simon)
+## Orte und Stimmungsbilder (Referenzbilder von Simon, siehe `docs/references/`)
 - Brunnwald: Kirschblüten, Holzbrücke über Koi-Teich, Pagode
 - Klippe mit Kirschbaum: Titelbildschirm / Aussichtspunkt
 - Flüsterwald: grüner Wald mit Bach, Lichtstrahlen, Wasserfälle
