@@ -1,0 +1,5 @@
+{
+  "odrans_klinge": { "name": "Odrans Klinge", "damage": 5 },
+  "silberklinge": { "name": "Silberklinge", "damage": 9 },
+  "reiterklinge": { "name": "Reiterklinge", "damage": 14 }
+}

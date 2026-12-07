@@ -77,5 +77,27 @@
     "ggggggggggggggppgggggggggggggggggggggggg",
     "ggggggggggggggppgggggggggggggggggggggggg",
     "gggggggggggggggppggggggggggggggggggggggg"
+  ],
+  "enemies": [
+    {
+      "type": "schemen",
+      "x": 20,
+      "z": 11
+    },
+    {
+      "type": "schemen",
+      "x": 23,
+      "z": 19
+    },
+    {
+      "type": "schemen",
+      "x": 10,
+      "z": 15
+    },
+    {
+      "type": "schemen",
+      "x": 28,
+      "z": 24
+    }
   ]
 }

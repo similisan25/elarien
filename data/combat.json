@@ -1,0 +1,10 @@
+{
+  "chargeTime": 1.2,
+  "attackDuration": 0.25,
+  "attackRange": 1.1,
+  "attackArcDegrees": 140,
+  "knockbackDistance": 1.2,
+  "dodge": { "duration": 0.3, "cooldown": 0.8, "speed": 9 },
+  "hurtInvulnerable": 0.6,
+  "playerKnockbackDistance": 0.6
+}

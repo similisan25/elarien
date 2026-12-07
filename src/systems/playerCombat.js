@@ -1,0 +1,87 @@
+import rules from '../../data/combat.json';
+
+const ARC_COS = Math.cos(((rules.attackArcDegrees / 2) * Math.PI) / 180);
+
+// The player's fighting state: attack charge, sword swings, dodge roll, getting hurt.
+// Damage = weapon damage x attack multiplier x charge (design.md, section 5).
+export function createPlayerCombat({ stats, weapon, effects, numbers, onDefeat }) {
+  const state = {
+    life: stats.life,
+    maxLife: stats.life,
+    charge: 1,
+    attackTimer: 0, // > 0 while swinging
+    dodgeTimer: 0, // > 0 while rolling (invulnerable)
+    dodgeCooldown: 0,
+    hurtTimer: 0, // > 0 after being hit (invulnerable, blinking)
+    dodgeDir: { x: 0, z: 1 },
+    knockback: { x: 0, z: 0 },
+  };
+
+  function update(dt) {
+    state.charge = Math.min(1, state.charge + dt / rules.chargeTime);
+    state.attackTimer = Math.max(0, state.attackTimer - dt);
+    state.dodgeTimer = Math.max(0, state.dodgeTimer - dt);
+    state.dodgeCooldown = Math.max(0, state.dodgeCooldown - dt);
+    state.hurtTimer = Math.max(0, state.hurtTimer - dt);
+    const damping = Math.exp(-10 * dt);
+    state.knockback.x *= damping;
+    state.knockback.z *= damping;
+  }
+
+  const busy = () => state.attackTimer > 0 || state.dodgeTimer > 0;
+
+  // Swing the sword towards (dirX, dirZ) and hit every enemy inside the arc.
+  function attack(position, dirX, dirZ, enemies) {
+    if (busy()) return false;
+    const charge = state.charge;
+    const full = charge >= 1;
+    state.charge = 0;
+    state.attackTimer = rules.attackDuration;
+    effects.slash(position, dirX, dirZ);
+
+    for (const enemy of enemies) {
+      if (!enemy.alive) continue;
+      const dx = enemy.position.x - position.x;
+      const dz = enemy.position.z - position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > rules.attackRange + enemy.radius) continue;
+      if (dist > 0.3 && (dx * dirX + dz * dirZ) / dist < ARC_COS) continue;
+      const damage = Math.max(1, Math.round(weapon.damage * stats.attack * charge));
+      enemy.hit(damage, full ? { x: dirX, z: dirZ } : null);
+      numbers.show(enemy.position, damage, full ? 'full' : 'normal');
+    }
+    return true;
+  }
+
+  function dodge(dirX, dirZ) {
+    if (busy() || state.dodgeCooldown > 0) return false;
+    state.dodgeTimer = rules.dodge.duration;
+    state.dodgeCooldown = rules.dodge.duration + rules.dodge.cooldown;
+    state.dodgeDir = { x: dirX, z: dirZ };
+    return true;
+  }
+
+  const invulnerable = () => state.dodgeTimer > 0 || state.hurtTimer > 0 || state.life <= 0;
+
+  // Called by enemies. Returns true if the hit landed.
+  function takeDamage(amount, position, fromPosition) {
+    if (invulnerable()) return false;
+    state.life = Math.max(0, state.life - amount);
+    state.hurtTimer = rules.hurtInvulnerable;
+    numbers.show(position, amount, 'hurt');
+    const dx = position.x - fromPosition.x;
+    const dz = position.z - fromPosition.z;
+    const len = Math.hypot(dx, dz) || 1;
+    const push = rules.playerKnockbackDistance * 10; // velocity that adds up to about this distance
+    state.knockback = { x: (dx / len) * push, z: (dz / len) * push };
+    if (state.life === 0) onDefeat();
+    return true;
+  }
+
+  function reset() {
+    Object.assign(state, { life: state.maxLife, charge: 1, attackTimer: 0, dodgeTimer: 0, hurtTimer: 0 });
+    state.knockback = { x: 0, z: 0 };
+  }
+
+  return { state, update, attack, dodge, takeDamage, invulnerable, busy, reset, dodgeSpeed: rules.dodge.speed };
+}

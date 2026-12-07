@@ -1,30 +1,28 @@
 import { loadPixelTexture } from '../world/tileset.js';
 
-// Ninja Adventure character sheets: 4 columns (down, up, left, right), 7 rows.
-// Rows 0-3 are the walk cycle; row 0 is also the standing pose.
+// Ninja Adventure sheets: 4 columns (down, up, left, right).
+// Characters have 7 rows (0-3 walk, 4 attack, 5 jump), monsters 4 rows (walk).
 const COLUMNS = 4;
-const ROWS = 7;
 const DIRECTION_COLUMN = { down: 0, up: 1, left: 2, right: 3 };
 const WALK_ROWS = [0, 1, 2, 3];
+const POSE_ROW = { attack: 4, dodge: 5 };
 const WALK_FPS = 8;
 
 // Shows one frame of a sprite sheet on a texture and plays the walk animation.
-export function createSpriteAnimator(sheetUrl) {
+export function createSpriteAnimator(sheetUrl, rows = 7) {
   const texture = loadPixelTexture(sheetUrl);
-  texture.repeat.set(1 / COLUMNS, 1 / ROWS);
+  texture.repeat.set(1 / COLUMNS, 1 / rows);
 
   let direction = 'down';
-  let walking = false;
+  let pose = 'idle'; // idle, walk, attack, dodge
   let frameTime = 0;
 
-  function showFrame(column, row) {
-    texture.offset.set(column / COLUMNS, 1 - (row + 1) / ROWS);
-  }
-
   function update(dt) {
-    frameTime = walking ? frameTime + dt : 0;
-    const row = walking ? WALK_ROWS[Math.floor(frameTime * WALK_FPS) % WALK_ROWS.length] : 0;
-    showFrame(DIRECTION_COLUMN[direction], row);
+    frameTime = pose === 'walk' ? frameTime + dt : 0;
+    let row = 0;
+    if (pose === 'walk') row = WALK_ROWS[Math.floor(frameTime * WALK_FPS) % WALK_ROWS.length];
+    else if (POSE_ROW[pose] !== undefined && POSE_ROW[pose] < rows) row = POSE_ROW[pose];
+    texture.offset.set(DIRECTION_COLUMN[direction] / COLUMNS, 1 - (row + 1) / rows);
   }
 
   return {
@@ -33,8 +31,14 @@ export function createSpriteAnimator(sheetUrl) {
     setDirection(dir) {
       direction = dir;
     },
-    setWalking(value) {
-      walking = value;
+    setPose(value) {
+      pose = value;
     },
   };
+}
+
+// Picks one of the four sprite directions for a movement or aim vector.
+export function directionFromVector(x, z) {
+  if (Math.abs(x) > Math.abs(z)) return x > 0 ? 'right' : 'left';
+  return z > 0 ? 'down' : 'up';
 }

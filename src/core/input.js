@@ -1,12 +1,28 @@
-// Remembers which keys are currently held down (by physical key code, e.g. 'KeyW').
+// Keyboard state: which keys are held, and which were pressed this frame.
+// Keys are physical key codes, e.g. 'KeyW' or 'Space'.
 const held = new Set();
+const pressed = new Set();
 
-window.addEventListener('keydown', (e) => held.add(e.code));
+window.addEventListener('keydown', (e) => {
+  if (!e.repeat) pressed.add(e.code);
+  held.add(e.code);
+  if (e.code === 'Space') e.preventDefault();
+});
 window.addEventListener('keyup', (e) => held.delete(e.code));
 window.addEventListener('blur', () => held.clear());
 
 export function isDown(code) {
   return held.has(code);
+}
+
+// True only in the frame in which the key went down.
+export function wasPressed(code) {
+  return pressed.has(code);
+}
+
+// Call once at the end of every frame.
+export function endInputFrame() {
+  pressed.clear();
 }
 
 // Movement direction from WASD as { x, z }, length 1 (or 0 when no key is held).
