@@ -297,7 +297,9 @@
 .item-window { width: 560px; display: flex; flex-direction: column; gap: 8px; }
 .item-window-top { display: flex; align-items: center; justify-content: space-between; }
 .item-window-title { margin: 0; font-size: 32px; font-weight: normal; color: #3a1d10; }
-.item-window-silver { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.item-window-silver { display: flex; align-items: center; gap: 8px; font-size: 22px; margin-left: auto; }
+.item-window-close { font-size: 20px; padding: 0 8px; margin-left: 16px; line-height: 1.2; }
+.item-window-close:hover { border-image-source: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/button_hover.png'); color: #fff; }
 .coin-icon {
   /* first frame of the 4-frame coin strip, 3x enlarged */
   width: 30px;
