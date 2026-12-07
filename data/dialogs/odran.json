@@ -1,63 +1,123 @@
 [
   {
-    "id": "odran_bericht",
-    "speaker": "Meister Odran",
-    "condition": { "flag": ["quest_ruine", "chest_test_truhe_wald"], "notFlag": "ruine_berichtet" },
-    "lines": [
-      { "text": "Du warst im Testwald und hast die Truhe gefunden? Gut gemacht." },
-      { "text": "Warte. Hörst du das?", "cutscene": "odran_liedstein" },
-      { "text": "Danke für deinen Bericht. Ruh dich am Liedstein aus, wenn du müde bist.", "setFlag": "ruine_berichtet" }
-    ]
-  },
-  {
     "id": "odran_fest",
     "speaker": "Meister Odran",
     "lines": [
-      { "text": "Ah, da bist du ja! Das Laternenfest beginnt bald." },
-      { "text": "Ana, könntest du mir einen Gefallen tun? Deine heilenden Hände sind heute Abend gefragt.", "only": "ana" },
-      { "text": "Simon, könntest du mir einen Gefallen tun? In der Schmiede wartet heute niemand auf dich.", "only": "simon" },
       {
-        "text": "In der alten Brunnenruine summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort unten.",
+        "text": "Ah, da bist du ja! Heute Abend ist das Laternenfest. Siehst du, wie alles leuchtet?"
+      },
+      {
+        "text": "Ana, deine heilenden Hände sind heute gefragt. Aber zuerst brauche ich dich für etwas anderes.",
+        "only": "ana"
+      },
+      {
+        "text": "Simon, die Schmiede bleibt heute kalt. Da hast du doch sicher Zeit für einen alten Mann.",
+        "only": "simon"
+      },
+      {
+        "text": "In der alten Brunnenruine im Westen summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort.",
         "choices": [
-          { "text": "Ich sehe nach.", "startQuest": "ruine", "give": { "item": "heilelixier", "count": 2 } },
-          { "text": "Später.", "next": "odran_spaeter" }
+          {
+            "text": "Ich sehe nach.",
+            "setFlag": "odran_auftrag",
+            "give": {
+              "item": "heilelixier",
+              "count": 2
+            }
+          },
+          {
+            "text": "Später.",
+            "next": "odran_spaeter"
+          }
         ]
       },
-      { "text": "Danke. Nimm diese zwei Heilelixiere mit. Und sei vorsichtig: Die Schatten werden länger, seit der Nebel näher kommt." }
+      {
+        "text": "Danke. Nimm diese zwei Heilelixiere mit. Mit I öffnest du deine Tasche."
+      },
+      {
+        "text": "Und sei vorsichtig. Die Schatten werden länger, seit der Nebel näher kommt."
+      }
     ]
   },
   {
     "id": "odran_spaeter",
     "speaker": "Meister Odran",
     "lines": [
-      { "text": "Natürlich, natürlich. Geniess zuerst das Fest." },
-      { "text": "Aber vergiss das Summen nicht. Manche Lieder warten nicht ewig." }
-    ]
-  },
-  {
-    "id": "odran_danach",
-    "speaker": "Meister Odran",
-    "condition": { "flag": "quest_ruine" },
-    "lines": [
-      { "text": "Die Brunnenruine liegt hinter dem Hügel im Westen." },
       {
-        "text": "Nimm dich vor den Schemen in Acht. Sie fürchten das Licht.",
-        "choices": [
-          { "text": "Bringst du mir Zauber bei?", "condition": { "notFlag": "test_zauber" }, "next": "odran_zauber_test" },
-          { "text": "Ich gehe jetzt." }
-        ]
+        "text": "Natürlich, natürlich. Geniess zuerst das Fest."
+      },
+      {
+        "text": "Aber vergiss das Summen nicht. Manche Lieder warten nicht ewig."
       }
     ]
   },
   {
-    "id": "odran_zauber_test",
+    "id": "odran_unterwegs",
     "speaker": "Meister Odran",
+    "condition": {
+      "flag": "odran_auftrag",
+      "notFlag": "steinei_gefunden"
+    },
     "lines": [
-      { "text": "Nur fürs Übungsgelände. Im richtigen Abenteuer lernst du sie später unterwegs." },
-      { "text": "Licht: Eine Kugel, die Schemen verbrennt.", "giveSpell": "licht" },
-      { "text": "Heilung: Sie schliesst deine Wunden.", "giveSpell": "heilung" },
-      { "text": "Windstoss: Er stösst Gegner von dir weg.", "giveSpell": "windstoss", "setFlag": "test_zauber" },
-      { "text": "Mit I wählst du den Zauber, mit der rechten Maustaste wirkst du ihn. Mana kommt nicht von selbst zurück." }
+      {
+        "text": "Die Brunnenruine liegt am Ende der Strasse im Westen."
+      },
+      {
+        "text": "Wenn du müde bist, ruh dich hier am Liedstein aus. Er hält fest, wie weit du gekommen bist."
+      }
+    ]
+  },
+  {
+    "id": "odran_ei",
+    "speaker": "Meister Odran",
+    "condition": {
+      "flag": "steinei_gefunden",
+      "notFlag": "prolog_nacht"
+    },
+    "lines": [
+      {
+        "text": "Du bist zurück! Was hast du denn da?"
+      },
+      {
+        "text": "Ein Ei … aus Stein. Und es summt, wie ein Lied ganz tief unten."
+      },
+      {
+        "text": "Bei den alten Liedern. Das ist ein Drachenei! Seit hundert Jahren hat niemand mehr eines gesehen."
+      },
+      {
+        "text": "Pass gut darauf auf. Es …",
+        "cutscene": "nacht_beginnt"
+      }
+    ]
+  },
+  {
+    "id": "odran_vergessen",
+    "speaker": "Odran",
+    "condition": {
+      "flag": "prolog_morgen"
+    },
+    "lines": [
+      {
+        "text": "Entschuldige, kennen wir uns? Ich vergesse in letzter Zeit so viel."
+      },
+      {
+        "text": "Der Reiterturm? Der liegt weit im Osten, hinter dem Flüsterwald."
+      },
+      {
+        "text": "Komisch. Bei dem Wort wird mir ganz warm ums Herz. Ich weiss nur nicht, warum."
+      }
+    ]
+  },
+  {
+    "id": "odran_nacht",
+    "speaker": "Meister Odran",
+    "condition": {
+      "flag": "nacht_laeuft"
+    },
+    "lines": [
+      {
+        "text": "Wehr dich gegen die Schemen! Ich halte den Nebel hier auf, solange ich kann."
+      }
     ]
   }
 ]

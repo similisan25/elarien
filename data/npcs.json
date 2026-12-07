@@ -2,16 +2,44 @@
   "odran": {
     "name": "Meister Odran",
     "sprite": "Master",
-    "dialogs": ["odran_bericht", "odran_danach", "odran_fest"]
+    "dialogs": [
+      "odran_vergessen",
+      "odran_nacht",
+      "odran_ei",
+      "odran_unterwegs",
+      "odran_fest"
+    ]
   },
   "mira": {
     "name": "Mira",
     "sprite": "Villager3",
-    "dialogs": ["mira_laternen_fertig", "mira_laternen"]
+    "dialogs": [
+      "mira_morgen",
+      "mira_laternen_fertig",
+      "mira_laternen"
+    ]
   },
   "haendlerin": {
     "name": "Händlerin",
     "sprite": "Villager4",
-    "dialogs": ["haendlerin_gruss"]
+    "dialogs": [
+      "haendlerin_gruss"
+    ]
+  },
+  "waldhueter": {
+    "name": "Waldhüter",
+    "sprite": "Hunter",
+    "dialogs": [
+      "waldhueter_danach",
+      "waldhueter_weg",
+      "waldhueter_gruss"
+    ]
+  },
+  "fipp": {
+    "name": "Fipp",
+    "sprite": "Spirit",
+    "dialogs": [
+      "fipp_glas"
+    ]
   }
 }

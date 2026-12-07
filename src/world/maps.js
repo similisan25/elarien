@@ -9,7 +9,7 @@ for (const [path, json] of Object.entries(files)) {
   maps[id] = json;
 }
 
-export const FIRST_MAP = 'test-terrain'; // where a new game begins
+export const FIRST_MAP = 'brunnwald'; // where a new game begins
 
 export const hasMap = (id) => id in maps;
 

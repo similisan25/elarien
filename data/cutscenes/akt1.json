@@ -1,0 +1,61 @@
+[
+  {
+    "id": "wald_ankunft",
+    "steps": [
+      { "wait": 0.4 },
+      { "say": "Der Flüsterwald. Hier ist es so still …", "who": "hero" },
+      { "camera": [11, 5], "time": 1.6 },
+      { "say": "Hallo? HALLO! Ist da jemand? Ich stecke fest!", "who": "fipp" },
+      { "camera": "hero", "time": 0.8 },
+      { "say": "Da ruft jemand um Hilfe. Oben im Norden!", "who": "hero" },
+      { "setFlag": "fluesterwald_betreten" }
+    ]
+  },
+  {
+    "id": "fipp_befreien",
+    "steps": [
+      { "say": "Halt still. Ich mach den Deckel auf.", "who": "hero" },
+      { "wait": 0.3 },
+      { "setFlag": "fipp_befreit" },
+      { "wait": 0.6 },
+      { "look": "hero", "at": "fipp" },
+      { "say": "Frei! Endlich frei! Ich bin Fipp, Windgeist erster Klasse. Na ja. Zweiter.", "who": "fipp" },
+      { "say": "Die Schemen haben mich eingefangen. Sie mögen es nicht, wenn jemand pfeift.", "who": "fipp" },
+      { "say": "Ich bin Ana. Ich bringe ein Ei zum Reiterturm.", "who": "hero", "only": "ana" },
+      { "say": "Ich bin Simon. Ich bringe ein Ei zum Reiterturm.", "who": "hero", "only": "simon" },
+      { "say": "Ein Ei? Zum Reiterturm? Klingt gefährlich. Ich komme mit!", "who": "fipp" },
+      { "say": "Kleiner Tipp: Mit der Leertaste machst du eine Rolle. Hat mir keiner gesagt, bevor ich ins Glas gefallen bin.", "who": "fipp" },
+      { "say": "Und du da vor dem Bildschirm: Ja, genau du. Hallo!", "who": "fipp" }
+    ]
+  },
+  {
+    "id": "golem_intro",
+    "steps": [
+      { "camera": [13, 9], "time": 1.6 },
+      { "say": "Oh. Oh nein. Das ist der Moosgolem.", "who": "fipp" },
+      { "say": "Er ist … grösser als auf den Bildern.", "who": "fipp" },
+      { "say": "Er bewacht den Liedstein. Und er schläft.", "who": "hero" },
+      { "say": "Tipp: Haut er auf den Boden, rollst du mit der Leertaste über die Welle. Leuchtet sein Kopf: draufhauen!", "who": "fipp" },
+      { "camera": "hero", "time": 0.8 },
+      { "music": "bosskampf" },
+      { "setFlag": "golem_gesehen" }
+    ]
+  },
+  {
+    "id": "liedstein_befreit",
+    "steps": [
+      { "wait": 1.2 },
+      { "say": "Er ist … einfach zerbröselt. Ich hab ihn ganz allein … äh, WIR haben ihn besiegt!", "who": "fipp" },
+      { "setFlag": "liedstein1_befreit" },
+      { "reloadArea": [13, 7] },
+      { "music": "mystisch" },
+      { "camera": [13, 3], "time": 1.6 },
+      { "say": "Der Liedstein! Er singt wieder.", "who": "hero" },
+      { "giveSpell": "licht" },
+      { "say": "Und du kannst jetzt Licht! Damit vertreibst du Schemen und Nebelfalter.", "who": "fipp" },
+      { "say": "Mit I auswählen, mit der rechten Maustaste wirken. Und hörst du? Der ganze Wald klingt anders.", "who": "fipp" },
+      { "camera": "hero", "time": 0.8 },
+      { "music": "area" }
+    ]
+  }
+]

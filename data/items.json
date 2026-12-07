@@ -3,20 +3,26 @@
     "name": "Heilelixier",
     "description": "Ein roter Trank. Heilt 50 Leben.",
     "icon": "Potion/LifePot.png",
-    "use": { "heal": 50 },
+    "use": {
+      "heal": 50
+    },
     "price": 20
   },
   "grosses_elixier": {
     "name": "Grosses Elixier",
     "description": "Selten und kostbar. Heilt alle Leben.",
     "icon": "Potion/Heart.png",
-    "use": { "heal": "full" }
+    "use": {
+      "heal": "full"
+    }
   },
   "mana_tropfen": {
     "name": "Mana-Tropfen",
     "description": "Schimmert blau. Gibt 15 Mana zurück.",
     "icon": "Potion/WaterPot.png",
-    "use": { "mana": 15 },
+    "use": {
+      "mana": 15
+    },
     "price": 30
   },
   "kirschbluetenblatt": {
@@ -39,5 +45,10 @@
     "name": "Drachenstatue",
     "description": "Eine kleine Figur aus Stein. Es gibt fünf davon.",
     "icon": "Resource/GemPurple.png"
+  },
+  "steinei": {
+    "name": "Summendes Steinei",
+    "description": "Ein Ei aus Stein. Es summt leise, und manchmal wird es warm.",
+    "icon": "Food/SeedLargeWhite.png"
   }
 }

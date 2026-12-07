@@ -2,7 +2,7 @@
 // (e.g. "Potion/LifePot.png"), so data files can name them.
 const files = import.meta.glob(
   [
-    '../../assets/ninja-adventure/Items/{Potion,Treasure,Object,Resource,Other}/*.png',
+    '../../assets/ninja-adventure/Items/{Potion,Treasure,Object,Resource,Other,Food}/*.png',
     '../../assets/ninja-adventure/Items/WeaponCharacter/*/Sprite.png',
   ],
   { eager: true, import: 'default', query: '?url' },

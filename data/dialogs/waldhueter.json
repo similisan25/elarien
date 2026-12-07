@@ -1,0 +1,42 @@
+[
+  {
+    "id": "waldhueter_frueh",
+    "speaker": "Waldhüter",
+    "lines": [
+      { "text": "Ein Wanderer? In diesen Zeiten?" },
+      { "text": "Hörst du das Rufen oben im Nordwesten? Da steckt jemand in Schwierigkeiten. Sieh lieber zuerst dort nach." }
+    ]
+  },
+  {
+    "id": "waldhueter_gruss",
+    "speaker": "Waldhüter",
+    "condition": { "flag": "fipp_befreit", "notFlag": "waldhueter_getroffen" },
+    "lines": [
+      { "text": "Du hast den kleinen Windgeist befreit? Dann bist du mutiger, als du aussiehst." },
+      { "text": "Ich hüte diesen Wald. Hinter den Dornen im Osten liegt der Waldschrein. Dort steht ein Liedstein." },
+      { "text": "Der Nebel hat ihn umklammert. Und sein alter Wächter, der Moosgolem, ist ganz verdorben." },
+      { "text": "Du trägst die Tasche einer Heilerin. Dann lernst du das hier im Nu.", "only": "ana" },
+      { "text": "Du hast die Hände eines Schmieds. Aber auch ein Schmied braucht manchmal Heilung.", "only": "simon" },
+      { "text": "Heilung: Sie schliesst deine Wunden. Wähle sie mit I und wirke sie mit der rechten Maustaste.", "giveSpell": "heilung" },
+      { "text": "Ich schlage dir einen Pfad durch die Dornen. Möge der Wald dich schützen.", "setFlag": "waldhueter_getroffen" }
+    ]
+  },
+  {
+    "id": "waldhueter_weg",
+    "speaker": "Waldhüter",
+    "condition": { "flag": "waldhueter_getroffen", "notFlag": "liedstein1_befreit" },
+    "lines": [
+      { "text": "Der Schrein liegt gleich im Osten." },
+      { "text": "Wenn der Golem auf den Boden schlägt, rollt eine Welle los. Weich ihr aus, und schlag zu, solange er leuchtet." }
+    ]
+  },
+  {
+    "id": "waldhueter_danach",
+    "speaker": "Waldhüter",
+    "condition": { "flag": "liedstein1_befreit" },
+    "lines": [
+      { "text": "Hörst du das? Der Wald singt wieder. Hab Dank." },
+      { "text": "Der Weg ins Nebelmoor im Süden ist noch voller Nebel. Ruh dich aus, bevor du weiterziehst." }
+    ]
+  }
+]

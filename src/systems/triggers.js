@@ -21,9 +21,11 @@ export function createTriggers(map) {
           inside.delete(trigger);
           continue;
         }
-        if (inside.has(trigger)) continue;
+        if (inside.has(trigger) || fired) continue;
+        // Not ready yet: checked again next frame, so it can fire while the hero stands inside
+        // (e.g. right after a boss falls).
+        if (!conditionMet(trigger, player.characterId)) continue;
         inside.add(trigger);
-        if (fired || !conditionMet(trigger, player.characterId)) continue;
         asList(trigger.setFlag).forEach(setFlag);
         fired = trigger;
       }

@@ -15,10 +15,112 @@
     "xp": 3,
     "loot": {
       "silverChance": 0.7,
-      "silver": [1, 4],
+      "silver": [
+        1,
+        4
+      ],
       "items": [
-        { "item": "heilelixier", "chance": 0.1 },
-        { "item": "mana_tropfen", "chance": 0.06 }
+        {
+          "item": "heilelixier",
+          "chance": 0.1
+        },
+        {
+          "item": "mana_tropfen",
+          "chance": 0.06
+        }
+      ]
+    }
+  },
+  "pilzling": {
+    "name": "Pilzling",
+    "sprite": "Mushroom",
+    "sheet": "mushroom.png",
+    "behavior": "hop",
+    "life": 16,
+    "damage": 7,
+    "speed": 1.4,
+    "detectRange": 5,
+    "attackRange": 0.7,
+    "retreatTime": 1.0,
+    "roamRadius": 2.5,
+    "respawnTime": 12,
+    "lungeSpeed": 5.5,
+    "lungeRange": 2.4,
+    "xp": 5,
+    "loot": {
+      "silverChance": 0.6,
+      "silver": [
+        2,
+        5
+      ],
+      "items": [
+        {
+          "item": "heilelixier",
+          "chance": 0.12
+        }
+      ]
+    }
+  },
+  "nebelfalter": {
+    "name": "Nebelfalter",
+    "sprite": "Butterfly",
+    "behavior": "flutter",
+    "tint": "#c4c8f0",
+    "opacity": 0.65,
+    "fearsLight": true,
+    "life": 10,
+    "damage": 5,
+    "speed": 2.0,
+    "detectRange": 6,
+    "attackRange": 0.7,
+    "retreatTime": 0.9,
+    "roamRadius": 3,
+    "respawnTime": 12,
+    "xp": 4,
+    "loot": {
+      "silverChance": 0.5,
+      "silver": [
+        1,
+        4
+      ],
+      "items": [
+        {
+          "item": "mana_tropfen",
+          "chance": 0.12
+        }
+      ]
+    }
+  },
+  "moosgolem": {
+    "name": "Moosgolem",
+    "boss": "mossGolem",
+    "tint": "#d8ecc0",
+    "size": 2.6,
+    "life": 120,
+    "armor": 0.25,
+    "damage": 8,
+    "wakeRange": 6,
+    "slamRange": 2.6,
+    "speed": 1.0,
+    "windupTime": 0.9,
+    "weakTime": 1.8,
+    "restTime": 1.3,
+    "waveSpeed": 5,
+    "waveRange": 6.5,
+    "waveDamage": 12,
+    "summons": "pilzling",
+    "xp": 40,
+    "loot": {
+      "silverChance": 1,
+      "silver": [
+        30,
+        40
+      ],
+      "items": [
+        {
+          "item": "grosses_elixier",
+          "chance": 1
+        }
       ]
     }
   }

@@ -1,5 +1,27 @@
 {
-  "odrans_klinge": { "name": "Odrans Klinge", "damage": 5, "icon": "WeaponCharacter/Sword/Sprite.png", "description": "Das Übungsschwert von Meister Odran." },
-  "silberklinge": { "name": "Silberklinge", "damage": 9, "icon": "WeaponCharacter/Katana/Sprite.png", "description": "Leicht und scharf.", "price": 150 },
-  "reiterklinge": { "name": "Reiterklinge", "damage": 14, "icon": "WeaponCharacter/BigSword/Sprite.png", "description": "Die Klinge der alten Drachenreiter." }
+  "holzstock": {
+    "name": "Holzstock",
+    "damage": 3,
+    "icon": "WeaponCharacter/Stick/Sprite.png",
+    "description": "Ein kräftiger Ast. Besser als nichts."
+  },
+  "odrans_klinge": {
+    "name": "Odrans Klinge",
+    "damage": 5,
+    "icon": "WeaponCharacter/Sword/Sprite.png",
+    "description": "Das alte Schwert von Meister Odran."
+  },
+  "silberklinge": {
+    "name": "Silberklinge",
+    "damage": 9,
+    "icon": "WeaponCharacter/Katana/Sprite.png",
+    "description": "Leicht und scharf.",
+    "price": 150
+  },
+  "reiterklinge": {
+    "name": "Reiterklinge",
+    "damage": 14,
+    "icon": "WeaponCharacter/BigSword/Sprite.png",
+    "description": "Die Klinge der alten Drachenreiter."
+  }
 }

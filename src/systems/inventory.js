@@ -7,7 +7,7 @@ export const MAX_STACK = 9; // at most 9 of each item (design.md, section 7)
 // saved: what toJSON() returned earlier (from a saved game), or nothing for a new bag.
 export function createInventory(saved = null) {
   const counts = { ...(saved?.counts ?? {}) }; // item id -> count
-  const ownedWeapons = [...(saved?.weapons ?? ['odrans_klinge'])];
+  const ownedWeapons = [...(saved?.weapons ?? ['holzstock'])];
   let equipped = saved?.equipped ?? ownedWeapons[0];
   let silver = saved?.silver ?? 0;
   const listeners = [];

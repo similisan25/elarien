@@ -1,30 +1,100 @@
 {
   "music": {
     "titel": "Musics/38 - Intro.ogg",
-    "testgelaende": "Musics/33 - Calm Village.ogg",
-    "testwald": "Musics/37 - Dark Forest.ogg",
-    "mystisch": "Musics/13 - Mystical.ogg"
+    "dorf": "Musics/4 - Village.ogg",
+    "spannung": "Musics/28 - Tension.ogg",
+    "ruine": "Musics/30 - Ruins.ogg",
+    "wald": "Musics/35 - Adventure.ogg",
+    "schrein": "Musics/12 - Temple.ogg",
+    "bosskampf": "Musics/17 - Fight.ogg",
+    "mystisch": "Musics/13 - Mystical.ogg",
+    "traurig": "Musics/7 - Sad Theme.ogg",
+    "wald_frei": "Musics/11 - Clearing.ogg"
   },
   "sounds": {
-    "swing": { "file": "Sounds/Whoosh & Slash/Slash.wav", "volume": 0.6 },
-    "hit": { "file": "Sounds/Hit & Impact/Hit1.wav", "volume": 0.8 },
-    "hurt": { "file": "Sounds/Hit & Impact/Impact.wav", "volume": 0.9 },
-    "dodge": { "file": "Sounds/Whoosh & Slash/Whoosh.wav", "volume": 0.5 },
-    "enemyDefeated": { "file": "Sounds/Magic & Skill/Magic2.wav", "volume": 0.6 },
-    "cast": { "file": "Sounds/Magic & Skill/Magic1.wav", "volume": 0.6 },
-    "heal": { "file": "Sounds/Magic & Skill/Heal.wav", "volume": 0.7 },
-    "gust": { "file": "Sounds/Whoosh & Slash/Whoosh2.wav", "volume": 0.7 },
-    "noMana": { "file": "Sounds/Menu/Cancel2.wav", "volume": 0.5 },
-    "chest": { "file": "Sounds/Bonus/Bonus2.wav", "volume": 0.8 },
-    "pickup": { "file": "Sounds/Bonus/Coin.wav", "volume": 0.5 },
-    "useItem": { "file": "Sounds/Bonus/PowerUp1.wav", "volume": 0.6 },
-    "levelUp": { "file": "Jingles/LevelUp1.wav", "volume": 0.8 },
-    "save": { "file": "Jingles/Success1.wav", "volume": 0.8 },
-    "quest": { "file": "Jingles/Success2.wav", "volume": 0.7 },
-    "defeat": { "file": "Jingles/GameOver4.wav", "volume": 0.8 },
-    "type": { "file": "Sounds/Voice/Voice4.wav", "volume": 0.25 },
-    "menuMove": { "file": "Sounds/Menu/Move1.wav", "volume": 0.5 },
-    "menuOk": { "file": "Sounds/Menu/Accept5.wav", "volume": 0.6 },
-    "menuBack": { "file": "Sounds/Menu/Cancel2.wav", "volume": 0.5 }
+    "swing": {
+      "file": "Sounds/Whoosh & Slash/Slash.wav",
+      "volume": 0.6
+    },
+    "hit": {
+      "file": "Sounds/Hit & Impact/Hit1.wav",
+      "volume": 0.8
+    },
+    "hurt": {
+      "file": "Sounds/Hit & Impact/Impact.wav",
+      "volume": 0.9
+    },
+    "dodge": {
+      "file": "Sounds/Whoosh & Slash/Whoosh.wav",
+      "volume": 0.5
+    },
+    "enemyDefeated": {
+      "file": "Sounds/Magic & Skill/Magic2.wav",
+      "volume": 0.6
+    },
+    "cast": {
+      "file": "Sounds/Magic & Skill/Magic1.wav",
+      "volume": 0.6
+    },
+    "heal": {
+      "file": "Sounds/Magic & Skill/Heal.wav",
+      "volume": 0.7
+    },
+    "gust": {
+      "file": "Sounds/Whoosh & Slash/Whoosh2.wav",
+      "volume": 0.7
+    },
+    "noMana": {
+      "file": "Sounds/Menu/Cancel2.wav",
+      "volume": 0.5
+    },
+    "chest": {
+      "file": "Sounds/Bonus/Bonus2.wav",
+      "volume": 0.8
+    },
+    "pickup": {
+      "file": "Sounds/Bonus/Coin.wav",
+      "volume": 0.5
+    },
+    "useItem": {
+      "file": "Sounds/Bonus/PowerUp1.wav",
+      "volume": 0.6
+    },
+    "levelUp": {
+      "file": "Jingles/LevelUp1.wav",
+      "volume": 0.8
+    },
+    "save": {
+      "file": "Jingles/Success1.wav",
+      "volume": 0.8
+    },
+    "quest": {
+      "file": "Jingles/Success2.wav",
+      "volume": 0.7
+    },
+    "defeat": {
+      "file": "Jingles/GameOver4.wav",
+      "volume": 0.8
+    },
+    "type": {
+      "file": "Sounds/Voice/Voice4.wav",
+      "volume": 0.25
+    },
+    "menuMove": {
+      "file": "Sounds/Menu/Move1.wav",
+      "volume": 0.5
+    },
+    "menuOk": {
+      "file": "Sounds/Menu/Accept5.wav",
+      "volume": 0.6
+    },
+    "menuBack": {
+      "file": "Sounds/Menu/Cancel2.wav",
+      "volume": 0.5
+    },
+    "slam": {
+      "file": "Sounds/Elemental/Explosion2.wav",
+      "volume": 0.8
+    }
   }
 }

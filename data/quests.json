@@ -1,11 +1,50 @@
 {
-  "ruine": {
-    "title": "Das Summen (Test)",
+  "prolog": {
+    "title": "Das Lichterfest",
     "steps": [
-      { "text": "Folge dem Weg nach Osten in den Testwald.", "doneWhen": "testwald_betreten" },
-      { "text": "Öffne die Truhe im Testwald.", "doneWhen": "chest_test_truhe_wald" },
-      { "text": "Erzähl Meister Odran, was du gefunden hast.", "doneWhen": "ruine_berichtet" }
+      {
+        "text": "Sprich mit Meister Odran beim Liedstein.",
+        "doneWhen": "odran_auftrag"
+      },
+      {
+        "text": "Sieh in der Brunnenruine im Westen nach, was dort summt.",
+        "doneWhen": "steinei_gefunden"
+      },
+      {
+        "text": "Bring den Fund zu Meister Odran.",
+        "doneWhen": "prolog_nacht"
+      },
+      {
+        "text": "Wehr dich gegen die Schemen!",
+        "doneWhen": "besiegt_nachtschemen"
+      },
+      {
+        "text": "Überstehe die Nacht.",
+        "doneWhen": "prolog_morgen"
+      }
     ],
-    "doneText": "Meister Odran weiss jetzt Bescheid."
+    "doneText": "Meister Odran hat dich vergessen. Bring das Ei zum Reiterturm."
+  },
+  "akt1": {
+    "title": "Der Flüsterwald",
+    "steps": [
+      {
+        "text": "Folge der Strasse nach Osten in den Flüsterwald.",
+        "doneWhen": "fluesterwald_betreten"
+      },
+      {
+        "text": "Finde heraus, wer da im Wald um Hilfe ruft.",
+        "doneWhen": "fipp_befreit"
+      },
+      {
+        "text": "Sprich mit dem Waldhüter.",
+        "doneWhen": "waldhueter_getroffen"
+      },
+      {
+        "text": "Befreie den Liedstein im Waldschrein.",
+        "doneWhen": "liedstein1_befreit"
+      }
+    ],
+    "doneText": "Der Flüsterwald singt wieder."
   }
 }

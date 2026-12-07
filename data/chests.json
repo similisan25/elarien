@@ -1,33 +1,40 @@
 {
-  "test_truhe": {
+  "brunnwald_truhe": {
     "contents": [
       {
-        "item": "grosses_elixier"
+        "item": "heilelixier"
       },
       {
-        "silver": 40
+        "silver": 15
       }
     ]
   },
-  "test_truhe_blatt": {
+  "ruine_truhe": {
     "contents": [
       {
         "item": "kirschbluetenblatt"
       },
       {
-        "item": "heilelixier",
-        "count": 2
+        "silver": 20
       }
     ]
   },
-  "test_truhe_wald": {
+  "wald_truhe": {
     "contents": [
       {
         "item": "mana_tropfen",
         "count": 2
       },
       {
-        "silver": 25
+        "silver": 30
+      }
+    ]
+  },
+  "bach_truhe": {
+    "contents": [
+      {
+        "item": "heilelixier",
+        "count": 2
       }
     ]
   }

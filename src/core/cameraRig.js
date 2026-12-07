@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-const VIEW_ANGLE_DEG = 50; // fixed tilt: looking down at the world from above
+export const VIEW_ANGLE_DEG = 50; // fixed tilt: looking down at the world from above
 const DISTANCE = 16; // distance from the camera to the followed point
 const FOLLOW_SPEED = 4; // higher = camera catches up faster
 

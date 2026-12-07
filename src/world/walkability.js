@@ -1,10 +1,10 @@
 // Decides where characters may walk on the terrain grid.
-// Rules: not outside the map, not into water, and at most one height level up or down.
+// Rules: not outside the map, not into water or houses/trees, and at most one height level up or down.
 const MAX_STEP = 1;
 
 export function createWalkability(grid) {
   function cellAllowed(x, z, fromLevel) {
-    if (!grid.inside(x, z) || grid.groundAt(x, z) === 'w') return false;
+    if (!grid.inside(x, z) || grid.groundAt(x, z) === 'w' || grid.isBlocked(x, z)) return false;
     return Math.abs(grid.levelAt(x, z) - fromLevel) <= MAX_STEP;
   }
 
