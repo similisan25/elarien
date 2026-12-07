@@ -1,0 +1,147 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "name": "gelaende",
+ "image": "gelaende.png",
+ "imagewidth": 208,
+ "imageheight": 16,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "tilecount": 13,
+ "columns": 13,
+ "margin": 0,
+ "spacing": 0,
+ "tiles": [
+  {
+   "id": 0,
+   "properties": [
+    {
+     "name": "ground",
+     "type": "string",
+     "value": "g"
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "properties": [
+    {
+     "name": "ground",
+     "type": "string",
+     "value": "p"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "properties": [
+    {
+     "name": "ground",
+     "type": "string",
+     "value": "w"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 2
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 3
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 4
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 5
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 6
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 7
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 8
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "properties": [
+    {
+     "name": "level",
+     "type": "int",
+     "value": 9
+    }
+   ]
+  }
+ ]
+}

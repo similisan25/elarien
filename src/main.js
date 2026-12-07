@@ -5,17 +5,10 @@ import { createCameraRig } from './core/cameraRig.js';
 import { handleResize } from './core/resize.js';
 import { characterSheetUrl } from './core/characterAssets.js';
 import { createSkyTexture, FOG_COLOR } from './world/sky.js';
-import { createLights } from './world/lights.js';
-import { createTerrainGrid } from './world/terrainGrid.js';
-import { createTerrainMesh } from './world/terrainMesh.js';
-import { createWaterMesh } from './world/waterMesh.js';
-import { createWalkability } from './world/walkability.js';
-import { createTitleCameraPath } from './world/titleCameraPath.js';
+import { createArea } from './world/area.js';
+import { FIRST_MAP, hasMap } from './world/maps.js';
 import { createPlayer } from './entities/player.js';
 import { createEffects } from './entities/effects.js';
-import { createEnemyManager } from './systems/enemyManager.js';
-import { createNpcManager } from './systems/npcManager.js';
-import { createChestManager } from './systems/chestManager.js';
 import { createPickupManager, rollLoot } from './systems/pickupManager.js';
 import { createInventory } from './systems/inventory.js';
 import { createSpellbook } from './systems/spellbook.js';
@@ -23,8 +16,6 @@ import { createMagic } from './systems/magic.js';
 import { createProgression } from './systems/progression.js';
 import { createHotkeys } from './systems/hotkeys.js';
 import { createRewards } from './systems/rewards.js';
-import { createInteractions } from './systems/interactions.js';
-import { createSongStones } from './systems/songStones.js';
 import { collectSave, restoreHero, restoreFlags } from './systems/gameSave.js';
 import { hasSave, readSave, writeSave } from './core/saveGame.js';
 import { hooks } from './systems/dialogRunner.js';
@@ -48,7 +39,6 @@ import weapons from '../data/weapons.json';
 import texts from '../data/texts.json';
 import shops from '../data/shops.json';
 import spells from '../data/spells.json';
-import testMap from '../maps/test-terrain.json';
 
 // Entry point: builds the world, shows title screen and character choice, runs the game loop.
 const renderer = createRenderer();
@@ -56,44 +46,45 @@ const scene = new THREE.Scene();
 scene.background = createSkyTexture();
 scene.fog = new THREE.Fog(FOG_COLOR, 22, 45);
 
-const grid = createTerrainGrid(testMap);
-const walkability = createWalkability(grid);
-const center = new THREE.Vector3(grid.width / 2, 0, grid.height / 2);
-scene.add(createLights(center, Math.max(grid.width, grid.height)));
-scene.add(createTerrainMesh(grid));
-const water = createWaterMesh(grid);
-scene.add(water);
-
 const rig = createCameraRig();
-const titlePath = createTitleCameraPath(grid);
-titlePath.update(0);
-rig.snapTo(titlePath.target);
 handleResize(renderer, rig.camera);
 
 const effects = createEffects(scene);
 const numbers = createDamageNumbers();
 const toast = createToast();
+const dialogBox = createDialogBox();
 let inventory = createInventory(); // a fresh bag for every new game
 let spellbook = createSpellbook(); // and no spells yet
-const magic = createMagic({ scene, grid, effects, numbers, toast });
 const rewards = createRewards({ getInventory: () => inventory, toast });
-const pickups = createPickupManager({ scene, grid, rewards });
-const enemies = createEnemyManager({
-  scene,
-  map: testMap,
-  grid,
-  walkability,
-  effects,
-  onDefeated: (enemy) => {
-    pickups.spawn(enemy.position, rollLoot(enemy.data.loot));
-    progression?.addXp(enemy.data.xp ?? 0);
-  },
-});
-const npcs = createNpcManager({ scene, map: testMap, grid, dialogBox: createDialogBox() });
-const chests = createChestManager({ scene, map: testMap, grid, rewards, toast });
-// Song stones save the game and fill up mana (design.md, sections 6 and 14).
-const songStones = createSongStones({ scene, map: testMap, grid, onVisit: visitSongStone });
-const interactions = createInteractions({ npcs, chests, others: songStones.list });
+
+// The area (map) the hero is in: terrain, enemies, villagers, chests, exits.
+let area = null;
+let magic = null; // spells and loot lying around belong to the area they are in
+let pickups = null;
+function loadArea(mapId) {
+  area?.dispose();
+  area = createArea({
+    mapId,
+    scene,
+    effects,
+    rewards,
+    toast,
+    dialogBox,
+    onDefeated: (enemy) => {
+      pickups.spawn(enemy.position, rollLoot(enemy.data.loot));
+      progression?.addXp(enemy.data.xp ?? 0);
+    },
+    onVisit: visitSongStone,
+  });
+  magic?.setGrid(area.grid);
+  pickups?.setGrid(area.grid);
+}
+loadArea(FIRST_MAP); // shown behind the title screen
+area.titlePath.update(0);
+rig.snapTo(area.titlePath.target);
+
+magic = createMagic({ scene, grid: area.grid, effects, numbers, toast });
+pickups = createPickupManager({ scene, grid: area.grid, rewards });
 const prompt = createInteractPrompt();
 
 // Dialogs can hand out things and open the shop window.
@@ -125,15 +116,40 @@ function continueGame() {
   else openTitle();
 }
 
+function saveGame() {
+  const data = collectSave({ characterId: player.characterId, mapId: area.id, spot: saveSpot, player, inventory, spellbook, hotkeys });
+  return writeSave(data);
+}
+
 function visitSongStone(stone) {
   const s = player.combat.state;
   s.mana = s.maxMana;
   saveSpot = stone.spot;
   effects.burst('spark', stone.position, 2.4, 1.2);
-  const data = collectSave({ characterId: player.characterId, mapId: testMap.id ?? 'test-terrain', spot: saveSpot,
-    player, inventory, spellbook, hotkeys });
-  const ok = writeSave(data);
+  const ok = saveGame();
   toast.show(ok ? texts.save.saved : texts.save.failed, ok ? 'info' : 'warn');
+}
+
+// Walking into an exit: fade out, build the next area, place the hero at its spawn point.
+// The entrance becomes the place to come back to after a defeat, and the game is saved.
+let travelling = false;
+function travel(exit) {
+  if (!hasMap(exit.to)) {
+    console.warn(`Exit leads to unknown map "${exit.to}"`);
+    return;
+  }
+  travelling = true;
+  fadeThrough(() => {
+    loadArea(exit.to);
+    saveSpot = area.spawnCell(exit.spawn);
+    player.enterWorld(area.grid, area.walkability, saveSpot);
+    area.songStones.markNear(player);
+    rig.snapTo(player.position);
+    if (!saveGame()) toast.show(texts.save.failed, 'warn');
+  }).then(() => {
+    travelling = false;
+    toast.show(area.map.name);
+  });
 }
 
 // Starts a new game, or continues a saved one (saved = what readSave() returned).
@@ -144,15 +160,16 @@ function startGame(characterId, saved = null) {
     restoreFlags(saved);
     inventory = createInventory(saved?.inventory);
     spellbook = createSpellbook(saved?.spells);
-    saveSpot = saved?.spot ?? null;
-    chests.refresh();
+    const mapId = hasMap(saved?.mapId) ? saved.mapId : FIRST_MAP;
+    saveSpot = mapId === saved?.mapId ? saved.spot ?? null : null;
+    loadArea(mapId); // built anew, so chests show the loaded flags
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
       stats: character.stats,
       getWeapon: () => inventory.weapon,
-      grid,
-      walkability,
-      start: saveSpot ?? testMap.start,
+      grid: area.grid,
+      walkability: area.walkability,
+      start: saveSpot ?? area.map.start,
       effects,
       numbers,
       onDefeat,
@@ -168,7 +185,7 @@ function startGame(characterId, saved = null) {
     });
     if (saved) restoreHero(player, saved);
     hotkeys = createHotkeys(saved?.hotkeys);
-    songStones.markNear(player);
+    area.songStones.markNear(player);
     hud = createHud({ characterName: character.name, player, inventory, spellbook, hotkeys, progression });
   });
 }
@@ -186,8 +203,8 @@ function onDefeat() {
   }
   setTimeout(() => {
     fadeThrough(() => {
-      player.respawn(saveSpot ?? testMap.start);
-      enemies.reviveAll();
+      player.respawn(saveSpot ?? area.map.start);
+      area.enemies.reviveAll();
       magic.clear();
       rig.snapTo(player.position);
     });
@@ -201,11 +218,12 @@ renderer.setAnimationLoop((timestamp) => {
   timer.update(timestamp);
   const dt = Math.min(timer.getDelta(), 0.1);
   const time = timer.getElapsed();
-  water.userData.update(dt, time);
+  area.water.userData.update(dt, time);
   effects.update(dt);
+  const { npcs, enemies, songStones, interactions } = area;
   if (player) {
-    // While talking or in a menu the game stands still.
-    if (!npcs.isTalking() && !menu) {
+    // While talking, in a menu or changing areas the game stands still.
+    if (!npcs.isTalking() && !menu && !travelling) {
       player.update(dt, enemies.list, interactions.blockers());
       enemies.update(dt, player);
       pickups.update(dt, player);
@@ -214,6 +232,8 @@ renderer.setAnimationLoop((timestamp) => {
       const target = alive ? interactions.nearest(player) : null;
       if (target && wasPressed('KeyE')) target.use();
       if (alive && wasClicked(2)) magic.cast(player, spellbook);
+      const exit = alive ? area.exits.check(player) : null;
+      if (exit) travel(exit);
       for (let i = 0; alive && i < 4; i++) {
         if (!wasPressed(`Digit${i + 1}`)) continue;
         const message = hotkeys.use(i, { inventory, spellbook, player, numbers, magic });
@@ -237,8 +257,8 @@ renderer.setAnimationLoop((timestamp) => {
   } else {
     npcs.update(dt, null);
     songStones.update(dt, null);
-    titlePath.update(time);
-    rig.follow(titlePath.target, dt);
+    area.titlePath.update(time);
+    rig.follow(area.titlePath.target, dt);
   }
   numbers.update(dt, rig.camera);
   renderer.render(scene, rig.camera);

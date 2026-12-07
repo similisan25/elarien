@@ -99,5 +99,11 @@ export function createMagic({ scene, grid, effects, numbers, toast }) {
     while (flying.length) remove(flying.length - 1);
   }
 
-  return { cast, update, clear };
+  // Another area: clear flying spells and use its terrain.
+  function setGrid(newGrid) {
+    clear();
+    grid = newGrid;
+  }
+
+  return { cast, update, clear, setGrid };
 }

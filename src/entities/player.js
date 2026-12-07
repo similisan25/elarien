@@ -12,6 +12,7 @@ const RADIUS = 0.3; // size of the character for collisions
 // The player character: sprite, WASD movement, sword attack (left click), dodge roll (space).
 // Like Secret of Mana, the sword always swings in the direction the hero is facing.
 export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, start, effects, numbers, onDefeat }) {
+  let world = { grid, walkability }; // the area the hero walks in (changes at area exits)
   const group = new THREE.Group();
   const animator = createSpriteAnimator(sheetUrl);
   const sprite = createBillboard(animator.texture);
@@ -26,7 +27,7 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
 
   function placeAt(cell) {
     position.set(cell[0] + 0.5, 0, cell[1] + 0.5);
-    position.y = grid.surfaceHeight(position.x, position.z);
+    position.y = world.grid.surfaceHeight(position.x, position.z);
   }
   placeAt(start);
 
@@ -50,7 +51,7 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
       vx += dir.x * SPEED;
       vz += dir.z * SPEED;
     }
-    walkability.move(position, vx * dt, vz * dt, RADIUS, blockers);
+    world.walkability.move(position, vx * dt, vz * dt, RADIUS, blockers);
 
     animator.setDirection(directionFromVector(facing.x, facing.z));
     if (s.dodgeTimer > 0) animator.setPose('dodge');
@@ -63,7 +64,7 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
     chargeBar.set(s.charge);
 
     // Step smoothly up and down height levels instead of jumping.
-    const ground = grid.surfaceHeight(position.x, position.z);
+    const ground = world.grid.surfaceHeight(position.x, position.z);
     position.y += (ground - position.y) * (1 - Math.exp(-15 * dt));
     group.position.copy(position);
   }
@@ -79,6 +80,13 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
     animator.update(0);
   }
 
+  // Moves the hero into another area, standing on the given cell.
+  function enterWorld(newGrid, newWalkability, cell) {
+    world = { grid: newGrid, walkability: newWalkability };
+    placeAt(cell);
+    group.position.copy(position);
+  }
+
   function respawn(cell) {
     placeAt(cell);
     combat.reset();
@@ -89,5 +97,5 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
     combat.revive(position);
   }
 
-  return { object: group, position, combat, update, respawn, revive, lookAt, getFacing: () => facing };
+  return { object: group, position, combat, update, respawn, revive, enterWorld, lookAt, getFacing: () => facing };
 }

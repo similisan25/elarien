@@ -1,0 +1,91 @@
+// Turns a map made with the Tiled editor (JSON export) into the game's map format.
+// Layers (design.md, section 10):
+//   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water)
+//   height   – tile layer, each tile has the property "level" (0-9, 0.5 world units each)
+//   objects  – object layer: chests, song stones (later also trees and houses)
+//   entities – object layer: start, spawn points, enemies, villagers, exits
+// Objects are told apart by their class (Tiled: "Class", older versions "Type").
+import editorTilesets from './tilesetFiles.js';
+
+const TILE = 16; // pixels per tile in Tiled
+const GID_MASK = 0x1fffffff; // Tiled stores flip flags in the top bits of a tile number
+
+const propsOf = (thing) => Object.fromEntries((thing.properties ?? []).map((p) => [p.name, p.value]));
+const fileName = (path) => path.split('/').pop().replace(/\.\w+$/, '');
+
+// Every tile number (gid) of the map -> its properties.
+function tileProperties(json) {
+  const table = new Map();
+  for (const ref of json.tilesets ?? []) {
+    const set = ref.source ? editorTilesets[fileName(ref.source)] : ref;
+    if (!set) throw new Error(`Tiled map: tileset ${ref.source} not found in maps/tilesets`);
+    for (const tile of set.tiles ?? []) table.set(ref.firstgid + tile.id, propsOf(tile));
+  }
+  return table;
+}
+
+function tileLayer(json, name) {
+  const layer = json.layers.find((l) => l.type === 'tilelayer' && l.name === name);
+  if (!layer) throw new Error(`Tiled map: layer "${name}" is missing`);
+  if (!Array.isArray(layer.data)) throw new Error(`Tiled map: layer "${name}" must be saved as CSV`);
+  return layer.data;
+}
+
+// Reads one tile layer into rows of single characters, e.g. ["gggpp", ...].
+function layerRows(json, name, read, fallback) {
+  const data = tileLayer(json, name);
+  const props = tileProperties(json);
+  const rows = [];
+  for (let z = 0; z < json.height; z++) {
+    let row = '';
+    for (let x = 0; x < json.width; x++) {
+      const value = read(props.get(data[z * json.width + x] & GID_MASK));
+      row += value ?? fallback;
+    }
+    rows.push(row);
+  }
+  return rows;
+}
+
+const cellOf = (o) => [Math.floor(o.x / TILE), Math.floor(o.y / TILE)];
+
+// "19,13 24,13 24,14" -> [[19,13],[24,13],[24,14]]
+const parsePath = (text) => (text ? text.trim().split(/\s+/).map((pair) => pair.split(',').map(Number)) : undefined);
+
+export function readTiledMap(json, id) {
+  if (json.infinite) throw new Error(`Tiled map ${id}: infinite maps are not supported`);
+  const map = {
+    id,
+    name: propsOf(json).name ?? id,
+    width: json.width,
+    height: json.height,
+    heights: layerRows(json, 'height', (p) => p?.level, '1'),
+    ground: layerRows(json, 'ground', (p) => p?.ground, 'g'),
+    start: null,
+    spawns: {},
+    enemies: [],
+    npcs: [],
+    chests: [],
+    songStones: [],
+    exits: [],
+  };
+
+  const objects = json.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects);
+  for (const o of objects) {
+    const kind = (o.type || o.class || '').toLowerCase();
+    const props = propsOf(o);
+    const [x, z] = cellOf(o);
+    if (kind === 'start') map.start = [x, z];
+    else if (kind === 'spawn') map.spawns[o.name] = [x, z];
+    else if (kind === 'enemy') map.enemies.push({ type: o.name, x, z });
+    else if (kind === 'npc') map.npcs.push({ id: o.name, x, z, path: parsePath(props.path) });
+    else if (kind === 'chest') map.chests.push({ id: o.name, x, z });
+    else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z });
+    else if (kind === 'exit') {
+      // A rectangle: walking into it leads to the spawn point "spawn" of the map "to".
+      map.exits.push({ x: o.x / TILE, z: o.y / TILE, w: o.width / TILE, h: o.height / TILE, to: props.to, spawn: props.spawn });
+    }
+  }
+  map.start ??= Object.values(map.spawns)[0] ?? [Math.floor(map.width / 2), Math.floor(map.height / 2)];
+  return map;
+}
