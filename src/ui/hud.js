@@ -9,6 +9,7 @@ import key4 from '../../assets/ninja-adventure/Ui/Input/Keyboard/Key4.png';
 import items from '../../data/items.json';
 import spells from '../../data/spells.json';
 import texts from '../../data/texts.json';
+import { createSoundButton } from './soundButton.js';
 
 const KEY_ICONS = [key1, key2, key3, key4];
 
@@ -44,7 +45,7 @@ function slot(keyUrl) {
 }
 
 // The on-screen display (design.md, section 8): life, mana and level top left, silver top
-// right, quick keys 1-4 and the right-click spell at the bottom, a control hint bottom left.
+// right with the sound on/off button below, quick keys 1-4 and the right-click spell at the bottom, a control hint bottom left.
 export function createHud({ characterName, player, inventory, spellbook, hotkeys, progression }) {
   const s = player.combat.state;
   const level = el('span', { className: 'hud-level' });
@@ -66,7 +67,7 @@ export function createHud({ characterName, player, inventory, spellbook, hotkeys
   castSlot.node.classList.add('hud-cast');
   const hotbar = el('div', { className: 'hud-hotbar' }, ...slots.map((x) => x.node), castSlot.node);
   const hint = el('div', { className: 'hud-hint', textContent: texts.controlsHint });
-  const root = el('div', { className: 'hud' }, status, silver, hotbar, hint);
+  const root = el('div', { className: 'hud' }, status, silver, createSoundButton(), hotbar, hint);
   document.body.appendChild(root);
 
   let last = '';
