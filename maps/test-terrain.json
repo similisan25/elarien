@@ -128,6 +128,23 @@
           14
         ]
       ]
+    },
+    {
+      "id": "haendlerin",
+      "x": 21,
+      "z": 10
+    }
+  ],
+  "chests": [
+    {
+      "id": "test_truhe",
+      "x": 33,
+      "z": 15
+    },
+    {
+      "id": "test_truhe_blatt",
+      "x": 5,
+      "z": 14
     }
   ]
 }

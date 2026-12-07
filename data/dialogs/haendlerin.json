@@ -1,0 +1,21 @@
+[
+  {
+    "id": "haendlerin_gruss",
+    "speaker": "Händlerin",
+    "lines": [
+      {
+        "text": "Elixiere, Tropfen, Klingen! Alles frisch, alles ehrlich. Na ja, fast alles.",
+        "choices": [
+          { "text": "Zeig mir deine Waren.", "openShop": "haendlerin", "next": "haendlerin_tschuess" },
+          { "text": "Vielleicht später." }
+        ]
+      },
+      { "text": "Komm wieder, wenn dein Beutel schwerer ist." }
+    ]
+  },
+  {
+    "id": "haendlerin_tschuess",
+    "speaker": "Händlerin",
+    "lines": [{ "text": "Gute Reise! Und pass auf die Schemen auf." }]
+  }
+]

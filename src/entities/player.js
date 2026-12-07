@@ -11,7 +11,7 @@ const SPEED = 4; // world units per second (design.md, section 4)
 const RADIUS = 0.3; // size of the character for collisions
 // The player character: sprite, WASD movement, sword attack (left click), dodge roll (space).
 // Like Secret of Mana, the sword always swings in the direction the hero is facing.
-export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start, effects, numbers, onDefeat }) {
+export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, start, effects, numbers, onDefeat }) {
   const group = new THREE.Group();
   const animator = createSpriteAnimator(sheetUrl);
   const sprite = createBillboard(animator.texture);
@@ -20,7 +20,7 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
   const chargeBar = createChargeBar();
   group.add(sprite, shadow, chargeBar.object);
 
-  const combat = createPlayerCombat({ stats, weapon, effects, numbers, onDefeat });
+  const combat = createPlayerCombat({ stats, getWeapon, effects, numbers, onDefeat });
   const position = new THREE.Vector3();
   let facing = { x: 0, z: 1 };
 
@@ -84,5 +84,10 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
     combat.reset();
   }
 
-  return { object: group, position, combat, update, respawn, lookAt };
+  // Cherry blossom petal: stand up again on the spot.
+  function revive() {
+    combat.revive(position);
+  }
+
+  return { object: group, position, combat, update, respawn, revive, lookAt };
 }

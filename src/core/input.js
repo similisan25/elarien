@@ -36,3 +36,9 @@ export function moveDirection() {
   const length = Math.hypot(x, z) || 1;
   return { x: x / length, z: z / length };
 }
+
+// Forget keys pressed this frame, e.g. when a window closes, so the same key
+// press does not also act in the game (closing with I would reopen it at once).
+export function clearPressedKeys() {
+  pressed.clear();
+}

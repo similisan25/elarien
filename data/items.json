@@ -1,0 +1,43 @@
+{
+  "heilelixier": {
+    "name": "Heilelixier",
+    "description": "Ein roter Trank. Heilt 50 Leben.",
+    "icon": "Potion/LifePot.png",
+    "use": { "heal": 50 },
+    "price": 20
+  },
+  "grosses_elixier": {
+    "name": "Grosses Elixier",
+    "description": "Selten und kostbar. Heilt alle Leben.",
+    "icon": "Potion/Heart.png",
+    "use": { "heal": "full" }
+  },
+  "mana_tropfen": {
+    "name": "Mana-Tropfen",
+    "description": "Schimmert blau. Gibt 15 Mana zurück.",
+    "icon": "Potion/WaterPot.png",
+    "use": { "mana": 15 },
+    "price": 30
+  },
+  "kirschbluetenblatt": {
+    "name": "Kirschblütenblatt",
+    "description": "Wenn du fällst, belebt es dich einmal wieder.",
+    "icon": "Other/Clover.png",
+    "revive": true
+  },
+  "schluessel": {
+    "name": "Schlüssel",
+    "description": "Öffnet eine verschlossene Tür oder Truhe.",
+    "icon": "Treasure/SilverKey.png"
+  },
+  "liedfragment": {
+    "name": "Liedfragment",
+    "description": "Ein Stück eines alten Liedes.",
+    "icon": "Object/Scroll.png"
+  },
+  "drachenstatue": {
+    "name": "Drachenstatue",
+    "description": "Eine kleine Figur aus Stein. Es gibt fünf davon.",
+    "icon": "Resource/GemPurple.png"
+  }
+}

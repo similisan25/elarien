@@ -9,7 +9,7 @@ const RADIUS = 0.3;
 
 // One enemy. Simple behaviour (design.md, section 5):
 // roam around home -> notice the player -> chase and attack -> back off briefly.
-export function createEnemy({ type, data, home, grid, walkability, effects }) {
+export function createEnemy({ type, data, home, grid, walkability, effects, onDefeated }) {
   const group = new THREE.Group();
   const animator = createSpriteAnimator(characterSheetUrl(data.sprite, 'Monster'), 4);
   const sprite = createBillboard(animator.texture, 0.9);
@@ -56,6 +56,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects }) {
       group.visible = false;
       effects.smoke(position);
       enemy.respawnTimer = data.respawnTime;
+      onDefeated?.(enemy);
     }
   }
 

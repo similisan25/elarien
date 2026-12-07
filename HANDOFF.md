@@ -10,7 +10,7 @@ Gebaut wird nach dem Fahrplan in `docs/design.md`, Abschnitt 16, ein Schritt pro
 
 ## 2. Aktueller Stand
 
-Fahrplan-Schritte **1 bis 6 sind fertig**, gemergt auf `main` (PRs #1–#8) und auf GitHub Pages veröffentlicht. Der letzte Deploy (Commit `6d45d40`) war erfolgreich. Simon hat jeden Schritt im Browser getestet und mit «Funktioniert» bestätigt (Schritt 6 ist veröffentlicht, die Rückmeldung zu Schritt 6 steht noch aus).
+Fahrplan-Schritte **1 bis 6 sind fertig** und von Simon bestätigt (PRs #1–#10). **Schritt 7 (Inventar, Gegenstände, Händlerin) ist als PR offen** und wartet auf Simons Test.
 
 | Schritt | Inhalt | Getestet |
 |---|---|---|
@@ -20,7 +20,8 @@ Fahrplan-Schritte **1 bis 6 sind fertig**, gemergt auf `main` (PRs #1–#8) und 
 | 4 | Titelbildschirm, Hauptmenü, Figurenwahl Ana/Simon | Build + Screenshot + Simon |
 | 5 | Kampf: Ladebalken (1,2 s), Schwerthieb, Ausweichrolle, Schadenszahlen, Gegner «Schemen» | Build + Screenshot + Simon |
 | 5b | Angriff in **Blickrichtung** statt Mausrichtung (Simons Wunsch, PR #6) | Build + Simon |
-| 6 | Dialogsystem und NPCs (Meister Odran, Mira) | Build + Playwright-Durchlauf |
+| 6 | Dialogsystem und NPCs (Meister Odran, Mira) | Build + Playwright + Simon |
+| 7 | Inventar (I), Beute, Truhen, Händlerin mit Laden, Kirschblütenblatt | Build + Playwright-Durchlauf |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
@@ -28,14 +29,13 @@ Das funktioniert im Spiel:
 - **Kampf:** Linksklick schlägt in Blickrichtung. Leertaste = Ausweichrolle. Schemen streifen herum, jagen die Figur, greifen an und kommen 6 s nach dem Besiegen zurück.
 - **Niederlage:** Bei 0 Leben Überblendung und Neustart am Startpunkt mit vollem Leben (provisorisch, Speichern kommt in Schritt 10).
 - **Dialoge:** Steht man nah bei einem NPC, erscheint «E». E startet den Dialog mit Porträt, Schreibmaschinen-Text und Antworten (W/S, E). Flags und `next`-Sprünge funktionieren.
-- **Debug-Anzeige oben links:** fps, Steuerungshinweis, Leben (provisorisch bis zum HUD in Schritt 9).
+- **Gegenstände (Schritt 7):** Schemen lassen Silberlinge, selten Heilelixier oder Mana-Tropfen fallen (`loot` in `data/enemies.json`); man sammelt sie durch Darüberlaufen. Zwei Truhen (E) auf der Testkarte. Taste I öffnet das Inventar (Gegenstände benutzen, Waffe wechseln). Die Händlerin (E, «Zeig mir deine Waren») verkauft Heilelixier, Mana-Tropfen und Silberklinge. Odran gibt bei «Ich sehe nach» zwei Heilelixiere. Ein Kirschblütenblatt belebt bei 0 Leben einmal an Ort und Stelle wieder.
+- **Debug-Anzeige oben links:** fps, Steuerungshinweis, Leben, Mana, Silberlinge (provisorisch bis zum HUD in Schritt 9).
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 7: Inventar, Gegenstände, Händler** (`docs/design.md` §7; Beute aus §5). Das ist der nächste Schritt.
-   - Dafür vorbereitet: `hooks.give` und `hooks.openShop` in `src/systems/dialogRunner.js` (loggen bisher nur in die Konsole).
-   - Gegner-Beute fehlt noch: Silberlinge, Elixiere, Mana-Tropfen. Am Gegner ist bereits `xp` in `data/enemies.json` hinterlegt, wird aber nicht verwendet.
-   - Waffen stehen schon in `data/weapons.json`. Der Spieler hat fest `weapons.odrans_klinge` (in `src/main.js`).
+1. **Fahrplan Schritt 8: Magie** (`docs/design.md` §6). Mana steht schon im Kampfzustand (`state.mana`/`maxMana` in `src/systems/playerCombat.js`), Mana-Tropfen füllen es auf. `hooks.giveSpell` ist noch nur ein Konsolen-Log. `xp` der Gegner wird noch nicht verwendet.
+   - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (Tab) kommt in Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
 3. Spätere Fahrplan-Schritte 8–19 gemäss `docs/design.md` §16:
    - 8 Magie
@@ -128,6 +128,15 @@ Projekt-Wurzel:
 - `src/systems/npcManager.js` – NPCs erzeugen, `nearest`, `talk` (Dialog starten), `isTalking`
 - `src/systems/dialogRunner.js` – lädt `data/dialogs/*.json`, `pickDialog`, `runDialog`, `conditionMet`, `hooks`
 - `src/systems/flags.js` – Flag-Speicher (`hasFlag`, `setFlag`, `clearFlag`, `clearAllFlags`); noch ohne Speichern
+- `src/systems/inventory.js` – Tasche: Gegenstände (max. 9), Silberlinge, Waffen, ausgerüstete Waffe
+- `src/systems/itemUse.js` – Gegenstand benutzen (Heilen, Mana)
+- `src/systems/rewards.js` – Dinge übergeben (Boden, Truhe, Dialog) plus Meldung oben
+- `src/systems/pickupManager.js` – Beute würfeln (`rollLoot`), Dinge am Boden, Einsammeln
+- `src/systems/chestManager.js` – Truhen; offen = Flag `chest_<id>`
+- `src/systems/interactions.js` – was E gerade bewirkt (nächster NPC oder Truhe)
+- `src/ui/itemWindow.js` – gemeinsames Listenfenster; `inventoryWindow.js` (I) und `shopWindow.js` bauen darauf auf
+- `src/ui/toast.js` – kurze Meldungen oben in der Mitte
+- `data/items.json`, `data/shops.json`, `data/chests.json` – Gegenstände, Ladensortiment, Truheninhalte
 - `src/ui/menu.css` – alle UI-Stile (Schrift, Holz-Panels, Dialogbox 900×174 px, Schadenszahlen, E-Hinweis)
 - `src/ui/titleScreen.js` – Titel und Hauptmenü
 - `src/ui/characterSelect.js` – Figurenwahl
@@ -204,10 +213,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Schritt 6 (Dialoge) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 7 umsetzen: Inventar, Gegenstände, Händler.** Dafür `docs/design.md` §7 lesen, für die Beute §5 und für «E = Aufheben/Öffnen» §3.
-   - Gegenstände nach `data/items.json`, Händler-Sortiment ebenfalls in JSON.
-   - Maximal 9 Stück pro Gegenstand, Währung Silberlinge.
-   - `hooks.give` und `hooks.openShop` in `src/systems/dialogRunner.js` anschliessen.
-   - Gegner-Beute in `src/entities/enemy.js` bei `life <= 0` auslösen.
+2. Simon nach seiner Rückmeldung zu Schritt 7 (Inventar, Händlerin) fragen, falls noch nicht erfolgt.
+3. **Fahrplan Schritt 8 umsetzen: Magie** (`docs/design.md` §6). Zauber in Blickrichtung (Simons Wunsch), Inhalte in `data/spells.json`.
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).

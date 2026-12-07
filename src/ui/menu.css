@@ -250,3 +250,69 @@
   pointer-events: none;
   -webkit-font-smoothing: none;
 }
+
+/* Short messages at the top ("Heilelixier erhalten.") */
+.toast-layer {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  font-family: 'NinjaPixel', monospace;
+  word-spacing: 0.4em;
+  -webkit-font-smoothing: none;
+}
+.toast {
+  font-size: 20px;
+  color: #fff4e0;
+  padding: 4px 14px;
+  background: rgba(40, 15, 60, 0.8);
+  border: 2px solid #ffd2a8;
+  border-radius: 4px;
+  text-shadow: 2px 2px 0 #2a1030;
+  transition: opacity 0.4s;
+}
+.toast-silver { border-color: #c8d4e8; }
+.toast-warn { border-color: #ff7a7a; color: #ffd0d0; }
+.toast-out { opacity: 0; }
+
+/* Inventory and shop window */
+.item-window-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(30, 10, 45, 0.45);
+  font-family: 'NinjaPixel', monospace;
+  word-spacing: 0.4em;
+  -webkit-font-smoothing: none;
+  user-select: none;
+  color: #3a1d10;
+}
+.item-window { width: 560px; display: flex; flex-direction: column; gap: 8px; }
+.item-window-top { display: flex; align-items: center; justify-content: space-between; }
+.item-window-title { margin: 0; font-size: 32px; font-weight: normal; color: #3a1d10; }
+.item-window-silver { display: flex; align-items: center; gap: 8px; font-size: 22px; }
+.coin-icon {
+  /* first frame of the 4-frame coin strip, 3x enlarged */
+  width: 30px;
+  height: 30px;
+  background: url('../../assets/custom/SilverCoin.png') 0 0 / 120px 30px no-repeat;
+  image-rendering: pixelated;
+}
+.item-list { display: flex; flex-direction: column; gap: 2px; max-height: 340px; overflow-y: auto; }
+.item-section { font-size: 18px; color: #8a3a10; margin-top: 6px; border-bottom: 2px solid rgba(138, 58, 16, 0.4); }
+.item-row { display: flex; align-items: center; gap: 12px; padding: 2px 8px; font-size: 22px; cursor: pointer; }
+.item-row.focused { background: rgba(255, 244, 224, 0.55); color: #c0400a; }
+.item-row.dim { opacity: 0.5; }
+.item-icon { width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
+.item-name { flex: 1; }
+.item-info { font-size: 18px; }
+.item-description { min-height: 48px; font-size: 18px; line-height: 1.35; padding: 6px 8px; background: rgba(255, 244, 224, 0.35); }
+.item-message { min-height: 22px; font-size: 18px; color: #8a1a10; }
+.item-window-hint { font-size: 14px; color: #5a3420; }
