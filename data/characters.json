@@ -2,15 +2,25 @@
   "ana": {
     "name": "Ana",
     "role": "Heiler-Lehrling",
-    "description": "Stärkere Magie, schwächeres Schwert.",
+    "description": "Stark in allem: viel Leben, viel Mana, kräftiges Schwert und starke Magie.",
     "sprite": "Woman",
-    "stats": { "life": 80, "mana": 30, "attack": 0.9, "magic": 1.2 }
+    "stats": {
+      "life": 150,
+      "mana": 50,
+      "attack": 1.5,
+      "magic": 1.5
+    }
   },
   "simon": {
     "name": "Simon",
     "role": "Schmiede-Lehrling",
     "description": "Stärkeres Schwert, schwächere Magie.",
     "sprite": "Boy",
-    "stats": { "life": 100, "mana": 15, "attack": 1.1, "magic": 0.8 }
+    "stats": {
+      "life": 100,
+      "mana": 15,
+      "attack": 1.1,
+      "magic": 0.8
+    }
   }
 }
