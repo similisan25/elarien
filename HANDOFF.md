@@ -10,7 +10,7 @@ Gebaut wird nach dem Fahrplan in `docs/design.md`, Abschnitt 16, ein Schritt pro
 
 ## 2. Aktueller Stand
 
-Fahrplan-Schritte **1 bis 7 sind fertig** und von Simon bestätigt (PRs #1–#11). **Schritt 8 (Magie) ist als PR offen** und wartet auf Simons Test.
+Fahrplan-Schritte **1 bis 8 sind fertig** und von Simon bestätigt (PRs #1–#13, #13 = X-Knopf zum Schliessen). **Schritt 9 (HUD und Ringmenü) ist als PR offen** und wartet auf Simons Test.
 
 | Schritt | Inhalt | Getestet |
 |---|---|---|
@@ -22,7 +22,8 @@ Fahrplan-Schritte **1 bis 7 sind fertig** und von Simon bestätigt (PRs #1–#11
 | 5b | Angriff in **Blickrichtung** statt Mausrichtung (Simons Wunsch, PR #6) | Build + Simon |
 | 6 | Dialogsystem und NPCs (Meister Odran, Mira) | Build + Playwright + Simon |
 | 7 | Inventar (I), Beute, Truhen, Händlerin mit Laden, Kirschblütenblatt | Build + Playwright + Simon |
-| 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright-Durchlauf |
+| 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright + Simon |
+| 9 | HUD, Ringmenü (Tab), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright-Durchlauf |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
@@ -32,11 +33,14 @@ Das funktioniert im Spiel:
 - **Dialoge:** Steht man nah bei einem NPC, erscheint «E». E startet den Dialog mit Porträt, Schreibmaschinen-Text und Antworten (W/S, E). Flags und `next`-Sprünge funktionieren.
 - **Gegenstände (Schritt 7):** Schemen lassen Silberlinge, selten Heilelixier oder Mana-Tropfen fallen (`loot` in `data/enemies.json`); man sammelt sie durch Darüberlaufen. Zwei Truhen (E) auf der Testkarte. Taste I öffnet das Inventar (Gegenstände benutzen, Waffe wechseln). Die Händlerin (E, «Zeig mir deine Waren») verkauft Heilelixier, Mana-Tropfen und Silberklinge. Odran gibt bei «Ich sehe nach» zwei Heilelixiere. Ein Kirschblütenblatt belebt bei 0 Leben einmal an Ort und Stelle wieder.
 - **Magie (Schritt 8):** Rechtsklick wirkt den gewählten Zauber in Blickrichtung (`src/systems/magic.js`, Werte in `data/spells.json`). Licht = fliegende Kugel mit eigenem Licht, schadet nur Gegnern mit `fearsLight`. Heilung = 40 % Leben × Zauberstärke. Windstoss = Wirbel, der Gegner wegstösst (kein Schaden). Drachenfeuer nur als Daten, wirken geht erst im Drachenflug. Zauber wählt man vorläufig im Inventar (I). **Testinhalt:** Odran bringt nach «Ich sehe nach» beim zweiten Gespräch alle drei Zauber bei (`odran_zauber_test` in `data/dialogs/odran.json`); in Schritt 14 durch die echten Quellen ersetzen (Liedstein, Waldhüter, Fipp).
-- **Debug-Anzeige oben links:** fps, Steuerungshinweis, Leben, Mana, Silberlinge, gewählter Zauber (provisorisch bis zum HUD in Schritt 9).
+- **HUD (Schritt 9, `src/ui/hud.js`):** oben links Name, Stufe, Leben, Mana, Erfahrungsbalken; oben rechts Silberlinge; unten Schnelltasten 1–4 und der Rechtsklick-Zauber; unten links Steuerungshinweis. Die Debug-Anzeige (fps) ist entfernt.
+- **Ringmenü (Tab, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, Tab/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen.
+- **Stufen (`src/systems/progression.js`, `data/levels.json`):** Gegner geben `xp`; Schwellen 10/25/45/70/100/140/190 für Stufe 2–8. Pro Stufe +10 Leben, +4 Mana, +1 Schwertschaden, volle Heilung.
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 9: HUD und Ringmenü** (`docs/design.md` §8). Ersetzt die Debug-Anzeige und die Zauber-/Waffenwahl im Inventar-Fenster. Schnelltasten 1–4 für Gegenstände und Zauber. `xp` der Gegner wird noch nicht verwendet (Stufen fehlen noch).
+1. **Fahrplan Schritt 10: Speichern und Laden** (`docs/design.md` §14). Zu speichern: Figur, Stufe/xp/Leben/Mana (`combat.state`), Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. Truhen `chest_<id>`). «Fortsetzen» im Hauptmenü ist noch deaktiviert.
+   - **Offen, nicht entschieden:** Design §4 sagt «+1 Angriff» pro Stufe, Angriff ist aber ein Faktor (0,9 / 1,1). Umgesetzt als +1 Schwertschaden pro Stufe. Simon kann das noch ändern (`data/levels.json`).
    - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (Tab) kommt in Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
 3. Spätere Fahrplan-Schritte 8–19 gemäss `docs/design.md` §16:
@@ -53,7 +57,6 @@ Das funktioniert im Spiel:
    - 18 Akt 3
    - 19 Feinschliff
 4. Provisorien, die in späteren Schritten ersetzt werden:
-   - `src/ui/debugOverlay.js` (fps, Leben) → HUD in Schritt 9
    - Neustart bei 0 Leben in `onDefeat()` in `src/main.js` → Schritt 10
    - Testkarte `maps/test-terrain.json` (eigenes Format) → Tiled in Schritt 11
    - «Fortsetzen» und «Optionen» im Hauptmenü sind deaktiviert → Schritt 10 bzw. 13
@@ -138,6 +141,8 @@ Projekt-Wurzel:
 - `src/systems/interactions.js` – was E gerade bewirkt (nächster NPC oder Truhe)
 - `src/systems/spellbook.js` – bekannte Zauber, gewählter Zauber
 - `src/systems/magic.js` – Zauber wirken, fliegende Zauber, Treffer
+- `src/systems/progression.js` – Erfahrung und Stufen
+- `src/systems/hotkeys.js` – Schnelltasten 1–4
 - `src/entities/spellProjectile.js` – Lichtkugel und Windwirbel (Sprite-Animation)
 - `src/ui/itemWindow.js` – gemeinsames Listenfenster; `inventoryWindow.js` (I) und `shopWindow.js` bauen darauf auf
 - `src/ui/toast.js` – kurze Meldungen oben in der Mitte
@@ -152,7 +157,8 @@ Projekt-Wurzel:
 - `src/ui/fade.js` – Schwarzblende `fadeThrough()`
 - `src/ui/petals.js` – Kirschblüten auf dem Titel
 - `src/ui/spritePreview.js` – animierte Figur in der Figurenwahl
-- `src/ui/debugOverlay.js` – fps, Hinweis, Leben (provisorisch)
+- `src/ui/hud.js` – Anzeige (Leben, Mana, Stufe, Silber, Schnelltasten)
+- `src/ui/ringMenu.js` – Ringmenü (Tab)
 - `src/ui/dom.js` – Hilfsfunktion `el()`
 
 `data/` und `maps/`:
@@ -218,6 +224,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Schritt 8 (Magie) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 9 umsetzen: HUD und Ringmenü** (`docs/design.md` §8).
+2. Simon nach seiner Rückmeldung zu Schritt 9 (HUD, Ringmenü) fragen, falls noch nicht erfolgt.
+3. **Fahrplan Schritt 10 umsetzen: Speichern und Laden** (`docs/design.md` §14).
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).
