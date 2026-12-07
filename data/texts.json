@@ -16,7 +16,7 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   R: Ringmenü   1-4: Schnelltasten   I: Inventar",
+  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   R: Ringmenü   1-4: Schnelltasten   I: Inventar   Esc: Pause",
   "inventory": {
     "heading": "Inventar",
     "items": "Gegenstände",
@@ -82,5 +82,18 @@
   "save": {
     "saved": "Der Liedstein summt. Spiel gespeichert, Mana aufgefüllt.",
     "failed": "Speichern hat nicht geklappt (Browser-Speicher gesperrt?)."
+  },
+  "quests": {
+    "started": "Neue Aufgabe: {title}",
+    "stepDone": "Erledigt: {text}",
+    "finished": "Aufgabe abgeschlossen: {title}"
+  },
+  "pause": {
+    "heading": "Pause",
+    "tasks": "Aufgaben",
+    "done": "Abgeschlossen",
+    "none": "Noch keine Aufgaben.",
+    "resume": "Weiterspielen",
+    "hint": "Esc: weiterspielen"
   }
 }

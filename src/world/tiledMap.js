@@ -3,7 +3,7 @@
 //   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water)
 //   height   – tile layer, each tile has the property "level" (0-9, 0.5 world units each)
 //   objects  – object layer: chests, song stones (later also trees and houses)
-//   entities – object layer: start, spawn points, enemies, villagers, exits
+//   entities – object layer: start, spawn points, enemies, villagers, exits, triggers
 // Objects are told apart by their class (Tiled: "Class", older versions "Type").
 import editorTilesets from './tilesetFiles.js';
 
@@ -48,6 +48,7 @@ function layerRows(json, name, read, fallback) {
 }
 
 const cellOf = (o) => [Math.floor(o.x / TILE), Math.floor(o.y / TILE)];
+const rectOf = (o) => ({ x: o.x / TILE, z: o.y / TILE, w: o.width / TILE, h: o.height / TILE });
 
 // "19,13 24,13 24,14" -> [[19,13],[24,13],[24,14]]
 const parsePath = (text) => (text ? text.trim().split(/\s+/).map((pair) => pair.split(',').map(Number)) : undefined);
@@ -68,6 +69,7 @@ export function readTiledMap(json, id) {
     chests: [],
     songStones: [],
     exits: [],
+    triggers: [],
   };
 
   const objects = json.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects);
@@ -83,7 +85,11 @@ export function readTiledMap(json, id) {
     else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z });
     else if (kind === 'exit') {
       // A rectangle: walking into it leads to the spawn point "spawn" of the map "to".
-      map.exits.push({ x: o.x / TILE, z: o.y / TILE, w: o.width / TILE, h: o.height / TILE, to: props.to, spawn: props.spawn });
+      map.exits.push({ ...rectOf(o), to: props.to, spawn: props.spawn });
+    } else if (kind === 'trigger') {
+      // A rectangle: stepping in sets flags and/or starts a cutscene (see systems/triggers.js).
+      const { setFlag, cutscene, flag, notFlag } = props;
+      map.triggers.push({ name: o.name, ...rectOf(o), setFlag, cutscene, flag, notFlag });
     }
   }
   map.start ??= Object.values(map.spawns)[0] ?? [Math.floor(map.width / 2), Math.floor(map.height / 2)];

@@ -12,9 +12,10 @@ import { createChestManager } from '../systems/chestManager.js';
 import { createSongStones } from '../systems/songStones.js';
 import { createInteractions } from '../systems/interactions.js';
 import { createExits } from '../systems/exits.js';
+import { createTriggers } from '../systems/triggers.js';
 
 // One area of the world (design.md, section 10): terrain, water, light, enemies,
-// villagers, chests, song stones and exits of one map. Everything sits in one group,
+// villagers, chests, song stones, exits and triggers of one map. Everything sits in one group,
 // so leaving the area removes it all at once (dispose).
 export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, onDefeated, onVisit }) {
   const map = getMap(mapId);
@@ -55,6 +56,7 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
     songStones,
     interactions,
     exits: createExits(map),
+    triggers: createTriggers(map),
     titlePath: createTitleCameraPath(grid),
     // The cell where the hero arrives: a named spawn point, else the map's start.
     spawnCell: (name) => map.spawns[name] ?? map.start,

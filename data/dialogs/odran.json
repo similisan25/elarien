@@ -1,5 +1,15 @@
 [
   {
+    "id": "odran_bericht",
+    "speaker": "Meister Odran",
+    "condition": { "flag": ["quest_ruine", "chest_test_truhe_wald"], "notFlag": "ruine_berichtet" },
+    "lines": [
+      { "text": "Du warst im Testwald und hast die Truhe gefunden? Gut gemacht." },
+      { "text": "Warte. Hörst du das?", "cutscene": "odran_liedstein" },
+      { "text": "Danke für deinen Bericht. Ruh dich am Liedstein aus, wenn du müde bist.", "setFlag": "ruine_berichtet" }
+    ]
+  },
+  {
     "id": "odran_fest",
     "speaker": "Meister Odran",
     "lines": [
@@ -9,7 +19,7 @@
       {
         "text": "In der alten Brunnenruine summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort unten.",
         "choices": [
-          { "text": "Ich sehe nach.", "setFlag": "quest_ruine", "give": { "item": "heilelixier", "count": 2 } },
+          { "text": "Ich sehe nach.", "startQuest": "ruine", "give": { "item": "heilelixier", "count": 2 } },
           { "text": "Später.", "next": "odran_spaeter" }
         ]
       },
