@@ -5,6 +5,7 @@
 - Quelle: https://pixel-boy.itch.io/ninja-adventure-asset-pack
 - Lizenz: CC0 1.0 (gemeinfrei), siehe `assets/ninja-adventure/anderes/LICENSE.txt`
 - Ablage im Projekt: `assets/ninja-adventure/`
+- `assets/custom/SilverCoin.png` ist eine grau eingefärbte Version von `Items/Treasure/Coin2.png` aus demselben Paket
 
 ## Technik
 - [Three.js](https://threejs.org/) (MIT-Lizenz)

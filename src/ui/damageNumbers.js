@@ -7,6 +7,8 @@ export const NUMBER_COLORS = {
   full: '#ffe04a',
   heal: '#6cff7a',
   hurt: '#ff7a7a',
+  mana: '#7ac8ff',
+  silver: '#e4ecf8',
 };
 const LIFETIME = 0.9;
 const projected = new THREE.Vector3();

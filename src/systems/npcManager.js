@@ -1,5 +1,6 @@
 import { createNpc } from '../entities/npc.js';
 import { pickDialog, runDialog } from './dialogRunner.js';
+import { clearPressedKeys } from '../core/input.js';
 import npcTypes from '../../data/npcs.json';
 
 const TALK_RANGE = 1.3; // how close the player must be to talk
@@ -34,6 +35,7 @@ export function createNpcManager({ scene, map, grid, dialogBox }) {
     player.lookAt(npc.position);
     await runDialog(dialog, { box: dialogBox, characterId: player.characterId, portraitUrl: npc.portraitUrl });
     dialogBox.close();
+    clearPressedKeys(); // the E that ended the dialog must not start it again
     talking = null;
   }
 

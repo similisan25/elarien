@@ -16,6 +16,42 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: angreifen   Leertaste: ausweichen   E: reden",
-  "lifeLabel": "Leben"
+  "controlsHint": "WASD: laufen   Linksklick: angreifen   Leertaste: ausweichen   E: reden   I: Inventar",
+  "lifeLabel": "Leben",
+  "manaLabel": "Mana",
+  "silverLabel": "Silberlinge",
+  "inventory": {
+    "heading": "Inventar",
+    "items": "Gegenstände",
+    "weapons": "Waffen",
+    "empty": "Noch nichts dabei.",
+    "equipped": "ausgerüstet",
+    "use": "E: benutzen",
+    "equip": "E: ausrüsten",
+    "hint": "W/S: wählen   E: benutzen   Esc: schliessen",
+    "notUsable": "Das kann man nicht einfach so benutzen.",
+    "lifeFull": "Deine Leben sind schon voll.",
+    "manaFull": "Dein Mana ist schon voll.",
+    "healed": "{n} Leben geheilt.",
+    "manaRestored": "{n} Mana zurück.",
+    "nowEquipped": "{name} ausgerüstet."
+  },
+  "shop": {
+    "hint": "W/S: wählen   E: kaufen   Esc: schliessen",
+    "price": "{n} Silberlinge",
+    "owned": "Dabei: {n}",
+    "bought": "{name} gekauft.",
+    "tooPoor": "Dafür reichen deine Silberlinge nicht.",
+    "full": "Davon kannst du nicht mehr tragen.",
+    "alreadyOwned": "Hast du schon."
+  },
+  "pickup": {
+    "item": "{name} erhalten.",
+    "itemCount": "{count}x {name} erhalten.",
+    "silver": "{n} Silberlinge erhalten.",
+    "full": "Du kannst keine weiteren {name} tragen.",
+    "chestEmpty": "Die Truhe ist leer.",
+    "revived": "Das Kirschblütenblatt leuchtet auf. Du stehst wieder!",
+    "weapon": "{name} erhalten und ausgerüstet."
+  }
 }

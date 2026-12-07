@@ -8,5 +8,10 @@
     "name": "Mira",
     "sprite": "Villager3",
     "dialogs": ["mira_laternen_fertig", "mira_laternen"]
+  },
+  "haendlerin": {
+    "name": "Händlerin",
+    "sprite": "Villager4",
+    "dialogs": ["haendlerin_gruss"]
   }
 }

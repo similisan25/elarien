@@ -11,6 +11,14 @@
     "retreatTime": 0.8,
     "roamRadius": 3,
     "respawnTime": 6,
-    "xp": 3
+    "xp": 3,
+    "loot": {
+      "silverChance": 0.7,
+      "silver": [1, 4],
+      "items": [
+        { "item": "heilelixier", "chance": 0.1 },
+        { "item": "mana_tropfen", "chance": 0.06 }
+      ]
+    }
   }
 }

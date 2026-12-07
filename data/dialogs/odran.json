@@ -9,11 +9,11 @@
       {
         "text": "In der alten Brunnenruine summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort unten.",
         "choices": [
-          { "text": "Ich sehe nach.", "setFlag": "quest_ruine" },
+          { "text": "Ich sehe nach.", "setFlag": "quest_ruine", "give": { "item": "heilelixier", "count": 2 } },
           { "text": "Später.", "next": "odran_spaeter" }
         ]
       },
-      { "text": "Danke. Und sei vorsichtig: Die Schatten werden länger, seit der Nebel näher kommt." }
+      { "text": "Danke. Nimm diese zwei Heilelixiere mit. Und sei vorsichtig: Die Schatten werden länger, seit der Nebel näher kommt." }
     ]
   },
   {

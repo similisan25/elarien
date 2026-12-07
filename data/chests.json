@@ -1,0 +1,4 @@
+{
+  "test_truhe": { "contents": [{ "item": "grosses_elixier" }, { "silver": 40 }] },
+  "test_truhe_blatt": { "contents": [{ "item": "kirschbluetenblatt" }, { "item": "heilelixier", "count": 2 }] }
+}

@@ -2,7 +2,8 @@ import { createEnemy } from '../entities/enemy.js';
 import enemyTypes from '../../data/enemies.json';
 
 // Creates the enemies listed in a map, updates them and brings them back after a while.
-export function createEnemyManager({ scene, map, grid, walkability, effects }) {
+// onDefeated(enemy): called once when an enemy falls (e.g. to drop its loot).
+export function createEnemyManager({ scene, map, grid, walkability, effects, onDefeated }) {
   const enemies = (map.enemies ?? []).map((spawn) => {
     const enemy = createEnemy({
       type: spawn.type,
@@ -11,6 +12,7 @@ export function createEnemyManager({ scene, map, grid, walkability, effects }) {
       grid,
       walkability,
       effects,
+      onDefeated,
     });
     scene.add(enemy.object);
     return enemy;

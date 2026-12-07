@@ -4,10 +4,13 @@ const ARC_COS = Math.cos(((rules.attackArcDegrees / 2) * Math.PI) / 180);
 
 // The player's fighting state: attack charge, sword swings, dodge roll, getting hurt.
 // Damage = weapon damage x attack multiplier x charge (design.md, section 5).
-export function createPlayerCombat({ stats, weapon, effects, numbers, onDefeat }) {
+// getWeapon() returns the weapon in hand (it can change in the inventory).
+export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefeat }) {
   const state = {
     life: stats.life,
     maxLife: stats.life,
+    mana: stats.mana,
+    maxMana: stats.mana,
     charge: 1,
     attackTimer: 0, // > 0 while swinging
     dodgeTimer: 0, // > 0 while rolling (invulnerable)
@@ -46,7 +49,7 @@ export function createPlayerCombat({ stats, weapon, effects, numbers, onDefeat }
       const dist = Math.hypot(dx, dz);
       if (dist > rules.attackRange + enemy.radius) continue;
       if (dist > 0.3 && (dx * dirX + dz * dirZ) / dist < ARC_COS) continue;
-      const damage = Math.max(1, Math.round(weapon.damage * stats.attack * charge));
+      const damage = Math.max(1, Math.round(getWeapon().damage * stats.attack * charge));
       enemy.hit(damage, full ? { x: dirX, z: dirZ } : null);
       numbers.show(enemy.position, damage, full ? 'full' : 'normal');
     }
@@ -79,9 +82,16 @@ export function createPlayerCombat({ stats, weapon, effects, numbers, onDefeat }
   }
 
   function reset() {
-    Object.assign(state, { life: state.maxLife, charge: 1, attackTimer: 0, dodgeTimer: 0, hurtTimer: 0 });
+    Object.assign(state, { life: state.maxLife, mana: state.maxMana, charge: 1, attackTimer: 0, dodgeTimer: 0, hurtTimer: 0 });
     state.knockback = { x: 0, z: 0 };
   }
 
-  return { state, update, attack, dodge, takeDamage, invulnerable, busy, reset, dodgeSpeed: rules.dodge.speed };
+  // Back on your feet where you fell (cherry blossom petal): full life, a moment of safety.
+  function revive(position) {
+    state.life = state.maxLife;
+    state.hurtTimer = rules.hurtInvulnerable * 3;
+    numbers.show(position, state.maxLife, 'heal');
+  }
+
+  return { state, update, attack, dodge, takeDamage, invulnerable, busy, reset, revive, dodgeSpeed: rules.dodge.speed };
 }

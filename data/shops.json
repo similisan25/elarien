@@ -1,0 +1,6 @@
+{
+  "haendlerin": {
+    "name": "Händlerin",
+    "goods": ["heilelixier", "mana_tropfen", "silberklinge"]
+  }
+}
