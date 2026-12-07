@@ -45,7 +45,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     life -= damage;
     flashTimer = 0.15;
     if (push) {
-      const speed = rules.knockbackDistance * 10;
+      const speed = rules.knockbackDistance * 10 * (push.strength ?? 1);
       knockback.x = push.x * speed;
       knockback.z = push.z * speed;
     }

@@ -16,7 +16,7 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: angreifen   Leertaste: ausweichen   E: reden   I: Inventar",
+  "controlsHint": "WASD: laufen   Linksklick: angreifen   Rechtsklick: zaubern   Leertaste: ausweichen   E: reden   I: Inventar",
   "lifeLabel": "Leben",
   "manaLabel": "Mana",
   "silverLabel": "Silberlinge",
@@ -34,7 +34,10 @@
     "manaFull": "Dein Mana ist schon voll.",
     "healed": "{n} Leben geheilt.",
     "manaRestored": "{n} Mana zurück.",
-    "nowEquipped": "{name} ausgerüstet."
+    "nowEquipped": "{name} ausgerüstet.",
+    "spells": "Zauber",
+    "selected": "ausgewählt",
+    "nowSelected": "{name} ausgewählt. Rechtsklick wirkt den Zauber."
   },
   "shop": {
     "hint": "W/S: wählen   E: kaufen   Esc: schliessen",
@@ -53,5 +56,15 @@
     "chestEmpty": "Die Truhe ist leer.",
     "revived": "Das Kirschblütenblatt leuchtet auf. Du stehst wieder!",
     "weapon": "{name} erhalten und ausgerüstet."
+  },
+  "spellLabel": "Zauber",
+  "noSpell": "keiner",
+  "magic": {
+    "learned": "Neuer Zauber: {name}!",
+    "noMana": "Zu wenig Mana.",
+    "lifeFull": "Deine Leben sind schon voll.",
+    "noSpell": "Du kennst noch keinen Zauber.",
+    "dragonOnly": "Das geht nur im Drachenflug.",
+    "manaCost": "{n} Mana"
   }
 }

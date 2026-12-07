@@ -1,6 +1,7 @@
 {
   "chargeTime": 1.2,
   "attackDuration": 0.25,
+  "castDuration": 0.3,
   "attackRange": 1.1,
   "attackArcDegrees": 140,
   "knockbackDistance": 1.2,

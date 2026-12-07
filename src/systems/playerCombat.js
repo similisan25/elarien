@@ -56,6 +56,13 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     return true;
   }
 
+  // Casting a spell: a short pose like a swing; no moving meanwhile. False while busy.
+  function beginCast() {
+    if (busy()) return false;
+    state.attackTimer = rules.castDuration;
+    return true;
+  }
+
   function dodge(dirX, dirZ) {
     if (busy() || state.dodgeCooldown > 0) return false;
     state.dodgeTimer = rules.dodge.duration;
@@ -93,5 +100,5 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     numbers.show(position, state.maxLife, 'heal');
   }
 
-  return { state, update, attack, dodge, takeDamage, invulnerable, busy, reset, revive, dodgeSpeed: rules.dodge.speed };
+  return { state, stats, update, attack, beginCast, dodge, takeDamage, invulnerable, busy, reset, revive, dodgeSpeed: rules.dodge.speed };
 }
