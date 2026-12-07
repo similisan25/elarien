@@ -14,7 +14,8 @@ import { createTitleCameraPath } from './world/titleCameraPath.js';
 import { createPlayer } from './entities/player.js';
 import { createEffects } from './entities/effects.js';
 import { createEnemyManager } from './systems/enemyManager.js';
-import { endInputFrame } from './core/input.js';
+import { createNpcManager } from './systems/npcManager.js';
+import { endInputFrame, wasPressed } from './core/input.js';
 import { endMouseFrame } from './core/mouse.js';
 import { showTitleScreen } from './ui/titleScreen.js';
 import { showCharacterSelect } from './ui/characterSelect.js';
@@ -22,6 +23,8 @@ import { startPetals } from './ui/petals.js';
 import { fadeThrough } from './ui/fade.js';
 import { createDebugOverlay } from './ui/debugOverlay.js';
 import { createDamageNumbers } from './ui/damageNumbers.js';
+import { createDialogBox } from './ui/dialogBox.js';
+import { createInteractPrompt } from './ui/interactPrompt.js';
 import characters from '../data/characters.json';
 import weapons from '../data/weapons.json';
 import texts from '../data/texts.json';
@@ -50,6 +53,8 @@ handleResize(renderer, rig.camera);
 const effects = createEffects(scene);
 const numbers = createDamageNumbers();
 const enemies = createEnemyManager({ scene, map: testMap, grid, walkability, effects });
+const npcs = createNpcManager({ scene, map: testMap, grid, dialogBox: createDialogBox() });
+const prompt = createInteractPrompt();
 
 let player = null; // created after the character choice
 let overlay = null;
@@ -107,11 +112,21 @@ renderer.setAnimationLoop((timestamp) => {
   water.userData.update(dt, time);
   effects.update(dt);
   if (player) {
-    player.update(dt, enemies.list);
-    enemies.update(dt, player);
+    // While talking the game stands still.
+    if (!npcs.isTalking()) {
+      player.update(dt, enemies.list, npcs.list);
+      enemies.update(dt, player);
+      const partner = player.combat.state.life > 0 ? npcs.nearest(player) : null;
+      if (partner && wasPressed('KeyE')) npcs.talk(partner, player);
+      prompt.update(npcs.isTalking() ? null : partner?.position, rig.camera);
+    } else {
+      prompt.update(null, rig.camera);
+    }
+    npcs.update(dt, player);
     rig.follow(player.position, dt);
     overlay.update(dt);
   } else {
+    npcs.update(dt, null);
     titlePath.update(time);
     rig.follow(titlePath.target, dt);
   }

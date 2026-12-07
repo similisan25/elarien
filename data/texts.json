@@ -16,6 +16,6 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: angreifen   Leertaste: ausweichen",
+  "controlsHint": "WASD: laufen   Linksklick: angreifen   Leertaste: ausweichen   E: reden",
   "lifeLabel": "Leben"
 }

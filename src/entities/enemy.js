@@ -13,7 +13,8 @@ export function createEnemy({ type, data, home, grid, walkability, effects }) {
   const group = new THREE.Group();
   const animator = createSpriteAnimator(characterSheetUrl(data.sprite, 'Monster'), 4);
   const sprite = createBillboard(animator.texture, 0.9);
-  sprite.material.color.set(data.tint ?? '#ffffff');
+  const tint = new THREE.Color(data.tint ?? '#ffffff');
+  sprite.material.color.copy(tint);
   const shadow = createBlobShadow(0.7);
   shadow.position.y = 0.02;
   group.add(sprite, shadow);
@@ -113,7 +114,9 @@ export function createEnemy({ type, data, home, grid, walkability, effects }) {
     animator.update(dt);
 
     flashTimer = Math.max(0, flashTimer - dt);
-    sprite.material.emissive.set(flashTimer > 0 ? '#ffffff' : '#000000');
+    // Flash bright white when hit.
+    if (flashTimer > 0) sprite.material.color.setScalar(4);
+    else sprite.material.color.copy(tint);
 
     const ground = grid.surfaceHeight(position.x, position.z);
     position.y += (ground - position.y) * (1 - Math.exp(-15 * dt));

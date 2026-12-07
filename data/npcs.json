@@ -1,0 +1,12 @@
+{
+  "odran": {
+    "name": "Meister Odran",
+    "sprite": "Master",
+    "dialogs": ["odran_danach", "odran_fest"]
+  },
+  "mira": {
+    "name": "Mira",
+    "sprite": "Villager3",
+    "dialogs": ["mira_laternen_fertig", "mira_laternen"]
+  }
+}

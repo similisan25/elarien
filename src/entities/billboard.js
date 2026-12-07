@@ -1,21 +1,12 @@
 import * as THREE from 'three';
 
-// The camera looks down at 50°, which squashes upright pictures.
-// Stretching them by this factor makes sprites look like their pixel art again.
-const CAMERA_TILT_DEG = 50;
-const HEIGHT_FIX = 1 / Math.cos(THREE.MathUtils.degToRad(CAMERA_TILT_DEG));
-
-// Upright picture standing on the ground (feet at the origin), facing the camera.
-// The camera never rotates, so the picture never needs to turn.
+// Pixel picture of a character, standing on the ground with its feet at the origin.
+// It always lies flat towards the screen, so it never looks skewed at the screen edges,
+// and it is drawn at the depth of its feet, so walls behind it never cut into it.
 export function createBillboard(texture, width = 1) {
-  const geometry = new THREE.PlaneGeometry(width, width * HEIGHT_FIX);
-  geometry.translate(0, (width * HEIGHT_FIX) / 2, 0);
-  const material = new THREE.MeshLambertMaterial({
-    map: texture,
-    alphaTest: 0.5,
-    side: THREE.DoubleSide,
-  });
-  const mesh = new THREE.Mesh(geometry, material);
-  mesh.receiveShadow = true;
-  return mesh;
+  const material = new THREE.SpriteMaterial({ map: texture, alphaTest: 0.5 });
+  const sprite = new THREE.Sprite(material);
+  sprite.center.set(0.5, 0); // anchor at the bottom middle (the feet)
+  sprite.scale.set(width, width, 1);
+  return sprite;
 }
