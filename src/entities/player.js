@@ -30,7 +30,8 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
   }
   placeAt(start);
 
-  function update(dt, enemies) {
+  // blockers: villagers the player cannot walk through.
+  function update(dt, enemies, blockers = []) {
     combat.update(dt);
     const s = combat.state;
     const dir = moveDirection();
@@ -49,7 +50,7 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
       vx += dir.x * SPEED;
       vz += dir.z * SPEED;
     }
-    walkability.move(position, vx * dt, vz * dt, RADIUS);
+    walkability.move(position, vx * dt, vz * dt, RADIUS, blockers);
 
     animator.setDirection(directionFromVector(facing.x, facing.z));
     if (s.dodgeTimer > 0) animator.setPose('dodge');
@@ -67,10 +68,21 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
     group.position.copy(position);
   }
 
+  // Turn towards a point (e.g. the villager you talk to).
+  function lookAt(point) {
+    const dx = point.x - position.x;
+    const dz = point.z - position.z;
+    const len = Math.hypot(dx, dz) || 1;
+    facing = { x: dx / len, z: dz / len };
+    animator.setDirection(directionFromVector(facing.x, facing.z));
+    animator.setPose('idle');
+    animator.update(0);
+  }
+
   function respawn(cell) {
     placeAt(cell);
     combat.reset();
   }
 
-  return { object: group, position, combat, update, respawn };
+  return { object: group, position, combat, update, respawn, lookAt };
 }

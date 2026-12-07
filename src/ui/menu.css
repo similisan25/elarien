@@ -147,3 +147,106 @@
   text-shadow: 2px 2px 0 #2a1030, -1px -1px 0 #2a1030;
   -webkit-font-smoothing: none;
 }
+
+/* Dialog window (sizes are 3x the 300x58 pixel-art box) */
+.dialog-layer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+  font-family: 'NinjaPixel', monospace;
+  -webkit-font-smoothing: none;
+  word-spacing: 0.4em;
+  user-select: none;
+}
+.dialog-box {
+  position: relative;
+  width: 900px;
+  height: 174px;
+  background: url('../../assets/ninja-adventure/Ui/Dialog/DialogBox.png') 0 0 / 100% 100% no-repeat;
+  image-rendering: pixelated;
+}
+.dialog-box.with-portrait {
+  background-image: url('../../assets/ninja-adventure/Ui/Dialog/DialogBoxFaceset.png');
+}
+.dialog-name {
+  position: absolute;
+  left: 9px;
+  top: 2px;
+  width: 201px;
+  height: 28px;
+  line-height: 28px;
+  text-align: center;
+  font-size: 20px;
+  color: #fff4e0;
+}
+.dialog-portrait {
+  position: absolute;
+  left: 16px;
+  top: 38px;
+  width: 114px;
+  height: 114px;
+  image-rendering: pixelated;
+  display: none;
+}
+.with-portrait .dialog-portrait { display: block; }
+.dialog-text {
+  position: absolute;
+  left: 36px;
+  right: 36px;
+  top: 44px;
+  font-size: 22px;
+  line-height: 1.45;
+  color: #3a2418;
+}
+.with-portrait .dialog-text { left: 162px; }
+.dialog-more {
+  position: absolute;
+  right: 26px;
+  bottom: 18px;
+  font-size: 16px;
+  color: #8a3a10;
+  animation: blink 0.8s steps(2) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.dialog-choices {
+  position: absolute;
+  right: 12px;
+  bottom: 186px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+}
+.dialog-choice {
+  font: inherit;
+  word-spacing: inherit;
+  font-size: 20px;
+  color: #3a2418;
+  padding: 2px 18px;
+  border: 12px solid transparent;
+  border-image: url('../../assets/ninja-adventure/Ui/Dialog/ChoiceBox.png') 4 fill / 12px;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.dialog-choice.focused { color: #c0400a; }
+.dialog-choice.focused::before { content: '> '; }
+
+/* "E" hint above characters you can talk to */
+.interact-prompt {
+  position: fixed;
+  left: 0;
+  top: 0;
+  padding: 2px 8px;
+  font-family: 'NinjaPixel', monospace;
+  font-size: 18px;
+  color: #3a2418;
+  background: #fff4e0;
+  border: 3px solid #3a2418;
+  border-radius: 4px;
+  pointer-events: none;
+  -webkit-font-smoothing: none;
+}

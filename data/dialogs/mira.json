@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mira_laternen",
+    "speaker": "Mira",
+    "lines": [
+      { "text": "Hallo Ana! Hilfst du mir mit den Laternen?", "only": "ana" },
+      { "text": "Hallo Simon! Hast du die Haken für die Laternen geschmiedet?", "only": "simon" },
+      {
+        "text": "Es fehlen noch drei Stück am Teich.",
+        "choices": [
+          { "text": "Klar, ich helfe dir.", "setFlag": "laternen_geholfen", "next": "mira_danke" },
+          { "text": "Ich habe gerade keine Zeit." },
+          { "text": "Laternen? Welches Fest?", "next": "mira_fest_erklaert" }
+        ]
+      },
+      { "text": "Schade. Dann frage ich Meister Odran. Der hat immer Zeit." }
+    ]
+  },
+  {
+    "id": "mira_danke",
+    "speaker": "Mira",
+    "lines": [
+      { "text": "Du bist die Beste!", "only": "ana" },
+      { "text": "Du bist der Beste!", "only": "simon" },
+      { "text": "Heute Abend leuchtet ganz Brunnwald. Das wird wunderschön." }
+    ]
+  },
+  {
+    "id": "mira_fest_erklaert",
+    "speaker": "Mira",
+    "lines": [
+      { "text": "Das Laternenfest! Einmal im Jahr singen wir dem alten Liedstein ein Lied." },
+      { "text": "Meister Odran sagt, früher hätten die Drachen mitgesungen. Ob das stimmt?" }
+    ]
+  },
+  {
+    "id": "mira_laternen_fertig",
+    "speaker": "Mira",
+    "condition": { "flag": "laternen_geholfen" },
+    "lines": [{ "text": "Danke nochmals für die Hilfe mit den Laternen!" }]
+  }
+]

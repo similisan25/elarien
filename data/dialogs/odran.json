@@ -1,0 +1,36 @@
+[
+  {
+    "id": "odran_fest",
+    "speaker": "Meister Odran",
+    "lines": [
+      { "text": "Ah, da bist du ja! Das Laternenfest beginnt bald." },
+      { "text": "Ana, könntest du mir einen Gefallen tun? Deine heilenden Hände sind heute Abend gefragt.", "only": "ana" },
+      { "text": "Simon, könntest du mir einen Gefallen tun? In der Schmiede wartet heute niemand auf dich.", "only": "simon" },
+      {
+        "text": "In der alten Brunnenruine summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort unten.",
+        "choices": [
+          { "text": "Ich sehe nach.", "setFlag": "quest_ruine" },
+          { "text": "Später.", "next": "odran_spaeter" }
+        ]
+      },
+      { "text": "Danke. Und sei vorsichtig: Die Schatten werden länger, seit der Nebel näher kommt." }
+    ]
+  },
+  {
+    "id": "odran_spaeter",
+    "speaker": "Meister Odran",
+    "lines": [
+      { "text": "Natürlich, natürlich. Geniess zuerst das Fest." },
+      { "text": "Aber vergiss das Summen nicht. Manche Lieder warten nicht ewig." }
+    ]
+  },
+  {
+    "id": "odran_danach",
+    "speaker": "Meister Odran",
+    "condition": { "flag": "quest_ruine" },
+    "lines": [
+      { "text": "Die Brunnenruine liegt hinter dem Hügel im Westen." },
+      { "text": "Nimm dich vor den Schemen in Acht. Sie fürchten das Licht, aber Licht haben wir noch keines." }
+    ]
+  }
+]
