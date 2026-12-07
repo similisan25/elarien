@@ -1,0 +1,138 @@
+/* Shared look for menus: pixel font and wooden UI from the Ninja Adventure pack. */
+@font-face {
+  font-family: 'NinjaPixel';
+  src: url('../../assets/ninja-adventure/Ui/Font/NormalFont.ttf') format('truetype');
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-family: 'NinjaPixel', monospace;
+  color: #fff4e0;
+  image-rendering: pixelated;
+  user-select: none;
+  -webkit-font-smoothing: none;
+  word-spacing: 0.4em; /* the pixel font's space is very narrow */
+}
+
+.screen.title-screen {
+  background: linear-gradient(to bottom, rgba(60, 20, 90, 0.75), rgba(247, 168, 196, 0.15) 60%, rgba(60, 20, 90, 0.5));
+}
+
+.screen.select-screen {
+  background: rgba(40, 15, 60, 0.7);
+}
+
+.game-title {
+  font-size: 96px;
+  margin: 0;
+  letter-spacing: 6px;
+  color: #ffe3f0;
+  text-shadow: 6px 6px 0 #5b2a86, 0 0 24px rgba(255, 180, 220, 0.6);
+}
+
+.game-subtitle {
+  font-size: 32px;
+  margin: -12px 0 24px;
+  color: #ffd2a8;
+  text-shadow: 3px 3px 0 #3a1858;
+}
+
+.panel {
+  border: 18px solid transparent;
+  border-image: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/nine_path_panel.png') 6 fill / 18px;
+  image-rendering: pixelated;
+  padding: 8px 16px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 280px;
+}
+
+.menu-button {
+  font: inherit;
+  word-spacing: inherit;
+  font-size: 32px;
+  color: #3a1d10;
+  padding: 0 16px;
+  border: 9px solid transparent;
+  border-image: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/button_normal.png') 3 4 fill / 9px 12px;
+  background: none;
+  cursor: pointer;
+}
+
+.menu-button.focused {
+  border-image-source: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/button_hover.png');
+  color: #fff;
+  text-shadow: 2px 2px 0 #8a3a10;
+}
+
+.menu-button:disabled {
+  border-image-source: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/button_pressed.png');
+  color: rgba(255, 230, 210, 0.45);
+  cursor: default;
+}
+
+.heading {
+  font-size: 48px;
+  margin: 0;
+  text-shadow: 4px 4px 0 #5b2a86;
+}
+
+.card-row {
+  display: flex;
+  gap: 40px;
+}
+
+.character-card {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  opacity: 0.75;
+  transform: scale(0.95);
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.character-card.focused {
+  opacity: 1;
+  transform: scale(1.05);
+  border-image-source: url('../../assets/ninja-adventure/Ui/Theme/Theme Wood/nine_path_panel_2.png');
+}
+
+.character-card canvas {
+  image-rendering: pixelated;
+}
+
+.card-name { font-size: 40px; color: #fff; text-shadow: 3px 3px 0 #8a3a10; }
+.card-role { font-size: 20px; color: #ffe0b0; }
+.card-text { font-size: 16px; text-align: center; color: #fff4e0; min-height: 20px; }
+
+.stat-row { display: flex; align-items: center; gap: 8px; width: 100%; font-size: 16px; }
+.stat-row span:first-child { width: 72px; }
+.stat-bar { flex: 1; height: 10px; background: #3a1d10; border: 2px solid #1e0e08; }
+.stat-bar div { height: 100%; background: #ffb347; }
+
+.hint { font-size: 16px; color: #ffe0f0; text-shadow: 2px 2px 0 #3a1858; }
+
+.fade {
+  position: fixed;
+  inset: 0;
+  background: #120818;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s;
+}
+.fade.visible { opacity: 1; }
+
+.petals { position: fixed; inset: 0; pointer-events: none; }
