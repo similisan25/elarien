@@ -408,4 +408,15 @@
 .quest-entry.dim { opacity: 0.55; }
 .quest-title { font-size: 22px; color: #3a1d10; }
 .quest-task { font-size: 18px; line-height: 1.35; }
-.pause-resume { align-self: center; margin-top: 8px; font-size: 22px; padding: 4px 24px; }
+.pause-buttons { display: flex; justify-content: center; gap: 16px; margin-top: 8px; }
+.pause-resume { font-size: 22px; padding: 4px 24px; }
+
+/* Options window (volume) */
+.options-window { width: 520px; }
+.options-row { display: flex; align-items: center; gap: 10px; padding: 6px 8px; font-size: 22px; }
+.options-row.focused { background: rgba(255, 244, 224, 0.55); color: #c0400a; }
+.options-label { flex: 1; }
+.volume-button { font-size: 20px; padding: 0 8px; line-height: 1.2; }
+.volume-bar { display: flex; gap: 3px; }
+.volume-block { width: 14px; height: 22px; background: rgba(58, 29, 16, 0.25); }
+.volume-block.on { background: #c0400a; }

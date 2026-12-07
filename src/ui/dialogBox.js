@@ -1,5 +1,6 @@
 import { el } from './dom.js';
 import { createMenuNavigation } from './menuNavigation.js';
+import { playSound } from '../core/audio.js';
 
 const CHARS_PER_SECOND = 45;
 const ADVANCE_KEYS = ['KeyE', 'Enter', 'NumpadEnter', 'Space'];
@@ -32,11 +33,16 @@ export function createDialogBox() {
 
     return new Promise((resolve) => {
       let shown = 0;
+      let blipped = 0; // a soft "voice" blip every few letters
       let typing = true;
       const start = performance.now();
       const timer = setInterval(() => {
         shown = Math.min(message.length, Math.floor(((performance.now() - start) / 1000) * CHARS_PER_SECOND));
         text.textContent = message.slice(0, shown);
+        if (shown - blipped >= 3) {
+          blipped = shown;
+          playSound('type', { pitch: 0.15 });
+        }
         if (shown >= message.length) finishTyping();
       }, 16);
 

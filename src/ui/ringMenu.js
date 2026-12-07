@@ -8,6 +8,7 @@ import items from '../../data/items.json';
 import spells from '../../data/spells.json';
 import weapons from '../../data/weapons.json';
 import texts from '../../data/texts.json';
+import { playSound } from '../core/audio.js';
 
 const t = texts.ring;
 const RINGS = ['items', 'spells', 'weapons'];
@@ -89,6 +90,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
   function rotate(delta) {
     if (!entries.length) return;
     memory.turn[memory.ring] += delta;
+    playSound('menuMove');
     message.textContent = '';
     place();
   }
@@ -103,6 +105,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
 
   function switchRing(delta) {
     memory.ring = (memory.ring + delta + RINGS.length) % RINGS.length;
+    playSound('menuMove');
     message.textContent = '';
     build();
   }
@@ -110,6 +113,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
   function confirm() {
     const entry = entries[selectedIndex()];
     if (!entry) return;
+    if (entry.kind !== 'item') playSound('menuOk'); // items make their own sound when used
     if (entry.kind === 'item') message.textContent = useItem(entry.id, { inventory, player, numbers }).message;
     if (entry.kind === 'spell') {
       spellbook.select(entry.id);
@@ -137,6 +141,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
   }
 
   function close() {
+    playSound('menuBack');
     window.removeEventListener('keydown', onKey);
     layer.removeEventListener('wheel', onWheel);
     layer.remove();

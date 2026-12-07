@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { runDialog, getDialog } from './dialogRunner.js';
 import { setFlag, clearFlag, asList } from './flags.js';
+import { playMusic } from '../core/audio.js';
 
 // All cutscenes from data/cutscenes/*.json, by id. A file holds one cutscene or a list.
 const files = import.meta.glob('../../data/cutscenes/*.json', { eager: true, import: 'default' });
@@ -20,7 +21,7 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "walk": "hero" | "<npc>", "to": [x, z], "wait": false }  walk to a cell
 //   { "look": "hero" | "<npc>", "at": "hero" | "<npc>" | [x, z] }
 //   { "setFlag": "x" }, { "clearFlag": "x" }
-//   { "music": "<track>" }                        (music comes in step 13)
+//   { "music": "<track>" | "area" }              change the music ("area": back to the area's own)
 // context() -> { area, player, hero: { name, portraitUrl } } at the moment the scene plays.
 export function createCutscenes({ dialogBox, context }) {
   let playing = false;
@@ -71,7 +72,7 @@ export function createCutscenes({ dialogBox, context }) {
     }
     asList(step.setFlag).forEach(setFlag);
     asList(step.clearFlag).forEach(clearFlag);
-    if (step.music) console.info(`[cutscene] music ${step.music} (music: step 13)`);
+    if (step.music) playMusic(step.music === 'area' ? ctx.area.map.music : step.music);
   }
 
   // Plays a cutscene; the promise resolves when it is over. The game is paused meanwhile.

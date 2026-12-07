@@ -4,8 +4,7 @@
   "menu": {
     "newGame": "Neues Spiel",
     "continue": "Fortsetzen",
-    "options": "Optionen",
-    "comingSoon": "Kommt in einem späteren Schritt"
+    "options": "Optionen"
   },
   "characterSelect": {
     "heading": "Wähle deine Figur",
@@ -94,6 +93,13 @@
     "done": "Abgeschlossen",
     "none": "Noch keine Aufgaben.",
     "resume": "Weiterspielen",
-    "hint": "Esc: weiterspielen"
+    "hint": "Esc: weiterspielen",
+    "options": "Optionen"
+  },
+  "options": {
+    "heading": "Optionen",
+    "music": "Musik",
+    "sounds": "Effekte",
+    "hint": "W/S: wählen   A/D: leiser/lauter   Esc: zurück"
   }
 }

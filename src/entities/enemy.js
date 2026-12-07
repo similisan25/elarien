@@ -4,6 +4,7 @@ import { createBillboard } from './billboard.js';
 import { createBlobShadow } from './blobShadow.js';
 import { characterSheetUrl } from '../core/characterAssets.js';
 import rules from '../../data/combat.json';
+import { playSound } from '../core/audio.js';
 
 const RADIUS = 0.3;
 
@@ -44,6 +45,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     if (!enemy.alive) return;
     life -= damage;
     flashTimer = 0.15;
+    if (damage > 0) playSound('hit', { pitch: 0.1 });
     if (push) {
       const speed = rules.knockbackDistance * 10 * (push.strength ?? 1);
       knockback.x = push.x * speed;
@@ -55,6 +57,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
       enemy.alive = false;
       group.visible = false;
       effects.smoke(position);
+      playSound('enemyDefeated', { pitch: 0.1 });
       enemy.respawnTimer = data.respawnTime;
       onDefeated?.(enemy);
     }
