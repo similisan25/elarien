@@ -9,7 +9,11 @@
     "bosskampf": "Musics/17 - Fight.ogg",
     "mystisch": "Musics/13 - Mystical.ogg",
     "traurig": "Musics/7 - Sad Theme.ogg",
-    "wald_frei": "Musics/11 - Clearing.ogg"
+    "wald_frei": "Musics/11 - Clearing.ogg",
+    "moor": "Musics/37 - Dark Forest.ogg",
+    "dame": "Musics/14 - Curse.ogg",
+    "turm": "Musics/16 - Melancholia.ogg",
+    "aurin": "Musics/19 - Ascension.ogg"
   },
   "sounds": {
     "swing": {

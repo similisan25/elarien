@@ -46,5 +46,27 @@
       }
     ],
     "doneText": "Der Flüsterwald singt wieder."
+  },
+  "akt2": {
+    "title": "Das Nebelmoor",
+    "steps": [
+      {
+        "text": "Bring das alte Windrad auf dem Hügel mit Windstoss in Gang.",
+        "doneWhen": "windrad_moor"
+      },
+      {
+        "text": "Folge dem Weg nach Osten zum Reiterturm.",
+        "doneWhen": "graufang_gesehen"
+      },
+      {
+        "text": "Besiege den Wächter des Turms.",
+        "doneWhen": "besiegt_graufang"
+      },
+      {
+        "text": "Lies das alte Buch beim Turm.",
+        "doneWhen": "tagebuch_gelesen"
+      }
+    ],
+    "doneText": "Aurin ist geschlüpft, und der zweite Liedstein singt wieder."
   }
 }

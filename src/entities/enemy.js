@@ -5,13 +5,15 @@ import { createBlobShadow } from './blobShadow.js';
 import { characterSheetUrl } from '../core/characterAssets.js';
 import rules from '../../data/combat.json';
 import { playSound } from '../core/audio.js';
+import { MOVES } from './enemyMoves.js';
 
 const RADIUS = 0.3;
 
 // One enemy. Simple behaviour (design.md, section 5):
 // roam around home -> notice the player -> chase and attack -> back off briefly.
 // data.behavior changes how it chases: "hop" (Pilzling: hops, then lunges),
-// "flutter" (Nebelfalter: zigzags in the air, hard to see).
+// "flutter" (Nebelfalter: zigzags in the air, hard to see), "dive" (Moorkriecher) and
+// "wisp" (Irrlicht), see enemyMoves.js.
 export function createEnemy({ type, data, home, grid, walkability, effects, onDefeated }) {
   const group = new THREE.Group();
   const animator = createSpriteAnimator(characterSheetUrl(data.sprite, 'Monster', data.sheet), 4);
@@ -29,7 +31,13 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
   const position = new THREE.Vector3();
   const velocity = { x: 0, z: 0 };
   const knockback = { x: 0, z: 0 };
-  const enemy = { type, data, position, radius: RADIUS, alive: true, object: group, hit, update, revive };
+  const move = MOVES[data.behavior]?.({ data, position, velocity, moveTowards, effects, grid, group }) ?? null;
+  const enemy = {
+    type, data, position, radius: RADIUS, alive: true, object: group, hit, update, revive,
+    get hidden() {
+      return Boolean(move?.hidden); // under water: cannot be hit
+    },
+  };
 
   let life = data.life;
   let state = 'roam';
@@ -48,11 +56,12 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     state = 'roam';
     enemy.alive = true;
     group.visible = true;
+    move?.reset?.();
   }
   revive();
 
   function hit(damage, push) {
-    if (!enemy.alive) return;
+    if (!enemy.alive || enemy.hidden) return 0;
     life -= damage;
     flashTimer = 0.15;
     if (damage > 0) playSound('hit', { pitch: 0.1 });
@@ -66,6 +75,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     if (life <= 0) {
       enemy.alive = false;
       group.visible = false;
+      move?.clear?.();
       effects.smoke(position);
       playSound('enemyDefeated', { pitch: 0.1 });
       enemy.respawnTimer = data.respawnTime;
@@ -86,7 +96,9 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
   // Chasing the hero, in the enemy's own way.
   function chase(dt, player, toPlayer) {
     const p = player.position;
-    if (data.behavior === 'hop') {
+    if (move) {
+      move.chase(dt, player, toPlayer);
+    } else if (data.behavior === 'hop') {
       lungeCooldown -= dt;
       if (lunge > 0) {
         lunge -= dt;
@@ -123,7 +135,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     } else if (toPlayer < data.detectRange && player.combat.state.life > 0) {
       state = 'chase';
       chase(dt, player, toPlayer);
-      if (toPlayer < data.attackRange) {
+      if (toPlayer < data.attackRange && !enemy.hidden) {
         player.combat.takeDamage(data.damage, player.position, position);
         state = 'retreat';
         stateTimer = data.retreatTime;
@@ -131,6 +143,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     } else {
       // Roam: walk slowly to random spots near home, with short pauses.
       state = 'roam';
+      move?.calm?.();
       if (!roamTarget || stateTimer <= 0) {
         const a = Math.random() * Math.PI * 2;
         const r = Math.random() * data.roamRadius;
@@ -145,6 +158,8 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     if (!enemy.alive) return;
     clock += dt;
     think(dt, player);
+    move?.update?.(dt, player);
+    sprite.visible = !enemy.hidden; // only the shadow shows where he swims
     const damping = Math.exp(-10 * dt);
     knockback.x *= damping;
     knockback.z *= damping;
@@ -167,6 +182,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
 
   // How high above the ground the sprite floats: Schemen hover, Pilzlinge hop, Falter fly.
   function lift() {
+    if (move) return move.lift(clock);
     if (data.behavior === 'hop') return lunge > 0 ? 0.25 : Math.abs(Math.sin((clock % 0.9) * Math.PI / 0.4)) * 0.15 * (clock % 0.9 < 0.4);
     if (data.behavior === 'flutter') return 0.5 + Math.sin(clock * 3) * 0.12;
     return Math.sin(clock * 3.3 + home.x) * 0.05;

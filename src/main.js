@@ -102,7 +102,8 @@ const cutscenes = createCutscenes({
     return {
       area: world.area,
       player,
-      companion: world.companion,
+      companions: world.companions,
+      effects,
       hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) },
       reloadArea: (cell) => world.reload(player, cell).then(() => (area = world.area)),
       fogWave: world.fogWave,
@@ -229,7 +230,8 @@ function play(dt) {
   player.update(dt, enemies.list, interactions.blockers());
   enemies.update(dt, player);
   pickups.update(dt, player);
-  magic.update(dt, enemies.list);
+  magic.update(dt, area.spellTargets());
+  area.windmills.update(dt);
   const alive = player.combat.state.life > 0;
   const target = alive ? interactions.nearest(player) : null;
   if (target && wasPressed('KeyE')) target.use();

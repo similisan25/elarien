@@ -1,0 +1,107 @@
+[
+  {
+    "id": "graue_dame_angebot",
+    "speaker": "Graue Dame",
+    "lines": [
+      { "text": "Du bist müde, Kind. Ich sehe es an deinen Schritten." },
+      { "text": "Der alte Mann in deinem Dorf hat dich vergessen. Das tut weh, nicht wahr?" },
+      {
+        "text": "Vergiss Odran, dann tut es nicht mehr weh. Ein Wort von dir genügt.",
+        "choices": [
+          { "text": "Ja … ich will ihn vergessen.", "setFlag": "graue_dame_angenommen", "next": "graue_dame_ja" },
+          { "text": "Nein. Ich vergesse niemanden.", "setFlag": "graue_dame_abgelehnt", "next": "graue_dame_nein" }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "graue_dame_ja",
+    "speaker": "Graue Dame",
+    "lines": [
+      { "text": "So ist es gut. Spürst du es? Schon wird es leiser in dir." },
+      { "text": "Wir sehen uns wieder. Bei meinem Herrn." }
+    ]
+  },
+  {
+    "id": "graue_dame_nein",
+    "speaker": "Graue Dame",
+    "lines": [
+      { "text": "Wie du willst. Dann trag deinen Schmerz. Er wird schwerer, Schritt für Schritt." },
+      { "text": "Morvain wartet. Er wartet auf jeden." }
+    ]
+  },
+  {
+    "id": "graue_dame_wieder",
+    "speaker": "Graue Dame",
+    "lines": [{ "text": "…" }]
+  },
+  {
+    "id": "fischer_danach",
+    "speaker": "Fischer Bruno",
+    "condition": { "flag": "liedstein2_befreit" },
+    "lines": [
+      { "text": "Hörst du? Der Turm singt wieder. Seither beissen die Fische." },
+      { "text": "Nur der eine nicht. Noch nicht. Aber ich habe Zeit." }
+    ]
+  },
+  {
+    "id": "fischer_gruss",
+    "speaker": "Fischer Bruno",
+    "lines": [
+      { "text": "Pssst! Nicht so laut. Du verscheuchst mir den Fisch." },
+      { "text": "Welchen Fisch? DEN Fisch. Den einen. Ich warte seit hundert Jahren auf ihn." },
+      { "text": "Hundert Jahre? Ungefähr. Im Nebel zählt es sich schlecht." },
+      {
+        "text": "Du siehst aus, als hättest du etwas verloren. Etwas Wichtiges. Komisch, nicht?",
+        "condition": { "flag": "graue_dame_angenommen" }
+      },
+      {
+        "text": "Du hast der Grauen Dame Nein gesagt? Mutig. Mir hat sie meinen Namen genommen. Bruno heisse ich. Glaube ich.",
+        "condition": { "flag": "graue_dame_abgelehnt" }
+      },
+      { "text": "Wenn du ihn siehst, den Fisch: Sag ihm, ich bin noch da." }
+    ]
+  },
+  {
+    "id": "moor_haendlerin_dame",
+    "speaker": "Moorhändlerin",
+    "condition": { "flag": "graue_dame_getroffen", "notFlag": "moor_haendlerin_dame_gehoert" },
+    "lines": [
+      { "text": "Du bist der Grauen Dame begegnet. Ich sehe es an deinem Gesicht.", "setFlag": "moor_haendlerin_dame_gehoert" },
+      {
+        "text": "Du hast Ja gesagt … Pass auf dich auf. Wer zu viel vergisst, wird selber grau.",
+        "condition": { "flag": "graue_dame_angenommen" }
+      },
+      {
+        "text": "Und du hast Nein gesagt! Gut so. Erinnerungen sind schwer, aber sie gehören dir.",
+        "condition": { "flag": "graue_dame_abgelehnt" }
+      },
+      {
+        "text": "Brauchst du etwas für den Weg?",
+        "choices": [
+          { "text": "Zeig mir deine Waren.", "openShop": "moor", "next": "moor_haendlerin_tschuess" },
+          { "text": "Vielleicht später." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moor_haendlerin_gruss",
+    "speaker": "Moorhändlerin",
+    "lines": [
+      {
+        "text": "Willkommen im Moor! Elixiere, Tropfen und eine Klinge, die nicht rostet. Hier rostet nämlich alles.",
+        "choices": [
+          { "text": "Zeig mir deine Waren.", "openShop": "moor", "next": "moor_haendlerin_tschuess" },
+          { "text": "Vielleicht später." }
+        ]
+      },
+      { "text": "Pass auf die Irrlichter auf. Die locken dich ins Wasser und lachen dann." }
+    ]
+  },
+  {
+    "id": "moor_haendlerin_tschuess",
+    "speaker": "Moorhändlerin",
+    "lines": [{ "text": "Viel Glück! Und bleib auf den Wegen." }]
+  }
+]

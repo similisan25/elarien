@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { runDialog, getDialog, hooks } from './dialogRunner.js';
+import { runDialog, getDialog, hooks, conditionMet } from './dialogRunner.js';
 import { setFlag, clearFlag, asList } from './flags.js';
 import { playMusic } from '../core/audio.js';
 
@@ -17,6 +17,7 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "wait": 1 }                                 pause in seconds
 //   { "camera": [x, z] | "hero" | "<npc>", "time": 1.5 }  move the camera there
 //   { "say": "Text", "who": "hero" | "<npc>", "only": "ana" }  one line in the dialog box
+//   any step may have "if": { "flag": "x", "notFlag": "y" }: it is skipped unless that holds
 //   { "dialog": "<dialog id>", "who": "<npc>" }   a whole dialog from data/dialogs
 //   { "walk": "hero" | "<npc>", "to": [x, z], "wait": false }  walk to a cell
 //   { "look": "hero" | "<npc>", "at": "hero" | "<npc>" | [x, z] }
@@ -28,8 +29,10 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "hint": "Text" }                           a short hint at the top of the screen
 //   { "colorWave": [x, z], "time": 3 }           colour comes back from a cell (end of the fog)
 //   { "greyWave": [x, z], "time": 3 }            the fog takes the colour away
-// Actors: "hero", "fipp" (the companion, once he is free) or a villager of the area.
-// context() -> { area, player, companion, hero: { name, portraitUrl }, reloadArea(), fogWave() }.
+//   { "take": "<item>" }                         takes an item out of the bag (e.g. the egg)
+//   { "burst": "spark" | "smoke" | "light", "at": "hero" | "<npc>" | [x, z] }  a short effect
+// Actors: "hero", a companion once he is there ("fipp", "aurin") or a villager of the area.
+// context() -> { area, player, companions, effects, hero: { name, portraitUrl }, reloadArea(), fogWave() }.
 export function createCutscenes({ dialogBox, toast, context }) {
   let playing = false;
   let cameraTarget = null; // null: the camera follows the hero
@@ -38,7 +41,7 @@ export function createCutscenes({ dialogBox, toast, context }) {
 
   function actor(who, ctx) {
     if (who === 'hero') return ctx.player;
-    if (who === 'fipp') return ctx.companion?.present ? ctx.companion : null;
+    if (ctx.companions[who]) return ctx.companions[who].present ? ctx.companions[who] : null;
     return ctx.area.npcs.list.find((npc) => npc.id === who) ?? null;
   }
 
@@ -55,6 +58,7 @@ export function createCutscenes({ dialogBox, toast, context }) {
   async function runStep(step, ctx) {
     const who = actor(step.who ?? 'hero', ctx);
     if (step.only && step.only !== ctx.player.characterId) return;
+    if (step.if && !conditionMet(step.if)) return; // e.g. only after a choice in a dialog
     if (step.say === undefined) dialogBox.close(); // the box stays open only between lines
     if (step.wait !== undefined && step.walk === undefined) await wait(step.wait);
     if (step.camera !== undefined) {
@@ -82,6 +86,11 @@ export function createCutscenes({ dialogBox, toast, context }) {
     asList(step.clearFlag).forEach(clearFlag);
     if (step.music) playMusic(step.music === 'area' ? ctx.area.map.music : step.music);
     if (step.give) hooks.give?.(step.give, step.count ?? 1);
+    if (step.take) hooks.take?.(step.take);
+    if (step.burst) {
+      const at = pointOf(step.at ?? 'hero', ctx);
+      if (at) ctx.effects.burst(step.burst, at, 2.4, 0.8);
+    }
     if (step.hint) toast.show(step.hint);
     if (step.colorWave) await ctx.fogWave(step.colorWave, false, step.time ?? 3);
     if (step.greyWave) await ctx.fogWave(step.greyWave, true, step.time ?? 3);

@@ -45,7 +45,7 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     playSound('swing', { pitch: 0.08 });
 
     for (const enemy of enemies) {
-      if (!enemy.alive) continue;
+      if (!enemy.alive || enemy.hidden) continue; // hidden in the fog: the sword finds nothing
       const dx = enemy.position.x - position.x;
       const dz = enemy.position.z - position.z;
       const dist = Math.hypot(dx, dz);

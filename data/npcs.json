@@ -38,6 +38,8 @@
   "fipp": {
     "name": "Fipp",
     "sprite": "Spirit",
+    "joinFlag": "fipp_befreit",
+    "idleFlag": "fipp_gewartet",
     "dialogs": [
       "fipp_glas"
     ],
@@ -47,6 +49,40 @@
       "Psst, du da vor dem Bildschirm: Mit W A S D geht es weiter. Nur so als Tipp.",
       "Ich habe gerade ein Blatt gezählt. Es war eins.",
       "Ist das Spiel kaputt? Nein? Dann lauf weiter!"
+    ]
+  },
+  "aurin": {
+    "name": "Aurin",
+    "sprite": "Dragon",
+    "folder": "Monster",
+    "joinFlag": "aurin_geschluepft",
+    "followDistance": 2.1,
+    "side": 0.8,
+    "float": 0
+  },
+  "graue_dame": {
+    "name": "Graue Dame",
+    "sprite": "SorcererBlack",
+    "tint": "#b8b4c8",
+    "opacity": 0.7,
+    "dialogs": [
+      "graue_dame_wieder"
+    ]
+  },
+  "fischer": {
+    "name": "Fischer Bruno",
+    "sprite": "OldMan2",
+    "dialogs": [
+      "fischer_danach",
+      "fischer_gruss"
+    ]
+  },
+  "moor_haendlerin": {
+    "name": "Moorhändlerin",
+    "sprite": "Villager5",
+    "dialogs": [
+      "moor_haendlerin_dame",
+      "moor_haendlerin_gruss"
     ]
   },
   "kuh": {

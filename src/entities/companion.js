@@ -6,18 +6,19 @@ import { characterSheetUrl, characterFacesetUrl } from '../core/characterAssets.
 import { hasFlag, setFlag } from '../systems/flags.js';
 import npcTypes from '../../data/npcs.json';
 
-const FOLLOW_DISTANCE = 1.4; // he stays this close behind the hero
 const TELEPORT_DISTANCE = 8; // too far behind (e.g. after a door): he simply appears
-const FLOAT = 0.35;
 const IDLE_TIME = 25; // seconds of standing still before Fipp gets impatient
 
-// Fipp, the little forest spirit (story.md): once freed (flag "fipp_befreit") he floats
-// after the hero everywhere and can speak in cutscenes (actor "fipp"). When the hero stands
-// still for a long time, he says something cheeky (a secret: flag "fipp_gewartet").
-export function createCompanion({ scene, toast }) {
-  const data = npcTypes.fipp;
+// A friend who follows the hero everywhere once the flag "joinFlag" (data/npcs.json) is set
+// and can speak in cutscenes (actor = his id): Fipp, the little forest spirit (story.md),
+// floats after the hero; Aurin, the young dragon, walks. When the hero stands still for a
+// long time, Fipp says something cheeky ("idleLines"; a secret: flag "idleFlag").
+export function createCompanion({ scene, toast, id }) {
+  const data = npcTypes[id];
+  const folder = data.folder ?? 'Character';
+  const followDistance = data.followDistance ?? 1.4;
   const group = new THREE.Group();
-  const animator = createSpriteAnimator(characterSheetUrl(data.sprite));
+  const animator = createSpriteAnimator(characterSheetUrl(data.sprite, folder), folder === 'Monster' ? 4 : 7);
   const sprite = createBillboard(animator.texture);
   const shadow = createBlobShadow(0.6);
   group.add(sprite, shadow);
@@ -37,15 +38,15 @@ export function createCompanion({ scene, toast }) {
     const moved = lastHero.distanceToSquared(player.position) > 1e-6;
     lastHero.copy(player.position);
     idle = paused || moved ? 0 : idle + dt;
-    if (idle < IDLE_TIME) return;
+    if (idle < IDLE_TIME || !data.idleLines) return;
     idle = 0;
     toast.show(`${data.name}: «${data.idleLines[lineIndex % data.idleLines.length]}»`);
     lineIndex += 1;
-    setFlag('fipp_gewartet');
+    setFlag(data.idleFlag);
   }
 
   function placeNear(player) {
-    position.set(player.position.x - 0.8, player.position.y, player.position.z + 0.6);
+    position.set(player.position.x + (data.side ?? -0.8), player.position.y, player.position.z + 0.6);
   }
 
   // One step towards a point; false once there.
@@ -61,11 +62,11 @@ export function createCompanion({ scene, toast }) {
   }
 
   const companion = {
-    id: 'fipp',
+    id,
     data,
     position,
     object: group,
-    portraitUrl: characterFacesetUrl(data.sprite),
+    portraitUrl: characterFacesetUrl(data.sprite, folder),
     present: false,
     // A new area: Fipp arrives next to the hero.
     enterWorld(newGrid, player) {
@@ -82,7 +83,7 @@ export function createCompanion({ scene, toast }) {
       animator.setDirection(directionFromVector(point.x - position.x, point.z - position.z));
     },
     update(dt, player, paused) {
-      const present = hasFlag('fipp_befreit') && Boolean(player);
+      const present = hasFlag(data.joinFlag) && Boolean(player);
       if (present && !companion.present) placeNear(player);
       companion.present = present;
       group.visible = present;
@@ -100,14 +101,15 @@ export function createCompanion({ scene, toast }) {
         const dist = position.distanceTo(player.position);
         if (dist > TELEPORT_DISTANCE) placeNear(player);
         const speed = dist > 3 ? 6 : 3.5;
-        moving = moveTowards(player.position, speed, dt, FOLLOW_DISTANCE);
+        moving = moveTowards(player.position, speed, dt, followDistance);
       }
       animator.setPose(moving ? 'walk' : 'idle');
       animator.update(dt);
       const ground = grid.surfaceHeight(position.x, position.z);
       position.y += (ground - position.y) * (1 - Math.exp(-10 * dt));
       group.position.copy(position);
-      sprite.position.y = FLOAT + Math.sin(time * 3) * 0.08;
+      const float = data.float ?? 0.35;
+      sprite.position.y = float > 0 ? float + Math.sin(time * 3) * 0.08 : 0;
     },
   };
   return companion;

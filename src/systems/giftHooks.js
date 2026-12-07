@@ -10,6 +10,7 @@ import texts from '../../data/texts.json';
 // getInventory / getSpellbook: the current ones (a new game makes new ones).
 export function connectGiftHooks({ rewards, toast, getInventory, getSpellbook }) {
   hooks.give = (id, count) => rewards.give(weapons[id] ? { weapon: id } : { item: id, count });
+  hooks.take = (id) => getInventory().remove(id);
   hooks.openShop = (id) => openShopWindow({ shop: shops[id], inventory: getInventory() });
   hooks.giveSpell = (id) => {
     if (getSpellbook().learn(id)) toast.show(fill(texts.magic.learned, { name: spells[id].name }));

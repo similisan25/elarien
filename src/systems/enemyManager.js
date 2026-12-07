@@ -1,9 +1,10 @@
 import { createEnemy } from '../entities/enemy.js';
 import { createMossGolem } from '../entities/mossGolem.js';
+import { createShadowWolf } from '../entities/shadowWolf.js';
 import { setFlag } from './flags.js';
 import enemyTypes from '../../data/enemies.json';
 
-const BOSSES = { mossGolem: createMossGolem };
+const BOSSES = { mossGolem: createMossGolem, shadowWolf: createShadowWolf };
 
 // Creates the enemies listed in a map, updates them and brings them back after a while.
 // onDefeated(enemy): called once when an enemy falls (e.g. to drop its loot).

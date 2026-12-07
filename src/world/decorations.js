@@ -5,6 +5,7 @@ import { VIEW_ANGLE_DEG } from '../core/cameraRig.js';
 import natureUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetNature.png';
 import houseUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetHouse.png';
 import eggUrl from '../../assets/ninja-adventure/Items/Food/SeedLargeWhite.png';
+import bookUrl from '../../assets/ninja-adventure/Items/Object/Book.png';
 import decorations from '../../data/decorations.json';
 
 // How far in front of its foot (towards the camera) a picture is drawn, in world units.
@@ -34,6 +35,7 @@ const SHEETS = {
   nature: { url: natureUrl, width: 384, height: 336 },
   house: { url: houseUrl, width: 528, height: 368 },
   egg: { url: eggUrl, width: 14, height: 13 }, // the humming stone egg of the prologue
+  book: { url: bookUrl, width: 16, height: 16 }, // the diary in the tower
 };
 
 // Trees, houses, rocks of a map (Tiled class "deco", design.md, section 10).
