@@ -6,7 +6,7 @@ import characters from '../../data/characters.json';
 import texts from '../../data/texts.json';
 
 // Highest values in the game at the start, used to scale the stat bars.
-const STAT_MAX = { life: 100, mana: 30, attack: 1.2, magic: 1.2 };
+const STAT_MAX = { life: 150, mana: 50, attack: 1.5, magic: 1.5 }; // full bars: Ana
 
 function statRow(label, value, max) {
   const fill = el('div');
