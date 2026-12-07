@@ -24,7 +24,7 @@ Schritt 0.2. Die Geschichte steht in `story.md`. Dieses Dokument beschreibt, **w
 | Aktion | Eingabe |
 |---|---|
 | Laufen | WASD |
-| Angriff (in Mausrichtung) | Linksklick |
+| Angriff (in Blickrichtung der Figur, wie Secret of Mana) | Linksklick |
 | Ausgewählten Zauber wirken (in Mausrichtung) | Rechtsklick |
 | Ausweichrolle | Leertaste |
 | Reden / Aufheben / Öffnen | E |

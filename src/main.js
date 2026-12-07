@@ -107,7 +107,7 @@ renderer.setAnimationLoop((timestamp) => {
   water.userData.update(dt, time);
   effects.update(dt);
   if (player) {
-    player.update(dt, rig.camera, enemies.list);
+    player.update(dt, enemies.list);
     enemies.update(dt, player);
     rig.follow(player.position, dt);
     overlay.update(dt);
