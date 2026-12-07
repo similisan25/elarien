@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { moveDirection, wasPressed } from '../core/input.js';
-import { wasClicked, mouseGroundPoint } from '../core/mouse.js';
+import { wasClicked } from '../core/mouse.js';
 import { createSpriteAnimator, directionFromVector } from './spriteAnimator.js';
 import { createBillboard } from './billboard.js';
 import { createBlobShadow } from './blobShadow.js';
@@ -9,9 +9,8 @@ import { createPlayerCombat } from '../systems/playerCombat.js';
 
 const SPEED = 4; // world units per second (design.md, section 4)
 const RADIUS = 0.3; // size of the character for collisions
-const aim = new THREE.Vector3();
-
 // The player character: sprite, WASD movement, sword attack (left click), dodge roll (space).
+// Like Secret of Mana, the sword always swings in the direction the hero is facing.
 export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start, effects, numbers, onDefeat }) {
   const group = new THREE.Group();
   const animator = createSpriteAnimator(sheetUrl);
@@ -31,25 +30,14 @@ export function createPlayer({ sheetUrl, stats, weapon, grid, walkability, start
   }
   placeAt(start);
 
-  function aimDirection(camera) {
-    if (!mouseGroundPoint(camera, position.y + 0.5, aim)) return facing;
-    const dx = aim.x - position.x;
-    const dz = aim.z - position.z;
-    const len = Math.hypot(dx, dz);
-    return len > 0.01 ? { x: dx / len, z: dz / len } : facing;
-  }
-
-  function update(dt, camera, enemies) {
+  function update(dt, enemies) {
     combat.update(dt);
     const s = combat.state;
     const dir = moveDirection();
     const moving = dir.x !== 0 || dir.z !== 0;
     if (moving && !combat.busy()) facing = { x: dir.x, z: dir.z };
 
-    if (wasClicked(0)) {
-      const a = aimDirection(camera);
-      if (combat.attack(position, a.x, a.z, enemies)) facing = a;
-    }
+    if (wasClicked(0)) combat.attack(position, facing.x, facing.z, enemies);
     if (wasPressed('Space')) combat.dodge(facing.x, facing.z);
 
     let vx = s.knockback.x;
