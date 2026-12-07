@@ -22,6 +22,7 @@ import { collectSave, restoreHero, restoreFlags } from './systems/gameSave.js';
 import { hasSave, readSave, writeSave } from './core/saveGame.js';
 import { playMusic, playSound } from './core/audio.js';
 import { hooks } from './systems/dialogRunner.js';
+import { connectGiftHooks } from './systems/giftHooks.js';
 import { endInputFrame, wasPressed } from './core/input.js';
 import { endMouseFrame, wasClicked } from './core/mouse.js';
 import { showTitleScreen } from './ui/titleScreen.js';
@@ -35,15 +36,11 @@ import { createDialogBox } from './ui/dialogBox.js';
 import { createInteractPrompt } from './ui/interactPrompt.js';
 import { createToast } from './ui/toast.js';
 import { openInventoryWindow } from './ui/inventoryWindow.js';
-import { openShopWindow } from './ui/shopWindow.js';
 import { openPauseMenu } from './ui/pauseMenu.js';
 import { openOptionsWindow } from './ui/optionsWindow.js';
 import { fill } from './ui/text.js';
 import characters from '../data/characters.json';
-import weapons from '../data/weapons.json';
 import texts from '../data/texts.json';
-import shops from '../data/shops.json';
-import spells from '../data/spells.json';
 
 // Entry point: builds the world, shows title screen and character choice, runs the game loop.
 const renderer = createRenderer();
@@ -66,6 +63,7 @@ const rewards = createRewards({ getInventory: () => inventory, toast });
 let magic = null; // spells and loot lying around belong to the area they are in
 let pickups = null;
 const world = createWorld({
+  renderer,
   scene,
   rig,
   toast,
@@ -93,12 +91,7 @@ magic = createMagic({ scene, grid: area.grid, effects, numbers, toast });
 pickups = createPickupManager({ scene, grid: area.grid, rewards });
 const prompt = createInteractPrompt();
 
-// Dialogs can hand out things and open the shop window.
-hooks.give = (id, count) => rewards.give(weapons[id] ? { weapon: id } : { item: id, count });
-hooks.openShop = (id) => openShopWindow({ shop: shops[id], inventory });
-hooks.giveSpell = (id) => {
-  if (spellbook.learn(id)) toast.show(fill(texts.magic.learned, { name: spells[id].name }));
-};
+connectGiftHooks({ rewards, toast, getInventory: () => inventory, getSpellbook: () => spellbook });
 const quests = createQuestLog({ toast });
 hooks.startQuest = (id) => quests.start(id);
 const cutscenes = createCutscenes({
@@ -112,6 +105,7 @@ const cutscenes = createCutscenes({
       companion: world.companion,
       hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) },
       reloadArea: (cell) => world.reload(player, cell).then(() => (area = world.area)),
+      fogWave: world.fogWave,
     };
   },
 });
@@ -127,7 +121,8 @@ let petals = startPetals();
 
 function openTitle() {
   playMusic('titel');
-  showTitleScreen({ onNewGame: openCharacterSelect, onContinue: continueGame, canContinue: hasSave() });
+  const onSecret = () => petals.golden();
+  showTitleScreen({ onNewGame: openCharacterSelect, onContinue: continueGame, canContinue: hasSave(), onSecret });
 }
 
 function openCharacterSelect() {
@@ -178,6 +173,7 @@ function startGame(characterId, saved = null) {
     area = world.load(mapId); // built anew, so chests show the loaded flags
     playMusic(area.map.music);
     quests.sync();
+    world.secrets.sync();
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
       stats: character.stats,
@@ -254,7 +250,7 @@ function play(dt) {
     menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
   } else if (wasPressed('Escape')) {
     const onOptions = () => (menu = openOptionsWindow({ onClose: closeMenu }));
-    menu = openPauseMenu({ entries: quests.entries(), onClose: closeMenu, onOptions });
+    menu = openPauseMenu({ entries: quests.entries(), secrets: world.secrets.summary(), onClose: closeMenu, onOptions });
   }
   prompt.update(area.npcs.isTalking() || menu ? null : target?.position, rig.camera);
 }
@@ -278,7 +274,7 @@ renderer.setAnimationLoop((timestamp) => {
     else prompt.update(null, rig.camera);
     if (scripted) player.update(dt, [], interactions.blockers(), true);
     npcs.update(dt, player);
-    world.update(dt, player);
+    world.update(dt, player, paused);
     songStones.update(dt, paused ? null : player);
     rig.follow(cutscenes.cameraTarget() ?? player.position, dt);
     quests.update();
@@ -291,7 +287,7 @@ renderer.setAnimationLoop((timestamp) => {
     rig.follow(area.titlePath.target, dt);
   }
   numbers.update(dt, rig.camera);
-  renderer.render(scene, rig.camera);
+  world.render(rig.camera, dt);
   endInputFrame();
   endMouseFrame();
 });

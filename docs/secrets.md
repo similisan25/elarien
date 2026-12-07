@@ -1,0 +1,14 @@
+# Geheimnisse (Easter Eggs)
+
+Liste aller Geheimnisse. Spoiler! Die Liste im Spiel steht in `data/secrets.json`: Ein Geheimnis gilt als gefunden, sobald sein Flag gesetzt ist. Im Pausenmenü (Esc) steht «n von N gefunden».
+
+| Geheimnis | Wo | Wie |
+|---|---|---|
+| Höhle hinter dem Wasserfall | Flüsterwald, rechts neben dem Wasserfall ganz oben | Durch die schmale Lücke in der Felswand gehen. Flag `hoehle_entdeckt` |
+| Drachenstatue 1 | In der Höhle | Truhe öffnen (enthält auch die Silberklinge). Flag `chest_hoehle_truhe` |
+| Die Kuh, die Grüezi sagt | Versteckte Alp über dem Flüsterwald | Auf dem moosigen Hügel nördlich der Brücke die Stufe hinauf, ganz nach oben bis zum Kartenrand. Mit der Kuh reden. Flag `kuh_gruezi` |
+| Drachenstatue 2 | Auf der Alp | Truhe öffnen (mit Kirschblütenblatt). Flag `chest_alp_truhe` |
+| Fipp wird ungeduldig | Überall, sobald Fipp dabei ist | 25 Sekunden stillstehen. Fipp sagt jedes Mal etwas anderes. Flag `fipp_gewartet` |
+| Geheimer Code im Titelbild | Titelbildschirm | F I P P tippen: Die Blüten werden golden, Fipp flüstert. Wird nicht gespeichert und zählt nicht mit |
+
+Noch geplant (story.md): drei weitere Drachenstatuen (Aurin wird golden), Morvains geheimes Tagebuch, der Fischer im Moor fängt nach dem Endkampf seinen Fisch.

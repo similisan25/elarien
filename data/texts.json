@@ -94,7 +94,13 @@
     "none": "Noch keine Aufgaben.",
     "resume": "Weiterspielen",
     "hint": "Esc: weiterspielen",
-    "options": "Optionen"
+    "options": "Optionen",
+    "secrets": "Geheimnisse"
+  },
+  "secrets": {
+    "found": "Geheimnis entdeckt: {name} ({n}/{total})",
+    "count": "{n} von {total} gefunden",
+    "titleCode": "Fipp: «Psst! Du hast den geheimen Code gefunden. Nicht weitersagen!»"
   },
   "options": {
     "heading": "Optionen",

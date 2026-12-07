@@ -19,6 +19,16 @@
    "name": "music",
    "type": "string",
    "value": "ruine"
+  },
+  {
+   "name": "fog",
+   "type": "string",
+   "value": "prolog_morgen"
+  },
+  {
+   "name": "fogEnd",
+   "type": "string",
+   "value": "liedstein1_befreit"
   }
  ],
  "tilesets": [

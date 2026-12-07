@@ -26,8 +26,10 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "reloadArea": true | [x, z] }              fade and build the area anew (after flags changed),
 //                                                 optionally with the hero standing at a cell
 //   { "hint": "Text" }                           a short hint at the top of the screen
+//   { "colorWave": [x, z], "time": 3 }           colour comes back from a cell (end of the fog)
+//   { "greyWave": [x, z], "time": 3 }            the fog takes the colour away
 // Actors: "hero", "fipp" (the companion, once he is free) or a villager of the area.
-// context() -> { area, player, companion, hero: { name, portraitUrl }, reloadArea() }.
+// context() -> { area, player, companion, hero: { name, portraitUrl }, reloadArea(), fogWave() }.
 export function createCutscenes({ dialogBox, toast, context }) {
   let playing = false;
   let cameraTarget = null; // null: the camera follows the hero
@@ -81,6 +83,8 @@ export function createCutscenes({ dialogBox, toast, context }) {
     if (step.music) playMusic(step.music === 'area' ? ctx.area.map.music : step.music);
     if (step.give) hooks.give?.(step.give, step.count ?? 1);
     if (step.hint) toast.show(step.hint);
+    if (step.colorWave) await ctx.fogWave(step.colorWave, false, step.time ?? 3);
+    if (step.greyWave) await ctx.fogWave(step.greyWave, true, step.time ?? 3);
     if (step.giveSpell) hooks.giveSpell?.(step.giveSpell);
     if (step.startQuest) hooks.startQuest?.(step.startQuest);
     if (step.reloadArea) {

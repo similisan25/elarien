@@ -1,11 +1,11 @@
 // Image URLs of all character and monster sprites in the asset pack, looked up by
 // folder name (e.g. "Woman"), so JSON data can name a sprite without code changes.
-const sheets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character/*/SpriteSheet,Monster/*/*}.png', {
+const sheets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character/*/SpriteSheet,Monster/*/*,Animal/*/*}.png', {
   eager: true,
   query: '?url',
   import: 'default',
 });
-const facesets = import.meta.glob('../../assets/ninja-adventure/Actor/Character/*/Faceset.png', {
+const facesets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character,Animal}/*/Faceset.png', {
   eager: true,
   query: '?url',
   import: 'default',
@@ -17,6 +17,6 @@ function find(table, folder, name, file) {
   return url;
 }
 
-// folder: 'Character' (default) or 'Monster'; file: a few monsters name their sheet differently.
+// folder: 'Character' (default), 'Monster' or 'Animal'; file: some sheets are named differently.
 export const characterSheetUrl = (name, folder = 'Character', file = 'SpriteSheet.png') => find(sheets, folder, name, file);
-export const characterFacesetUrl = (name) => find(facesets, 'Character', name, 'Faceset.png');
+export const characterFacesetUrl = (name, folder = 'Character') => find(facesets, folder, name, 'Faceset.png');

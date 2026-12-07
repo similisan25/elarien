@@ -9,7 +9,7 @@ Tiled gibt es gratis unter https://www.mapeditor.org.
 3. Speichern als JSON (`.json`) im Ordner `maps/`, Ebenenformat **CSV**.
 4. Unter «Karte → Karteneigenschaften» die Eigenschaft `name` setzen: So heisst das Gebiet im Spiel.
 5. Ebenfalls dort die Eigenschaft `music` setzen: ein Musikstück aus `data/audio.json` (z. B. `wald`).
-6. Freiwillig: `night` + `nightEnd` (Flags): Nacht, solange `night` gesetzt ist und `nightEnd` nicht; `nightMusic` läuft dann statt `music`. `musicAfter` + `musicAfterFlag`: anderes Stück, sobald das Flag gesetzt ist.
+6. Freiwillig: `night` + `nightEnd` (Flags): Nacht, solange `night` gesetzt ist und `nightEnd` nicht; `nightMusic` läuft dann statt `music`. `musicAfter` + `musicAfterFlag`: anderes Stück, sobald das Flag gesetzt ist. `fog` + `fogEnd` (Flags): Gebiet ist grau (Nebel des Vergessens), solange `fog` gesetzt ist (ohne `fog`: von Anfang an) und `fogEnd` nicht. `dark` (Ja/Nein, Typ bool): immer Nachtlicht und kein Himmel, z. B. für Höhlen.
 
 ## Ebenen
 | Ebene | Art | Inhalt |

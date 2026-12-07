@@ -34,6 +34,16 @@
    "name": "nightMusic",
    "type": "string",
    "value": "spannung"
+  },
+  {
+   "name": "fog",
+   "type": "string",
+   "value": "prolog_morgen"
+  },
+  {
+   "name": "fogEnd",
+   "type": "string",
+   "value": "liedstein1_befreit"
   }
  ],
  "tilesets": [

@@ -1,6 +1,7 @@
 // Cherry blossom petals drifting across the screen (title screen decoration).
 const COUNT = 40;
 const COLORS = ['#ffd1e3', '#ffb7d2', '#ffe6f0', '#f9a8c8'];
+const GOLD = ['#ffe27a', '#ffd04a', '#fff1b0', '#f5b93a'];
 
 export function startPetals() {
   const canvas = document.createElement('canvas');
@@ -15,6 +16,7 @@ export function startPetals() {
   resize();
   window.addEventListener('resize', resize);
 
+  let palette = COLORS;
   const spawn = (anywhere) => ({
     x: Math.random() * canvas.width,
     y: anywhere ? Math.random() * canvas.height : -10,
@@ -22,7 +24,7 @@ export function startPetals() {
     speed: 30 + Math.random() * 40,
     drift: 20 + Math.random() * 30,
     phase: Math.random() * Math.PI * 2,
-    color: COLORS[Math.floor(Math.random() * COLORS.length)],
+    color: palette[Math.floor(Math.random() * palette.length)],
   });
   const petals = Array.from({ length: COUNT }, () => spawn(true));
 
@@ -48,6 +50,11 @@ export function startPetals() {
   requestAnimationFrame(frame);
 
   return {
+    // Secret title code: all petals turn golden.
+    golden() {
+      palette = GOLD;
+      petals.forEach((p) => (p.color = GOLD[Math.floor(Math.random() * GOLD.length)]));
+    },
     stop() {
       running = false;
       window.removeEventListener('resize', resize);

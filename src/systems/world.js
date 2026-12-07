@@ -1,3 +1,4 @@
+import * as THREE from 'three';
 import { createArea } from '../world/area.js';
 import { hasMap } from '../world/maps.js';
 import { createCompanion } from '../entities/companion.js';
@@ -5,25 +6,34 @@ import { conditionMet } from './dialogRunner.js';
 import { playMusic } from '../core/audio.js';
 import { fadeThrough } from '../ui/fade.js';
 import { createBossBar } from '../ui/bossBar.js';
+import { createFogEffect } from '../core/fogEffect.js';
+import { createSecrets } from './secrets.js';
 import { el } from '../ui/dom.js';
 
 // The world the hero walks in: the current area (map), changing areas through exits,
-// Fipp the companion, the boss life bar and the dark of night.
+// Fipp the companion, the boss life bar, the dark of night and the grey fog of forgetting.
 // onArea(area): called after every new build, e.g. so spells know the new terrain.
-export function createWorld({ scene, rig, areaOptions, toast, onArea }) {
-  const companion = createCompanion({ scene });
+export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }) {
+  const fog = createFogEffect(renderer);
+  const companion = createCompanion({ scene, toast });
+  const secrets = createSecrets({ toast });
   const bossBar = createBossBar();
   const nightTint = el('div', { className: 'night-tint' });
   nightTint.hidden = true;
   document.body.prepend(nightTint); // first: under every window and the HUD
 
   let area = null;
+  const sky = scene.background;
+  const caveDark = new THREE.Color('#0b0a12'); // caves (map property "dark") have no sky
   let travelling = false;
 
-  function load(mapId) {
+  // keepFog: a cutscene rebuilds the area and lets a wave change the colour itself.
+  function load(mapId, keepFog = false) {
     area?.dispose();
     area = createArea({ mapId, scene, ...areaOptions });
     nightTint.hidden = !area.night;
+    scene.background = area.map.dark ? caveDark : sky;
+    if (!keepFog) fog.setGrey(area.fogged);
     onArea(area);
     return area;
   }
@@ -67,7 +77,7 @@ export function createWorld({ scene, rig, areaOptions, toast, onArea }) {
   function reload(player, at = null) {
     const cell = at ?? [Math.floor(player.position.x), Math.floor(player.position.z)];
     return fadeThrough(() => {
-      load(area.id);
+      load(area.id, true);
       playMusic(area.map.music);
       place(player, cell);
     });
@@ -78,13 +88,25 @@ export function createWorld({ scene, rig, areaOptions, toast, onArea }) {
       return area;
     },
     companion,
+    secrets,
     load,
     place,
     travel,
     reload,
     isTravelling: () => travelling,
-    update(dt, player) {
-      companion.update(dt, player);
+    // Colour comes back (or goes) in a circle from a cell [x, z]; resolves when done.
+    fogWave(cell, toGrey, seconds) {
+      const x = cell[0] + 0.5;
+      const z = cell[1] + 0.5;
+      return fog.wave(new THREE.Vector3(x, area.grid.surfaceHeight(x, z), z), toGrey, seconds);
+    },
+    render(camera, dt) {
+      fog.render(scene, camera, dt);
+    },
+    // paused: the game stands still (dialog, menu, cutscene).
+    update(dt, player, paused) {
+      companion.update(dt, player, paused);
+      if (player) secrets.update();
       const boss = player ? area.enemies.list.find((e) => e.isBoss && e.alive && e.engaged) : null;
       bossBar.update(boss ?? null);
     },

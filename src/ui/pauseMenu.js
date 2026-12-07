@@ -8,7 +8,8 @@ const t = texts.pause;
 // Pause menu (Esc, design.md, section 11): the game stands still and the quest log shows
 // the current task of every quest in one sentence. entries: [{ title, task, done }].
 // onOptions: called after the menu closed itself to open the options window instead.
-export function openPauseMenu({ entries, onClose, onOptions }) {
+// secrets: how many secrets were found, e.g. "2 von 5 gefunden".
+export function openPauseMenu({ entries, secrets, onClose, onOptions }) {
   const closeButton = el('button', { className: 'menu-button item-window-close', textContent: 'X', title: 'Schliessen' });
   const resume = el('button', { className: 'menu-button pause-resume', textContent: t.resume });
   const optionsButton = el('button', { className: 'menu-button pause-resume', textContent: t.options });
@@ -26,6 +27,7 @@ export function openPauseMenu({ entries, onClose, onOptions }) {
     el('div', { className: 'item-section', textContent: t.tasks }),
     ...(open.length ? open.map(quest) : [el('div', { className: 'item-note', textContent: t.none })]),
     ...(done.length ? [el('div', { className: 'item-section', textContent: t.done }), ...done.map(quest)] : []),
+    ...(secrets ? [el('div', { className: 'item-section', textContent: t.secrets }), el('div', { className: 'item-note', textContent: secrets })] : []),
     el('div', { className: 'pause-buttons' }, resume, optionsButton),
     el('div', { className: 'item-window-hint', textContent: t.hint }),
   );

@@ -6,7 +6,8 @@ import texts from '../../data/texts.json';
 // Title screen with the game name and the main menu.
 // Calls onNewGame() or onContinue(); "Fortsetzen" only works when a saved game exists.
 // "Optionen" opens the volume settings on top of the title screen.
-export function showTitleScreen({ onNewGame, onContinue, canContinue }) {
+// Secret (docs/secrets.md): typing F I P P calls onSecret() once.
+export function showTitleScreen({ onNewGame, onContinue, canContinue, onSecret }) {
   const t = texts.menu;
   const buttons = [
     el('button', { className: 'menu-button', textContent: t.newGame }),
@@ -39,7 +40,20 @@ export function showTitleScreen({ onNewGame, onContinue, canContinue }) {
     },
   });
 
+  const subtitle = root.querySelector('.game-subtitle');
+  let typed = '';
+  function onKey(e) {
+    typed = (typed + e.code.replace('Key', '')).slice(-4);
+    if (typed !== 'FIPP') return;
+    window.removeEventListener('keydown', onKey);
+    subtitle.textContent = texts.secrets.titleCode;
+    subtitle.classList.add('golden');
+    onSecret?.();
+  }
+  window.addEventListener('keydown', onKey);
+
   function close() {
+    window.removeEventListener('keydown', onKey);
     nav.dispose();
     root.remove();
   }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createSpriteAnimator, directionFromVector } from './spriteAnimator.js';
+import { createSpriteAnimator, createStripAnimator, directionFromVector } from './spriteAnimator.js';
 import { createBillboard } from './billboard.js';
 import { createBlobShadow } from './blobShadow.js';
 import { characterSheetUrl, characterFacesetUrl } from '../core/characterAssets.js';
@@ -12,7 +12,10 @@ export const NPC_RADIUS = 0.35;
 // Stops and turns towards the player while talking.
 export function createNpc({ id, data, spawn, grid }) {
   const group = new THREE.Group();
-  const animator = createSpriteAnimator(characterSheetUrl(data.sprite));
+  // Animals (data.animal) have a small sheet of a few frames instead of a character sheet.
+  const animator = data.animal
+    ? createStripAnimator(characterSheetUrl(data.animal, 'Animal', data.sheet), data.frames)
+    : createSpriteAnimator(characterSheetUrl(data.sprite));
   const sprite = createBillboard(animator.texture);
   const shadow = createBlobShadow();
   shadow.position.y = 0.02;
@@ -48,7 +51,7 @@ export function createNpc({ id, data, spawn, grid }) {
     position,
     radius: NPC_RADIUS,
     object: group,
-    portraitUrl: characterFacesetUrl(data.sprite),
+    portraitUrl: data.animal ? characterFacesetUrl(data.animal, 'Animal') : characterFacesetUrl(data.sprite),
     // Cutscenes: walk to the middle of a cell. The promise resolves on arrival.
     walkTo(cell) {
       scripted?.done();
