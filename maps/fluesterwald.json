@@ -1,0 +1,939 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 46,
+ "height": 28,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Flüsterwald"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "wald"
+  },
+  {
+   "name": "musicAfter",
+   "type": "string",
+   "value": "wald_frei"
+  },
+  {
+   "name": "musicAfterFlag",
+   "type": "string",
+   "value": "liedstein1_befreit"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tilesets/gelaende.json"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 46,
+   "height": 28,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+  },
+  {
+   "id": 2,
+   "name": "height",
+   "type": "tilelayer",
+   "width": 46,
+   "height": 28,
+   "x": 0,
+   "y": 0,
+   "opacity": 0.5,
+   "visible": true,
+   "data": [
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,4,4,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,4,4,4,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,4,4,4,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,4,4,4,5,5,5,6,6,7,7,7,7,6,6,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,4,4,4,5,5,5,6,6,7,7,7,7,6,6,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,4,4,4,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,4,4,4,5,5,5,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8]
+  },
+  {
+   "id": 3,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 40,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 1
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 56,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 2
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 72,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 3
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 88,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 4
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 104,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 120,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 40,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 104,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 168,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 9
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 232,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 10
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 296,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 11
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 360,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 12
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 424,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 13
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 488,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 14
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 552,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 15
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 616,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 16
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 680,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 17
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 552,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 18
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 616,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 19
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 680,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 20
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 88,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 21
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 264,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 22
+    },
+    {
+     "type": "deco",
+     "name": "baum_gross",
+     "x": 408,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 23
+    },
+    {
+     "type": "deco",
+     "name": "baum_gross",
+     "x": 504,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 24
+    },
+    {
+     "type": "deco",
+     "name": "baum_gross",
+     "x": 648,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 25
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 104,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 26
+    },
+    {
+     "type": "deco",
+     "name": "baum_gross",
+     "x": 248,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 27
+    },
+    {
+     "type": "deco",
+     "name": "baum_gross",
+     "x": 440,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 28
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 536,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 29
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 664,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 30
+    },
+    {
+     "type": "deco",
+     "name": "tanne",
+     "x": 296,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 31
+    },
+    {
+     "type": "deco",
+     "name": "tanne",
+     "x": 200,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 32
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 152,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 33
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 232,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 34
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 392,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 35
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 488,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 36
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 680,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 37
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 136,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 38
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 424,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 39
+    },
+    {
+     "type": "deco",
+     "name": "stumpf",
+     "x": 216,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 40
+    },
+    {
+     "type": "songstone",
+     "name": "wald_liedstein",
+     "x": 408,
+     "y": 232,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 41
+    },
+    {
+     "type": "chest",
+     "name": "wald_truhe",
+     "x": 664,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 42
+    },
+    {
+     "type": "chest",
+     "name": "bach_truhe",
+     "x": 104,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 43
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "entities",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "spawn",
+     "name": "west",
+     "x": 40,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 44
+    },
+    {
+     "type": "spawn",
+     "name": "ost",
+     "x": 696,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 45
+    },
+    {
+     "type": "npc",
+     "name": "fipp",
+     "x": 184,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "fipp_befreit"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 46
+    },
+    {
+     "type": "npc",
+     "name": "waldhueter",
+     "x": 616,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 47
+    },
+    {
+     "type": "enemy",
+     "name": "pilzling",
+     "x": 136,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 48
+    },
+    {
+     "type": "enemy",
+     "name": "pilzling",
+     "x": 248,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 49
+    },
+    {
+     "type": "enemy",
+     "name": "pilzling",
+     "x": 472,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 50
+    },
+    {
+     "type": "enemy",
+     "name": "pilzling",
+     "x": 536,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 51
+    },
+    {
+     "type": "enemy",
+     "name": "pilzling",
+     "x": 632,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 52
+    },
+    {
+     "type": "enemy",
+     "name": "nebelfalter",
+     "x": 424,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 53
+    },
+    {
+     "type": "enemy",
+     "name": "nebelfalter",
+     "x": 632,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 54
+    },
+    {
+     "type": "enemy",
+     "name": "nebelfalter",
+     "x": 264,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 55
+    },
+    {
+     "type": "enemy",
+     "name": "nebelfalter",
+     "x": 104,
+     "y": 360,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 56
+    },
+    {
+     "type": "trigger",
+     "name": "wald_ankunft",
+     "x": 0,
+     "y": 160,
+     "width": 80,
+     "height": 96,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "wald_ankunft"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "fluesterwald_betreten"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 57
+    },
+    {
+     "type": "exit",
+     "name": "zum_dorf",
+     "x": 0,
+     "y": 176,
+     "width": 16,
+     "height": 64,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brunnwald"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "ost"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 58
+    },
+    {
+     "type": "exit",
+     "name": "zum_schrein",
+     "x": 720,
+     "y": 176,
+     "width": 16,
+     "height": 64,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "waldschrein"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "sued"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "waldhueter_getroffen"
+      },
+      {
+       "name": "blockedText",
+       "type": "string",
+       "value": "Dornen versperren den Weg. Der Waldhüter weiss sicher mehr."
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 59
+    },
+    {
+     "type": "exit",
+     "name": "zum_moor",
+     "x": 560,
+     "y": 432,
+     "width": 64,
+     "height": 16,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "nebelmoor"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "nord"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "akt2_offen"
+      },
+      {
+       "name": "blockedText",
+       "type": "string",
+       "value": "Dahinter liegt das Nebelmoor. Dieser Weg öffnet sich in Akt 2."
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 60
+    }
+   ]
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 61
+}

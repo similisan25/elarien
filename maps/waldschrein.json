@@ -1,0 +1,422 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 28,
+ "height": 26,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Waldschrein"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "schrein"
+  },
+  {
+   "name": "musicAfter",
+   "type": "string",
+   "value": "wald_frei"
+  },
+  {
+   "name": "musicAfterFlag",
+   "type": "string",
+   "value": "liedstein1_befreit"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tilesets/gelaende.json"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 28,
+   "height": 26,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,3,3,1,1,1,1,1,1,2,2,1,1,1,1,1,1,3,3,1,1,1,1,1,
+1,1,1,1,1,3,3,1,1,1,1,1,1,2,2,1,1,1,1,1,1,3,3,1,1,1,1,1,
+1,1,1,1,1,3,3,1,1,1,1,1,1,2,2,1,1,1,1,1,1,3,3,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1]
+  },
+  {
+   "id": 2,
+   "name": "height",
+   "type": "tilelayer",
+   "width": 28,
+   "height": 26,
+   "x": 0,
+   "y": 0,
+   "opacity": 0.5,
+   "visible": true,
+   "data": [
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,6,7,7,7,7,6,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,5,5,5,5,5,6,7,7,7,7,6,5,5,5,5,5,8,8,8,8,8,8,
+8,8,8,8,8,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,8,8,8,8,8,
+8,8,8,8,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,8,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,
+8,8,8,5,5,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,5,5,8,8,8,
+8,8,8,5,5,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,5,5,8,8,8,
+8,8,8,5,5,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,5,5,8,8,8,
+8,8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,
+8,8,8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,8,
+8,8,8,8,8,8,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,5,5,5,5,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,5,5,5,5,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,5,5,5,5,8,8,8,8,8,8,8,8,8,8,8,8]
+  },
+  {
+   "id": 3,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "deco",
+     "name": "waechter",
+     "x": 152,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 1
+    },
+    {
+     "type": "deco",
+     "name": "waechter",
+     "x": 296,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 2
+    },
+    {
+     "type": "deco",
+     "name": "torii",
+     "x": 216,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 3
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 88,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 4
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 360,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 104,
+     "y": 232,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 344,
+     "y": 232,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 136,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 312,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 9
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 168,
+     "y": 264,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 10
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 280,
+     "y": 264,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 11
+    },
+    {
+     "type": "songstone",
+     "name": "schrein_eingang",
+     "x": 280,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 12
+    },
+    {
+     "type": "songstone",
+     "name": "liedstein_wald",
+     "x": 216,
+     "y": 56,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "liedstein1_befreit"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 13
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "entities",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "spawn",
+     "name": "sued",
+     "x": 216,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 14
+    },
+    {
+     "type": "enemy",
+     "name": "moosgolem",
+     "x": 216,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "besiegt_moosgolem"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "moosgolem"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 15
+    },
+    {
+     "type": "trigger",
+     "name": "golem_intro",
+     "x": 144,
+     "y": 272,
+     "width": 160,
+     "height": 48,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "golem_intro"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "golem_gesehen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 16
+    },
+    {
+     "type": "trigger",
+     "name": "liedstein_frei",
+     "x": 0,
+     "y": 0,
+     "width": 448,
+     "height": 416,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "liedstein_befreit"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "besiegt_moosgolem"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "liedstein1_befreit"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 17
+    },
+    {
+     "type": "exit",
+     "name": "zum_wald",
+     "x": 192,
+     "y": 400,
+     "width": 64,
+     "height": 16,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "fluesterwald"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "ost"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 18
+    }
+   ]
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 19
+}

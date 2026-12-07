@@ -2,9 +2,10 @@
 // Layers (design.md, section 10):
 //   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water)
 //   height   – tile layer, each tile has the property "level" (0-9, 0.5 world units each)
-//   objects  – object layer: chests, song stones (later also trees and houses)
+//   objects  – object layer: chests, song stones, decorations (trees, houses, rocks)
 //   entities – object layer: start, spawn points, enemies, villagers, exits, triggers
 // Objects are told apart by their class (Tiled: "Class", older versions "Type").
+// Every object may have the conditions "flag" / "notFlag": it only exists while they hold.
 import editorTilesets from './tilesetFiles.js';
 
 const TILE = 16; // pixels per tile in Tiled
@@ -59,6 +60,13 @@ export function readTiledMap(json, id) {
     id,
     name: propsOf(json).name ?? id,
     music: propsOf(json).music ?? null, // a track from data/audio.json
+    // Night while the flag "night" is set and "nightEnd" is not (e.g. the prolog's night).
+    night: propsOf(json).night ?? null,
+    nightEnd: propsOf(json).nightEnd ?? null,
+    nightMusic: propsOf(json).nightMusic ?? null, // played instead of "music" at night
+    // A fuller piece once a flag is set (e.g. after a song stone was freed).
+    musicAfter: propsOf(json).musicAfter ?? null,
+    musicAfterFlag: propsOf(json).musicAfterFlag ?? null,
     width: json.width,
     height: json.height,
     heights: layerRows(json, 'height', (p) => p?.level, '1'),
@@ -71,6 +79,7 @@ export function readTiledMap(json, id) {
     songStones: [],
     exits: [],
     triggers: [],
+    decorations: [],
   };
 
   const objects = json.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects);
@@ -78,15 +87,20 @@ export function readTiledMap(json, id) {
     const kind = (o.type || o.class || '').toLowerCase();
     const props = propsOf(o);
     const [x, z] = cellOf(o);
+    const when = { flag: props.flag, notFlag: props.notFlag };
     if (kind === 'start') map.start = [x, z];
     else if (kind === 'spawn') map.spawns[o.name] = [x, z];
-    else if (kind === 'enemy') map.enemies.push({ type: o.name, x, z });
-    else if (kind === 'npc') map.npcs.push({ id: o.name, x, z, path: parsePath(props.path) });
-    else if (kind === 'chest') map.chests.push({ id: o.name, x, z });
-    else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z });
+    else if (kind === 'enemy') {
+      // respawn: false = stays defeated; group: when all of a group are defeated, the flag "besiegt_<group>" is set.
+      map.enemies.push({ type: o.name, x, z, ...when, respawn: props.respawn !== false, group: props.group });
+    } else if (kind === 'npc') map.npcs.push({ id: o.name, x, z, ...when, path: parsePath(props.path) });
+    else if (kind === 'chest') map.chests.push({ id: o.name, x, z, ...when });
+    else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z, ...when });
+    else if (kind === 'deco') map.decorations.push({ type: o.name, x, z, ...when });
     else if (kind === 'exit') {
       // A rectangle: walking into it leads to the spawn point "spawn" of the map "to".
-      map.exits.push({ ...rectOf(o), to: props.to, spawn: props.spawn });
+      // With flag / notFlag the way is closed until they hold; blockedText says why.
+      map.exits.push({ ...rectOf(o), to: props.to, spawn: props.spawn, ...when, blockedText: props.blockedText });
     } else if (kind === 'trigger') {
       // A rectangle: stepping in sets flags and/or starts a cutscene (see systems/triggers.js).
       const { setFlag, cutscene, flag, notFlag } = props;

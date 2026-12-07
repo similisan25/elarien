@@ -5,8 +5,8 @@ import { createCameraRig } from './core/cameraRig.js';
 import { handleResize } from './core/resize.js';
 import { characterSheetUrl, characterFacesetUrl } from './core/characterAssets.js';
 import { createSkyTexture, FOG_COLOR } from './world/sky.js';
-import { createArea } from './world/area.js';
 import { FIRST_MAP, hasMap } from './world/maps.js';
+import { createWorld } from './systems/world.js';
 import { createPlayer } from './entities/player.js';
 import { createEffects } from './entities/effects.js';
 import { createPickupManager, rollLoot } from './systems/pickupManager.js';
@@ -63,14 +63,13 @@ let spellbook = createSpellbook(); // and no spells yet
 const rewards = createRewards({ getInventory: () => inventory, toast });
 
 // The area (map) the hero is in: terrain, enemies, villagers, chests, exits.
-let area = null;
 let magic = null; // spells and loot lying around belong to the area they are in
 let pickups = null;
-function loadArea(mapId) {
-  area?.dispose();
-  area = createArea({
-    mapId,
-    scene,
+const world = createWorld({
+  scene,
+  rig,
+  toast,
+  areaOptions: {
     effects,
     rewards,
     toast,
@@ -80,11 +79,13 @@ function loadArea(mapId) {
       progression?.addXp(enemy.data.xp ?? 0);
     },
     onVisit: visitSongStone,
-  });
-  magic?.setGrid(area.grid);
-  pickups?.setGrid(area.grid);
-}
-loadArea(FIRST_MAP); // shown behind the title screen
+  },
+  onArea: (area) => {
+    magic?.setGrid(area.grid);
+    pickups?.setGrid(area.grid);
+  },
+});
+let area = world.load(FIRST_MAP); // shown behind the title screen
 area.titlePath.update(0);
 rig.snapTo(area.titlePath.target);
 
@@ -102,9 +103,16 @@ const quests = createQuestLog({ toast });
 hooks.startQuest = (id) => quests.start(id);
 const cutscenes = createCutscenes({
   dialogBox,
+  toast,
   context: () => {
     const character = characters[player.characterId];
-    return { area, player, hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) } };
+    return {
+      area: world.area,
+      player,
+      companion: world.companion,
+      hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) },
+      reloadArea: (cell) => world.reload(player, cell).then(() => (area = world.area)),
+    };
   },
 });
 hooks.cutscene = (id) => cutscenes.play(id);
@@ -133,7 +141,7 @@ function continueGame() {
 }
 
 function saveGame() {
-  const data = collectSave({ characterId: player.characterId, mapId: area.id, spot: saveSpot, player, inventory, spellbook, hotkeys });
+  const data = collectSave({ characterId: player.characterId, mapId: world.area.id, spot: saveSpot, player, inventory, spellbook, hotkeys });
   return writeSave(data);
 }
 
@@ -147,26 +155,13 @@ function visitSongStone(stone) {
   toast.show(ok ? texts.save.saved : texts.save.failed, ok ? 'info' : 'warn');
 }
 
-// Walking into an exit: fade out, build the next area, place the hero at its spawn point.
-// The entrance becomes the place to come back to after a defeat, and the game is saved.
-let travelling = false;
+// Walking into an exit leads to the next area. The entrance becomes the place to come
+// back to after a defeat, and the game is saved.
 function travel(exit) {
-  if (!hasMap(exit.to)) {
-    console.warn(`Exit leads to unknown map "${exit.to}"`);
-    return;
-  }
-  travelling = true;
-  fadeThrough(() => {
-    loadArea(exit.to);
-    playMusic(area.map.music);
-    saveSpot = area.spawnCell(exit.spawn);
-    player.enterWorld(area.grid, area.walkability, saveSpot);
-    area.songStones.markNear(player);
-    rig.snapTo(player.position);
+  world.travel(exit, player)?.then((cell) => {
+    area = world.area;
+    saveSpot = cell;
     if (!saveGame()) toast.show(texts.save.failed, 'warn');
-  }).then(() => {
-    travelling = false;
-    toast.show(area.map.name);
   });
 }
 
@@ -180,7 +175,7 @@ function startGame(characterId, saved = null) {
     spellbook = createSpellbook(saved?.spells);
     const mapId = hasMap(saved?.mapId) ? saved.mapId : FIRST_MAP;
     saveSpot = mapId === saved?.mapId ? saved.spot ?? null : null;
-    loadArea(mapId); // built anew, so chests show the loaded flags
+    area = world.load(mapId); // built anew, so chests show the loaded flags
     playMusic(area.map.music);
     quests.sync();
     player = createPlayer({
@@ -196,7 +191,7 @@ function startGame(characterId, saved = null) {
     });
     player.characterId = characterId;
     scene.add(player.object);
-    rig.snapTo(player.position);
+    world.place(player, saveSpot ?? area.map.start);
     progression = createProgression(player.combat, {
       onLevelUp: (level) => {
         toast.show(fill(texts.hud.levelUp, { n: level }));
@@ -271,17 +266,19 @@ renderer.setAnimationLoop((timestamp) => {
   timer.update(timestamp);
   const dt = Math.min(timer.getDelta(), 0.1);
   const time = timer.getElapsed();
+  area = world.area; // the area may have been built anew (exits, cutscenes)
   area.water.userData.update(dt, time);
   effects.update(dt);
   const { npcs, songStones, interactions } = area;
   if (player) {
     // While talking, in a menu, in a cutscene or changing areas the game stands still.
     const scripted = cutscenes.isPlaying();
-    const paused = scripted || npcs.isTalking() || menu !== null || travelling;
+    const paused = scripted || npcs.isTalking() || menu !== null || world.isTravelling();
     if (!paused) play(dt);
     else prompt.update(null, rig.camera);
     if (scripted) player.update(dt, [], interactions.blockers(), true);
     npcs.update(dt, player);
+    world.update(dt, player);
     songStones.update(dt, paused ? null : player);
     rig.follow(cutscenes.cameraTarget() ?? player.position, dt);
     quests.update();

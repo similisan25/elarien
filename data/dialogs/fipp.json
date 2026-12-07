@@ -1,0 +1,10 @@
+[
+  {
+    "id": "fipp_glas",
+    "speaker": "Fipp",
+    "lines": [
+      { "text": "Endlich! Hallo! Hier unten! Ja, im Glas!" },
+      { "text": "Hol mich hier raus, bitte! Ich krieg hier drin Platzangst. Und Schluckauf.", "cutscene": "fipp_befreien" }
+    ]
+  }
+]

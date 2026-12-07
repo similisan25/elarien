@@ -9,6 +9,10 @@ export function createTerrainGrid(map) {
 
   const levelAt = (x, z) => (inside(x, z) ? Number(map.heights[z][x]) : null);
   const groundAt = (x, z) => (inside(x, z) ? map.ground[z][x] : null);
+  // Cells covered by houses, trees or rocks (filled in by the decorations).
+  const blocked = new Set();
+  const block = (x, z) => blocked.add(`${x},${z}`);
+  const isBlocked = (x, z) => blocked.has(`${x},${z}`);
   const topY = (x, z) => levelAt(x, z) * LEVEL_HEIGHT;
 
   // Height of the walkable surface at a world position (water counts as its surface).
@@ -20,5 +24,5 @@ export function createTerrainGrid(map) {
     return groundAt(x, z) === 'w' ? y + LEVEL_HEIGHT - WATER_DEPTH : y;
   }
 
-  return { width, height, inside, levelAt, groundAt, topY, surfaceHeight };
+  return { width, height, inside, levelAt, groundAt, topY, surfaceHeight, block, isBlocked };
 }

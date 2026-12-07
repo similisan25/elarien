@@ -52,8 +52,9 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
       if (dist > rules.attackRange + enemy.radius) continue;
       if (dist > 0.3 && (dx * dirX + dz * dirZ) / dist < ARC_COS) continue;
       const damage = Math.max(1, Math.round((getWeapon().damage + (state.bonusDamage ?? 0)) * stats.attack * charge));
-      enemy.hit(damage, full ? { x: dirX, z: dirZ } : null);
-      numbers.show(enemy.position, damage, full ? 'full' : 'normal');
+      // A boss may take less than the full damage (armour); hit() then says how much.
+      const dealt = enemy.hit(damage, full ? { x: dirX, z: dirZ } : null) ?? damage;
+      numbers.show(enemy.position, dealt, full ? 'full' : 'normal');
     }
     return true;
   }

@@ -13,5 +13,5 @@ export function createInteractions({ npcs, chests, others = [] }) {
     return null;
   }
 
-  return { nearest, blockers: () => [...npcs.list, ...chests.list, ...others] };
+  return { nearest, blockers: () => [...npcs.list, ...chests.list, ...others] }; // npcs.list: only those present
 }

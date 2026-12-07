@@ -10,10 +10,16 @@ const RADIUS = 0.3;
 
 // One enemy. Simple behaviour (design.md, section 5):
 // roam around home -> notice the player -> chase and attack -> back off briefly.
+// data.behavior changes how it chases: "hop" (Pilzling: hops, then lunges),
+// "flutter" (Nebelfalter: zigzags in the air, hard to see).
 export function createEnemy({ type, data, home, grid, walkability, effects, onDefeated }) {
   const group = new THREE.Group();
-  const animator = createSpriteAnimator(characterSheetUrl(data.sprite, 'Monster'), 4);
+  const animator = createSpriteAnimator(characterSheetUrl(data.sprite, 'Monster', data.sheet), 4);
   const sprite = createBillboard(animator.texture, 0.9);
+  if (data.opacity) {
+    sprite.material.transparent = true;
+    sprite.material.opacity = data.opacity;
+  }
   const tint = new THREE.Color(data.tint ?? '#ffffff');
   sprite.material.color.copy(tint);
   const shadow = createBlobShadow(0.7);
@@ -30,6 +36,10 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
   let stateTimer = 0;
   let flashTimer = 0;
   let roamTarget = null;
+  let clock = Math.random() * 10; // for hopping and fluttering
+  let lunge = 0; // seconds left of a Pilzling's leap
+  let lungeCooldown = 0;
+  let lungeDir = { x: 0, z: 0 };
 
   function revive() {
     position.set(home.x + 0.5, 0, home.z + 0.5);
@@ -73,6 +83,33 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
     return len;
   }
 
+  // Chasing the hero, in the enemy's own way.
+  function chase(dt, player, toPlayer) {
+    const p = player.position;
+    if (data.behavior === 'hop') {
+      lungeCooldown -= dt;
+      if (lunge > 0) {
+        lunge -= dt;
+        velocity.x = lungeDir.x * data.lungeSpeed;
+        velocity.z = lungeDir.z * data.lungeSpeed;
+      } else if (toPlayer < data.lungeRange && lungeCooldown <= 0) {
+        lunge = 0.3;
+        lungeCooldown = 2.2;
+        lungeDir = { x: (p.x - position.x) / toPlayer, z: (p.z - position.z) / toPlayer };
+      } else if (clock % 0.9 < 0.4) {
+        moveTowards(p.x, p.z, data.speed * 2); // a hop, then a short rest
+      }
+    } else if (data.behavior === 'flutter') {
+      moveTowards(p.x, p.z, data.speed);
+      const wobble = Math.sin(clock * 5) * data.speed;
+      const vx = velocity.x;
+      velocity.x -= (velocity.z / data.speed) * wobble;
+      velocity.z += (vx / data.speed) * wobble;
+    } else {
+      moveTowards(p.x, p.z, data.speed);
+    }
+  }
+
   function think(dt, player) {
     velocity.x = velocity.z = 0;
     stateTimer -= dt;
@@ -85,7 +122,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
       if (stateTimer <= 0) state = 'chase';
     } else if (toPlayer < data.detectRange && player.combat.state.life > 0) {
       state = 'chase';
-      moveTowards(player.position.x, player.position.z, data.speed);
+      chase(dt, player, toPlayer);
       if (toPlayer < data.attackRange) {
         player.combat.takeDamage(data.damage, player.position, position);
         state = 'retreat';
@@ -106,6 +143,7 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
 
   function update(dt, player) {
     if (!enemy.alive) return;
+    clock += dt;
     think(dt, player);
     const damping = Math.exp(-10 * dt);
     knockback.x *= damping;
@@ -124,8 +162,14 @@ export function createEnemy({ type, data, home, grid, walkability, effects, onDe
 
     const ground = grid.surfaceHeight(position.x, position.z);
     position.y += (ground - position.y) * (1 - Math.exp(-15 * dt));
-    // Schemen float a little.
-    group.position.set(position.x, position.y + Math.sin(performance.now() / 300 + home.x) * 0.05, position.z);
+    group.position.set(position.x, position.y + lift(), position.z);
+  }
+
+  // How high above the ground the sprite floats: Schemen hover, Pilzlinge hop, Falter fly.
+  function lift() {
+    if (data.behavior === 'hop') return lunge > 0 ? 0.25 : Math.abs(Math.sin((clock % 0.9) * Math.PI / 0.4)) * 0.15 * (clock % 0.9 < 0.4);
+    if (data.behavior === 'flutter') return 0.5 + Math.sin(clock * 3) * 0.12;
+    return Math.sin(clock * 3.3 + home.x) * 0.05;
   }
 
   return enemy;

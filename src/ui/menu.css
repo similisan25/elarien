@@ -422,3 +422,14 @@
 .volume-bar { display: flex; gap: 3px; }
 .volume-block { width: 14px; height: 22px; background: rgba(58, 29, 16, 0.25); }
 .volume-block.on { background: #c0400a; }
+
+/* Boss life bar */
+.boss-bar { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: 420px; text-align: center; pointer-events: none;
+  font-family: 'NinjaPixel', monospace; color: #fff4e0; text-shadow: 2px 2px 0 #2a1020; font-size: 20px; }
+.boss-bar[hidden] { display: none; }
+.boss-track { height: 14px; margin-top: 4px; background: #2a1020; border: 3px solid #fff4e0; }
+.boss-fill { height: 100%; background: linear-gradient(#9be36a, #4e9a2e); transition: width 0.2s; }
+
+/* Night: everything a bit darker and bluer */
+.night-tint { position: fixed; inset: 0; pointer-events: none; background: rgba(60, 70, 150, 0.55); mix-blend-mode: multiply; }
+.night-tint[hidden] { display: none; }

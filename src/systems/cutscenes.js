@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { runDialog, getDialog } from './dialogRunner.js';
+import { runDialog, getDialog, hooks } from './dialogRunner.js';
 import { setFlag, clearFlag, asList } from './flags.js';
 import { playMusic } from '../core/audio.js';
 
@@ -22,8 +22,13 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "look": "hero" | "<npc>", "at": "hero" | "<npc>" | [x, z] }
 //   { "setFlag": "x" }, { "clearFlag": "x" }
 //   { "music": "<track>" | "area" }              change the music ("area": back to the area's own)
-// context() -> { area, player, hero: { name, portraitUrl } } at the moment the scene plays.
-export function createCutscenes({ dialogBox, context }) {
+//   { "give": "<item>", "count": 1 }, { "giveSpell": "<spell>" }, { "startQuest": "<quest>" }
+//   { "reloadArea": true | [x, z] }              fade and build the area anew (after flags changed),
+//                                                 optionally with the hero standing at a cell
+//   { "hint": "Text" }                           a short hint at the top of the screen
+// Actors: "hero", "fipp" (the companion, once he is free) or a villager of the area.
+// context() -> { area, player, companion, hero: { name, portraitUrl }, reloadArea() }.
+export function createCutscenes({ dialogBox, toast, context }) {
   let playing = false;
   let cameraTarget = null; // null: the camera follows the hero
 
@@ -31,6 +36,7 @@ export function createCutscenes({ dialogBox, context }) {
 
   function actor(who, ctx) {
     if (who === 'hero') return ctx.player;
+    if (who === 'fipp') return ctx.companion?.present ? ctx.companion : null;
     return ctx.area.npcs.list.find((npc) => npc.id === who) ?? null;
   }
 
@@ -73,6 +79,14 @@ export function createCutscenes({ dialogBox, context }) {
     asList(step.setFlag).forEach(setFlag);
     asList(step.clearFlag).forEach(clearFlag);
     if (step.music) playMusic(step.music === 'area' ? ctx.area.map.music : step.music);
+    if (step.give) hooks.give?.(step.give, step.count ?? 1);
+    if (step.hint) toast.show(step.hint);
+    if (step.giveSpell) hooks.giveSpell?.(step.giveSpell);
+    if (step.startQuest) hooks.startQuest?.(step.startQuest);
+    if (step.reloadArea) {
+      await ctx.reloadArea(Array.isArray(step.reloadArea) ? step.reloadArea : null);
+      ctx.area = context().area; // villagers of the new build
+    }
   }
 
   // Plays a cutscene; the promise resolves when it is over. The game is paused meanwhile.
@@ -80,7 +94,7 @@ export function createCutscenes({ dialogBox, context }) {
     const scene = scenes[id];
     if (!scene || playing) return;
     playing = true;
-    const ctx = context();
+    const ctx = { ...context() };
     try {
       for (const step of scene.steps) await runStep(step, ctx);
     } finally {

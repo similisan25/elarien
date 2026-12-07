@@ -65,8 +65,8 @@ export function createMagic({ scene, grid, effects, numbers, toast }) {
     const dir = { x: p.dir.x, z: p.dir.z };
     if (p.spell.kind === 'orb') {
       if (!enemy.data[p.spell.hurts]) return false;
-      enemy.hit(p.damage, dir);
-      numbers.show(enemy.position, p.damage, 'full');
+      const dealt = enemy.hit(p.damage, dir) ?? p.damage;
+      numbers.show(enemy.position, dealt, 'full');
       return true; // the orb is used up
     }
     if (p.hitEnemies.has(enemy)) return false;

@@ -1,5 +1,5 @@
 // The saved game in the browser's local storage (design.md, section 14). One slot.
-const KEY = 'elarien-save-v1';
+const KEY = 'elarien-save-v2';
 
 export function hasSave() {
   return readSave() !== null;
@@ -8,7 +8,7 @@ export function hasSave() {
 export function readSave() {
   try {
     const data = JSON.parse(localStorage.getItem(KEY));
-    return data?.version === 1 ? data : null;
+    return data?.version === 2 ? data : null;
   } catch {
     return null; // storage blocked or broken data: behave as if there were no save
   }
@@ -16,7 +16,7 @@ export function readSave() {
 
 export function writeSave(data) {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ version: 1, savedAt: new Date().toISOString(), ...data }));
+    localStorage.setItem(KEY, JSON.stringify({ version: 2, savedAt: new Date().toISOString(), ...data }));
     return true;
   } catch {
     return false;

@@ -1,0 +1,963 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 36,
+ "height": 28,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Brunnwald"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "dorf"
+  },
+  {
+   "name": "night",
+   "type": "string",
+   "value": "prolog_nacht"
+  },
+  {
+   "name": "nightEnd",
+   "type": "string",
+   "value": "prolog_morgen"
+  },
+  {
+   "name": "nightMusic",
+   "type": "string",
+   "value": "spannung"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tilesets/gelaende.json"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 36,
+   "height": 28,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,2,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,2,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,2,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,2,2,1,1,1,1,2,2,1,1,1,2,2,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,1,1,3,3,3,3,1,1,1,2,2,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,3,3,3,3,3,3,3,1,1,2,2,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,2,2,1,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,3,3,3,3,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+  },
+  {
+   "id": 2,
+   "name": "height",
+   "type": "tilelayer",
+   "width": 36,
+   "height": 28,
+   "x": 0,
+   "y": 0,
+   "opacity": 0.5,
+   "visible": true,
+   "data": [
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,
+7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,
+7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,
+7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7]
+  },
+  {
+   "id": 3,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "deco",
+     "name": "haus_orange",
+     "x": 120,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 1
+    },
+    {
+     "type": "deco",
+     "name": "haus_beige",
+     "x": 216,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 2
+    },
+    {
+     "type": "deco",
+     "name": "haus_rot",
+     "x": 456,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 3
+    },
+    {
+     "type": "deco",
+     "name": "laden",
+     "x": 408,
+     "y": 296,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 4
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 24,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 88,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 152,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 216,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 280,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 9
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 344,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 10
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 408,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 11
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 472,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 12
+    },
+    {
+     "type": "deco",
+     "name": "kirsch_gruppe",
+     "x": 536,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 13
+    },
+    {
+     "type": "deco",
+     "name": "kirschbaum",
+     "x": 56,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 14
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 168,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 15
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 360,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 16
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 520,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 17
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 72,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 18
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 152,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 19
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 376,
+     "y": 360,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 20
+    },
+    {
+     "type": "deco",
+     "name": "kirschbaum",
+     "x": 488,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 21
+    },
+    {
+     "type": "deco",
+     "name": "kirschbaum",
+     "x": 536,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 22
+    },
+    {
+     "type": "deco",
+     "name": "kirschbaum",
+     "x": 440,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 23
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 104,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 24
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 232,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 25
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 360,
+     "y": 296,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 26
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 184,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 27
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 472,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 28
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 88,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 29
+    },
+    {
+     "type": "deco",
+     "name": "blume",
+     "x": 328,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 30
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 40,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 31
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 552,
+     "y": 360,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 32
+    },
+    {
+     "type": "deco",
+     "name": "busch",
+     "x": 248,
+     "y": 408,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 33
+    },
+    {
+     "type": "deco",
+     "name": "torii",
+     "x": 296,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 34
+    },
+    {
+     "type": "songstone",
+     "name": "brunnwald_liedstein",
+     "x": 296,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 35
+    },
+    {
+     "type": "chest",
+     "name": "brunnwald_truhe",
+     "x": 536,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 36
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "entities",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "start",
+     "name": "start",
+     "x": 120,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 37
+    },
+    {
+     "type": "spawn",
+     "name": "west",
+     "x": 40,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 38
+    },
+    {
+     "type": "spawn",
+     "name": "ost",
+     "x": 536,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 39
+    },
+    {
+     "type": "npc",
+     "name": "odran",
+     "x": 328,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 40
+    },
+    {
+     "type": "npc",
+     "name": "mira",
+     "x": 216,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "path",
+       "type": "string",
+       "value": "13,19 13,16 10,16"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "nacht_laeuft"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 41
+    },
+    {
+     "type": "npc",
+     "name": "haendlerin",
+     "x": 408,
+     "y": 312,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "nacht_laeuft"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 42
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 152,
+     "y": 264,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 43
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 376,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 44
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 488,
+     "y": 264,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 45
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 88,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 46
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 440,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 47
+    },
+    {
+     "type": "trigger",
+     "name": "prolog_start",
+     "x": 64,
+     "y": 144,
+     "width": 112,
+     "height": 80,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "prolog_start"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_gestartet"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 48
+    },
+    {
+     "type": "trigger",
+     "name": "odran_rettung",
+     "x": 0,
+     "y": 0,
+     "width": 576,
+     "height": 448,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "odran_rettung"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "besiegt_nachtschemen"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 49
+    },
+    {
+     "type": "exit",
+     "name": "zur_ruine",
+     "x": 0,
+     "y": 192,
+     "width": 16,
+     "height": 64,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brunnenruine"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "ost"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "nacht_laeuft"
+      },
+      {
+       "name": "blockedText",
+       "type": "string",
+       "value": "Nicht jetzt! Die Schemen sind überall."
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 50
+    },
+    {
+     "type": "exit",
+     "name": "zum_wald",
+     "x": 560,
+     "y": 192,
+     "width": 16,
+     "height": 64,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "fluesterwald"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "west"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "blockedText",
+       "type": "string",
+       "value": "Noch nicht. Hier im Dorf gibt es zu tun."
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 51
+    }
+   ]
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 52
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "prolog_start",
+    "steps": [
+      { "wait": 0.6 },
+      { "camera": [18, 9], "time": 2 },
+      { "say": "Das Laternenfest! Heute Abend leuchtet ganz Brunnwald.", "who": "hero" },
+      { "camera": [20, 9], "time": 1 },
+      { "say": "Ah, da bist du ja! Komm doch kurz zu mir herauf, zum Liedstein.", "who": "odran" },
+      { "camera": "hero", "time": 0.8 },
+      { "setFlag": "prolog_gestartet", "startQuest": "prolog" },
+      { "hint": "Laufen: W A S D · Reden: E · Aufgaben: Esc" }
+    ]
+  },
+  {
+    "id": "steinei_fund",
+    "steps": [
+      { "camera": [5, 9], "time": 1.2 },
+      { "say": "Da oben auf dem Sockel liegt etwas.", "who": "hero" },
+      { "walk": "hero", "to": [6, 9] },
+      { "look": "hero", "at": [5, 9] },
+      { "say": "Ein Ei … aus Stein? Und es summt!", "who": "hero" },
+      { "give": "steinei", "setFlag": "steinei_gefunden" },
+      { "say": "Das muss ich sofort Meister Odran zeigen.", "who": "hero" },
+      { "camera": "hero", "time": 0.6 }
+    ]
+  },
+  {
+    "id": "nacht_beginnt",
+    "steps": [
+      { "music": "mystisch" },
+      { "say": "… Hörst du das? Die Laternen. Sie flackern.", "who": "odran" },
+      { "wait": 0.5 },
+      { "setFlag": ["prolog_nacht", "nacht_laeuft"] },
+      { "reloadArea": true },
+      { "camera": [23, 13], "time": 1.6 },
+      { "say": "Schemen! Der Nebel hat sie ins Dorf getragen!", "who": "odran" },
+      { "camera": "hero", "time": 0.8 },
+      { "look": "odran", "at": "hero" },
+      { "say": "Nimm deinen Stock und wehr dich! Ich halte den Nebel hier am Liedstein auf.", "who": "odran" },
+      { "say": "Ich habe Angst, Meister Odran. Aber ich lasse dich nicht allein.", "who": "hero", "only": "ana" },
+      { "say": "Ein Stock gegen Schatten? Na gut. Ich habe schon Schlimmeres geschmiedet.", "who": "hero", "only": "simon" },
+      { "hint": "Angreifen: linke Maustaste · Ausweichen: Leertaste" }
+    ]
+  },
+  {
+    "id": "odran_rettung",
+    "steps": [
+      { "wait": 0.8 },
+      { "say": "Geschafft … oder?", "who": "hero" },
+      { "camera": [18, 6], "time": 1.6 },
+      { "say": "Nein. Jetzt kommt der Nebel selbst.", "who": "odran" },
+      { "camera": [19, 10], "time": 0.8 },
+      { "walk": "odran", "to": [19, 11] },
+      { "say": "Bleib hinter mir. Ich weiss, was zu tun ist.", "who": "odran" },
+      { "say": "Lied der Alten, hör mich an. Nimm, was du willst, aber lass dieses Kind.", "who": "odran" },
+      { "wait": 1 },
+      { "say": "Meister Odran! Nein!", "who": "hero" },
+      { "setFlag": "prolog_morgen", "clearFlag": "nacht_laeuft" },
+      { "reloadArea": [19, 13] },
+      { "camera": "hero", "time": 0.6 },
+      { "say": "Es ist Morgen. Der Nebel ist weg.", "who": "hero" },
+      { "walk": "odran", "to": [19, 12] },
+      { "look": "odran", "at": "hero" },
+      { "look": "hero", "at": "odran" },
+      { "say": "Guten Morgen. Du bist ja früh auf den Beinen.", "who": "odran" },
+      { "say": "Meister Odran! Geht es dir gut?", "who": "hero" },
+      { "say": "Meister? So hat mich lange niemand genannt. Kennen wir uns?", "who": "odran" },
+      { "say": "Ich bin es doch, Ana! Du hast mir das Lesen beigebracht!", "who": "hero", "only": "ana" },
+      { "say": "Ich bin es doch, Simon! Du hast mir die Schmiede gezeigt!", "who": "hero", "only": "simon" },
+      { "music": "traurig" },
+      { "say": "Es tut mir leid. Da ist nur Nebel, wo dein Name sein sollte.", "who": "odran" },
+      { "say": "Aber dieses alte Schwert … ich glaube, es gehört zu dir. Nimm es.", "who": "odran" },
+      { "give": "odrans_klinge" },
+      { "say": "Und ein Satz geht mir nicht aus dem Kopf. Als hätte ich ihn mir selbst aufgeschrieben:", "who": "odran" },
+      { "say": "«Bring das Ei zum Reiterturm.»", "who": "odran" },
+      { "say": "Der Reiterturm liegt weit im Osten, hinter dem Flüsterwald.", "who": "odran" },
+      { "music": "area" },
+      { "setFlag": "prolog_ende", "startQuest": "akt1" }
+    ]
+  }
+]
