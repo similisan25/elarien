@@ -2,7 +2,7 @@
   "odran": {
     "name": "Meister Odran",
     "sprite": "Master",
-    "dialogs": ["odran_danach", "odran_fest"]
+    "dialogs": ["odran_bericht", "odran_danach", "odran_fest"]
   },
   "mira": {
     "name": "Mira",

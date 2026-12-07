@@ -23,6 +23,24 @@ export function createNpc({ id, data, spawn, grid }) {
   position.y = grid.surfaceHeight(position.x, position.z);
   let target = 0;
   let pause = PAUSE;
+  let scripted = null; // cutscenes: { x, z, done } the villager walks to, even while halted
+
+  // One step towards a goal; false once it is reached.
+  function walkTowards(goal, dt) {
+    const dx = goal.x - position.x;
+    const dz = goal.z - position.z;
+    const dist = Math.hypot(dx, dz);
+    const step = SPEED * dt;
+    if (dist <= step) {
+      position.x = goal.x;
+      position.z = goal.z;
+      return false;
+    }
+    position.x += (dx / dist) * step;
+    position.z += (dz / dist) * step;
+    animator.setDirection(directionFromVector(dx, dz));
+    return true;
+  }
 
   const npc = {
     id,
@@ -31,31 +49,33 @@ export function createNpc({ id, data, spawn, grid }) {
     radius: NPC_RADIUS,
     object: group,
     portraitUrl: characterFacesetUrl(data.sprite),
+    // Cutscenes: walk to the middle of a cell. The promise resolves on arrival.
+    walkTo(cell) {
+      scripted?.done();
+      return new Promise((done) => {
+        scripted = { x: cell[0] + 0.5, z: cell[1] + 0.5, done };
+      });
+    },
     lookAt(point) {
       animator.setDirection(directionFromVector(point.x - position.x, point.z - position.z));
     },
     // halted: true while talking or while the player stands close by.
     update(dt, halted) {
       let moving = false;
-      if (!halted && path.length > 1) {
+      if (scripted) {
+        moving = walkTowards(scripted, dt);
+        if (!moving) {
+          scripted.done();
+          scripted = null;
+        }
+      } else if (!halted && path.length > 1) {
         if (pause > 0) {
           pause -= dt;
         } else {
-          const goal = path[target];
-          const dx = goal.x - position.x;
-          const dz = goal.z - position.z;
-          const dist = Math.hypot(dx, dz);
-          const step = SPEED * dt;
-          if (dist <= step) {
-            position.x = goal.x;
-            position.z = goal.z;
+          moving = walkTowards(path[target], dt);
+          if (!moving) {
             target = (target + 1) % path.length;
             pause = PAUSE;
-          } else {
-            position.x += (dx / dist) * step;
-            position.z += (dz / dist) * step;
-            animator.setDirection(directionFromVector(dx, dz));
-            moving = true;
           }
         }
       }

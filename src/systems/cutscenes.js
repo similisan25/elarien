@@ -1,0 +1,94 @@
+import * as THREE from 'three';
+import { runDialog, getDialog } from './dialogRunner.js';
+import { setFlag, clearFlag, asList } from './flags.js';
+
+// All cutscenes from data/cutscenes/*.json, by id. A file holds one cutscene or a list.
+const files = import.meta.glob('../../data/cutscenes/*.json', { eager: true, import: 'default' });
+const scenes = {};
+for (const content of Object.values(files)) {
+  for (const scene of asList(content)) scenes[scene.id] = scene;
+}
+
+const wait = (seconds) => new Promise((resolve) => setTimeout(resolve, seconds * 1000));
+const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
+
+// Short scripted scenes (design.md, section 11). A cutscene is a list of steps:
+//   { "wait": 1 }                                 pause in seconds
+//   { "camera": [x, z] | "hero" | "<npc>", "time": 1.5 }  move the camera there
+//   { "say": "Text", "who": "hero" | "<npc>", "only": "ana" }  one line in the dialog box
+//   { "dialog": "<dialog id>", "who": "<npc>" }   a whole dialog from data/dialogs
+//   { "walk": "hero" | "<npc>", "to": [x, z], "wait": false }  walk to a cell
+//   { "look": "hero" | "<npc>", "at": "hero" | "<npc>" | [x, z] }
+//   { "setFlag": "x" }, { "clearFlag": "x" }
+//   { "music": "<track>" }                        (music comes in step 13)
+// context() -> { area, player, hero: { name, portraitUrl } } at the moment the scene plays.
+export function createCutscenes({ dialogBox, context }) {
+  let playing = false;
+  let cameraTarget = null; // null: the camera follows the hero
+
+  const has = (id) => id in scenes;
+
+  function actor(who, ctx) {
+    if (who === 'hero') return ctx.player;
+    return ctx.area.npcs.list.find((npc) => npc.id === who) ?? null;
+  }
+
+  // A point in the world: a cell [x, z] or someone's position.
+  function pointOf(where, ctx) {
+    if (Array.isArray(where)) {
+      const x = where[0] + 0.5;
+      const z = where[1] + 0.5;
+      return new THREE.Vector3(x, ctx.area.grid.surfaceHeight(x, z), z);
+    }
+    return actor(where, ctx)?.position.clone() ?? null;
+  }
+
+  async function runStep(step, ctx) {
+    const who = actor(step.who ?? 'hero', ctx);
+    if (step.only && step.only !== ctx.player.characterId) return;
+    if (step.say === undefined) dialogBox.close(); // the box stays open only between lines
+    if (step.wait !== undefined && step.walk === undefined) await wait(step.wait);
+    if (step.camera !== undefined) {
+      cameraTarget = step.camera === 'hero' ? null : pointOf(step.camera, ctx);
+      await wait(step.time ?? 1.2);
+    }
+    if (step.say !== undefined) {
+      const speaker = who === ctx.player ? ctx.hero : { name: who?.data.name, portraitUrl: who?.portraitUrl };
+      await dialogBox.say(speaker.name ?? '', speaker.portraitUrl, step.say);
+    }
+    if (step.dialog) {
+      const dialog = getDialog(step.dialog);
+      if (dialog) await runDialog(dialog, { box: dialogBox, characterId: ctx.player.characterId, portraitUrl: who?.portraitUrl });
+      dialogBox.close();
+    }
+    if (step.walk) {
+      const walking = actor(step.walk, ctx)?.walkTo(step.to);
+      if (walking && step.wait !== false) await Promise.race([walking, wait(WALK_TIMEOUT)]);
+    }
+    if (step.look) {
+      const target = pointOf(step.at, ctx);
+      if (target) actor(step.look, ctx)?.lookAt(target);
+    }
+    asList(step.setFlag).forEach(setFlag);
+    asList(step.clearFlag).forEach(clearFlag);
+    if (step.music) console.info(`[cutscene] music ${step.music} (music: step 13)`);
+  }
+
+  // Plays a cutscene; the promise resolves when it is over. The game is paused meanwhile.
+  async function play(id) {
+    const scene = scenes[id];
+    if (!scene || playing) return;
+    playing = true;
+    const ctx = context();
+    try {
+      for (const step of scene.steps) await runStep(step, ctx);
+    } finally {
+      dialogBox.close();
+      ctx.player.stopWalking();
+      cameraTarget = null;
+      playing = false;
+    }
+  }
+
+  return { has, play, isPlaying: () => playing, cameraTarget: () => cameraTarget };
+}

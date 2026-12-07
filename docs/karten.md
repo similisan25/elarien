@@ -15,7 +15,7 @@ Tiled gibt es gratis unter https://www.mapeditor.org.
 | `ground` | Kachelebene | Boden: Gras (grün), Weg (beige), Wasser (blau) |
 | `height` | Kachelebene | Höhenstufe 0–9 (graue Kacheln mit Ziffer). Man kann höchstens 1 Stufe hinauf oder hinunter gehen. |
 | `objects` | Objektebene | Truhen, Liedsteine |
-| `entities` | Objektebene | Startpunkt, Ankunftspunkte, Gegner, Figuren, Ausgänge |
+| `entities` | Objektebene | Startpunkt, Ankunftspunkte, Gegner, Figuren, Ausgänge, Auslöser |
 
 Beide Kachelebenen benutzen den Kachelsatz `maps/tilesets/gelaende.json`.
 
@@ -31,5 +31,8 @@ Jedes Objekt bekommt eine **Klasse** (in älteren Tiled-Versionen «Typ») und e
 | `chest` | Punkt | Truhe aus `data/chests.json` | – |
 | `songstone` | Punkt | beliebige ID | – |
 | `exit` | Rechteck | beliebig | `to`: Ziel-Karte (z. B. `test-terrain`), `spawn`: Ankunftspunkt dort |
+| `trigger` | Rechteck | beliebig | `cutscene`: Zwischensequenz aus `data/cutscenes`, `setFlag`: Flag setzen, `flag` / `notFlag`: nur wenn dieses Flag (nicht) gesetzt ist |
 
 Tipp: Den Ankunftspunkt nicht in ein Ausgangs-Rechteck legen, sondern ein, zwei Felder daneben.
+
+Tipp: Ein Auslöser, der nur einmal etwas tun soll, bekommt `notFlag` mit dem Flag, das er (oder seine Zwischensequenz) setzt.

@@ -191,10 +191,33 @@
      "rotation": 0,
      "visible": true,
      "id": 6
+    },
+    {
+     "id": 7,
+     "name": "ankunft",
+     "type": "trigger",
+     "x": 16,
+     "y": 112,
+     "width": 80,
+     "height": 96,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "testwald_ankunft"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "testwald_betreten"
+      }
+     ]
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 7
+ "nextobjectid": 8
 }

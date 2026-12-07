@@ -10,7 +10,7 @@ Gebaut wird nach dem Fahrplan in `docs/design.md`, Abschnitt 16, ein Schritt pro
 
 ## 2. Aktueller Stand
 
-Fahrplan-Schritte **1 bis 10 sind fertig** und von Simon bestätigt (PRs #1–#17; #13 X-Knopf, #15 Ringmenü auf R, #16 Schnelltasten füllen sich selbst). **Schritt 11 (Tiled-Karten, Gebietswechsel) ist als PR offen** und wartet auf Simons Test.
+Fahrplan-Schritte **1 bis 11 sind fertig** und von Simon bestätigt (PRs #1–#18; #13 X-Knopf, #15 Ringmenü auf R, #16 Schnelltasten füllen sich selbst). **Schritt 12 (Flags, Quests, Zwischensequenzen) ist als PR offen** und wartet auf Simons Test.
 
 | Schritt | Inhalt | Getestet |
 |---|---|---|
@@ -25,7 +25,8 @@ Fahrplan-Schritte **1 bis 10 sind fertig** und von Simon bestätigt (PRs #1–#1
 | 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright + Simon |
 | 9 | HUD, Ringmenü (R), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright + Simon |
 | 10 | Speichern am Liedstein, Fortsetzen, Neustart am Liedstein | Build + Playwright + Simon |
-| 11 | Karten im Tiled-Format, zweites Gebiet «Testwald», Gebietswechsel mit Überblendung, Speichern beim Wechsel | Build + Playwright-Durchlauf |
+| 11 | Karten im Tiled-Format, zweites Gebiet «Testwald», Gebietswechsel mit Überblendung, Speichern beim Wechsel | Build + Playwright + Simon |
+| 12 | Aufgaben (Questlog im Pausenmenü, Esc), Auslöser-Felder auf Karten, Zwischensequenzen aus JSON | Build + Playwright-Durchlauf |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
@@ -38,11 +39,15 @@ Das funktioniert im Spiel:
 - **Ringmenü (Taste R, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, R/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen. **Taste R statt Tab** (Simons Wunsch): In Chrome hat Tab den Browser-Tab bzw. Fokus bedient.
 - **Speichern (Schritt 10):** Ein Liedstein (Drachenstatue, `maps/test-terrain.json → songStones`) speichert beim Hingehen automatisch in `localStorage` (Schlüssel `elarien-save-v1`) und füllt Mana auf. Gespeichert werden Figur, Stufe/Leben/Mana, Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. offene Truhen) und der Platz vor dem Stein. «Fortsetzen» im Hauptmenü lädt das. Bei einer Niederlage geht es zurück zum letzten Liedstein (sonst zum Start), mit vollem Leben, nichts geht verloren. «Neues Spiel» überschreibt den Spielstand erst beim nächsten Liedstein. Speichern nach Bossen fehlt noch.
 - **Karten und Gebiete (Schritt 11):** Alle Karten sind Tiled-JSON in `maps/*.json` (Dateiname = Karten-ID), Anleitung in `docs/karten.md`. `src/world/tiledMap.js` wandelt sie ins interne Format, `src/world/area.js` baut ein Gebiet (Gelände, Licht, Gegner, NPCs, Truhen, Liedsteine, Ausgänge) in einer Gruppe und räumt es beim Verlassen weg. Am Ostrand des Testgeländes (Weg nach rechts) geht es in den «Testwald» (26×20, drei Schemen, Truhe `test_truhe_wald`) und zurück. Beim Betreten eines Gebiets: Überblendung, Gebietsname als Hinweis, Eingang wird zum Neustartpunkt, Spiel wird gespeichert. Ausgänge reagieren erst, wenn man nach der Ankunft einmal ausserhalb aller Ausgänge stand.
+- **Aufgaben (Schritt 12, `src/systems/quests.js`, `data/quests.json`):** Eine Aufgabe besteht nur aus Flags: `quest_<id>` = angenommen, jeder Schritt ist erledigt, sobald sein `doneWhen`-Flag gesetzt ist. Dadurch wird alles mit den Flags gespeichert. Dialoge starten Aufgaben mit `startQuest`. Hinweise «Neue Aufgabe», «Erledigt: …», «Aufgabe abgeschlossen». **Pausenmenü (Esc, `src/ui/pauseMenu.js`)** zeigt pro Aufgabe den aktuellen Schritt in einem Satz.
+- **Auslöser (Tiled-Klasse `trigger`, `src/systems/triggers.js`):** Rechteck setzt Flags und/oder startet eine Zwischensequenz, Bedingungen `flag`/`notFlag` wie bei Dialogen.
+- **Zwischensequenzen (`src/systems/cutscenes.js`, `data/cutscenes/*.json`):** Schritte `wait`, `camera`, `say`, `dialog`, `walk` (Held oder NPC), `look`, `setFlag`, `clearFlag`, `music` (noch ohne Ton, Schritt 13). Start über Auslöser oder im Dialog mit `"cutscene": "<id>"`. Das Spiel pausiert, der Held läuft per `player.walkTo`, NPCs per `npc.walkTo`.
+- **Testinhalt Schritt 12:** Odrans «Ich sehe nach» startet die Aufgabe `ruine` (Testwald betreten → Truhe öffnen → Odran berichten). Beim Betreten des Testwalds Zwischensequenz `testwald_ankunft`, beim Bericht läuft Odran zum Liedstein (`odran_liedstein`). In Schritt 14 durch echte Inhalte ersetzen.
 - **Stufen (`src/systems/progression.js`, `data/levels.json`):** Gegner geben `xp`; Schwellen 10/25/45/70/100/140/190 für Stufe 2–8. Pro Stufe +10 Leben, +4 Mana, +1 Schwertschaden, volle Heilung.
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 12: Flags, Quests, Zwischensequenzen** (`docs/design.md` §11). Die Tiled-Ebene `objects` kennt bisher nur Truhen und Liedsteine; Bäume/Häuser als Objekte kommen mit den echten Gebieten (Schritt 14). Auslöser (Trigger) in `entities` gibt es noch nicht, passt zu Schritt 12.
+1. **Fahrplan Schritt 13: Musik und Sound** (`docs/design.md`). Der Zwischensequenz-Schritt `music` schreibt bisher nur eine Meldung in die Konsole; «Optionen» im Hauptmenü ist noch deaktiviert. Die Tiled-Ebene `objects` kennt bisher nur Truhen und Liedsteine; Bäume/Häuser kommen mit den echten Gebieten (Schritt 14).
    - Entschieden: «+1 Angriff» pro Stufe (Design §4) ist als +1 Schwertschaden umgesetzt; Simon hat das bestätigt.
    - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
@@ -229,6 +234,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Schritt 11 (Gebietswechsel) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 12 umsetzen: Flags, Quests, Zwischensequenzen.**
+2. Simon nach seiner Rückmeldung zu Schritt 12 (Aufgaben, Zwischensequenzen) fragen, falls noch nicht erfolgt.
+3. **Fahrplan Schritt 13 umsetzen: Musik und Sound.**
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).

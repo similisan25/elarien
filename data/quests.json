@@ -1,0 +1,11 @@
+{
+  "ruine": {
+    "title": "Das Summen (Test)",
+    "steps": [
+      { "text": "Folge dem Weg nach Osten in den Testwald.", "doneWhen": "testwald_betreten" },
+      { "text": "Öffne die Truhe im Testwald.", "doneWhen": "chest_test_truhe_wald" },
+      { "text": "Erzähl Meister Odran, was du gefunden hast.", "doneWhen": "ruine_berichtet" }
+    ],
+    "doneText": "Meister Odran weiss jetzt Bescheid."
+  }
+}

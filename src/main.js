@@ -3,7 +3,7 @@ import './ui/menu.css';
 import { createRenderer } from './core/renderer.js';
 import { createCameraRig } from './core/cameraRig.js';
 import { handleResize } from './core/resize.js';
-import { characterSheetUrl } from './core/characterAssets.js';
+import { characterSheetUrl, characterFacesetUrl } from './core/characterAssets.js';
 import { createSkyTexture, FOG_COLOR } from './world/sky.js';
 import { createArea } from './world/area.js';
 import { FIRST_MAP, hasMap } from './world/maps.js';
@@ -16,6 +16,8 @@ import { createMagic } from './systems/magic.js';
 import { createProgression } from './systems/progression.js';
 import { createHotkeys } from './systems/hotkeys.js';
 import { createRewards } from './systems/rewards.js';
+import { createQuestLog } from './systems/quests.js';
+import { createCutscenes } from './systems/cutscenes.js';
 import { collectSave, restoreHero, restoreFlags } from './systems/gameSave.js';
 import { hasSave, readSave, writeSave } from './core/saveGame.js';
 import { hooks } from './systems/dialogRunner.js';
@@ -33,6 +35,7 @@ import { createInteractPrompt } from './ui/interactPrompt.js';
 import { createToast } from './ui/toast.js';
 import { openInventoryWindow } from './ui/inventoryWindow.js';
 import { openShopWindow } from './ui/shopWindow.js';
+import { openPauseMenu } from './ui/pauseMenu.js';
 import { fill } from './ui/text.js';
 import characters from '../data/characters.json';
 import weapons from '../data/weapons.json';
@@ -93,12 +96,22 @@ hooks.openShop = (id) => openShopWindow({ shop: shops[id], inventory });
 hooks.giveSpell = (id) => {
   if (spellbook.learn(id)) toast.show(fill(texts.magic.learned, { name: spells[id].name }));
 };
+const quests = createQuestLog({ toast });
+hooks.startQuest = (id) => quests.start(id);
+const cutscenes = createCutscenes({
+  dialogBox,
+  context: () => {
+    const character = characters[player.characterId];
+    return { area, player, hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) } };
+  },
+});
+hooks.cutscene = (id) => cutscenes.play(id);
 
 let player = null; // created after the character choice
 let progression = null;
 let hotkeys = null;
 let hud = null;
-let menu = null; // the open ring menu or inventory window, if any
+let menu = null; // the open ring menu, inventory window or pause menu, if any
 let saveSpot = null; // cell of the last song stone: where the hero comes back after a defeat
 let petals = startPetals();
 
@@ -163,6 +176,7 @@ function startGame(characterId, saved = null) {
     const mapId = hasMap(saved?.mapId) ? saved.mapId : FIRST_MAP;
     saveSpot = mapId === saved?.mapId ? saved.spot ?? null : null;
     loadArea(mapId); // built anew, so chests show the loaded flags
+    quests.sync();
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
       stats: character.stats,
@@ -211,6 +225,37 @@ function onDefeat() {
   }, 600);
 }
 
+// One frame of normal play: the hero, enemies, spells, exits, triggers and menu keys.
+function play(dt) {
+  const { enemies, interactions } = area;
+  player.update(dt, enemies.list, interactions.blockers());
+  enemies.update(dt, player);
+  pickups.update(dt, player);
+  magic.update(dt, enemies.list);
+  const alive = player.combat.state.life > 0;
+  const target = alive ? interactions.nearest(player) : null;
+  if (target && wasPressed('KeyE')) target.use();
+  if (alive && wasClicked(2)) magic.cast(player, spellbook);
+  const exit = alive ? area.exits.check(player) : null;
+  const trigger = alive && !exit ? area.triggers.check(player) : null;
+  if (exit) travel(exit);
+  else if (trigger?.cutscene) cutscenes.play(trigger.cutscene);
+  for (let i = 0; alive && i < 4; i++) {
+    if (!wasPressed(`Digit${i + 1}`)) continue;
+    const message = hotkeys.use(i, { inventory, spellbook, player, numbers, magic });
+    if (message) toast.show(message, 'warn');
+  }
+  const closeMenu = () => (menu = null);
+  if (alive && wasPressed('KeyR')) {
+    menu = openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, onClose: closeMenu });
+  } else if (alive && wasPressed('KeyI')) {
+    menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
+  } else if (wasPressed('Escape')) {
+    menu = openPauseMenu({ entries: quests.entries(), onClose: closeMenu });
+  }
+  prompt.update(area.npcs.isTalking() || menu ? null : target?.position, rig.camera);
+}
+
 openTitle();
 
 const timer = new THREE.Timer();
@@ -220,40 +265,20 @@ renderer.setAnimationLoop((timestamp) => {
   const time = timer.getElapsed();
   area.water.userData.update(dt, time);
   effects.update(dt);
-  const { npcs, enemies, songStones, interactions } = area;
+  const { npcs, songStones, interactions } = area;
   if (player) {
-    // While talking, in a menu or changing areas the game stands still.
-    if (!npcs.isTalking() && !menu && !travelling) {
-      player.update(dt, enemies.list, interactions.blockers());
-      enemies.update(dt, player);
-      pickups.update(dt, player);
-      magic.update(dt, enemies.list);
-      const alive = player.combat.state.life > 0;
-      const target = alive ? interactions.nearest(player) : null;
-      if (target && wasPressed('KeyE')) target.use();
-      if (alive && wasClicked(2)) magic.cast(player, spellbook);
-      const exit = alive ? area.exits.check(player) : null;
-      if (exit) travel(exit);
-      for (let i = 0; alive && i < 4; i++) {
-        if (!wasPressed(`Digit${i + 1}`)) continue;
-        const message = hotkeys.use(i, { inventory, spellbook, player, numbers, magic });
-        if (message) toast.show(message, 'warn');
-      }
-      const closeMenu = () => (menu = null);
-      if (alive && wasPressed('KeyR')) {
-        menu = openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, onClose: closeMenu });
-      } else if (alive && wasPressed('KeyI')) {
-        menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
-      }
-      prompt.update(npcs.isTalking() || menu ? null : target?.position, rig.camera);
-    } else {
-      prompt.update(null, rig.camera);
-    }
+    // While talking, in a menu, in a cutscene or changing areas the game stands still.
+    const scripted = cutscenes.isPlaying();
+    const paused = scripted || npcs.isTalking() || menu !== null || travelling;
+    if (!paused) play(dt);
+    else prompt.update(null, rig.camera);
+    if (scripted) player.update(dt, [], interactions.blockers(), true);
     npcs.update(dt, player);
-    songStones.update(dt, menu || npcs.isTalking() ? null : player);
-    rig.follow(player.position, dt);
+    songStones.update(dt, paused ? null : player);
+    rig.follow(cutscenes.cameraTarget() ?? player.position, dt);
+    quests.update();
     hotkeys.autoFill(inventory, spellbook);
-    hud.update({ hideBottom: npcs.isTalking() || menu !== null });
+    hud.update({ hideBottom: paused });
   } else {
     npcs.update(dt, null);
     songStones.update(dt, null);

@@ -16,19 +16,22 @@ export function conditionMet(condition, characterId) {
   return true;
 }
 
+export const getDialog = (id) => dialogs[id] ?? null;
+
 // First dialog in the list whose condition holds (lists are ordered: most specific first).
 export function pickDialog(ids, characterId) {
   return ids.map((id) => dialogs[id]).find((d) => d && conditionMet(d.condition, characterId)) ?? null;
 }
 
-// Effects a line or a choice can have. Inventory, spells, quests and shops register
-// themselves in `hooks` (e.g. hooks.give = (item, count) => ...). openShop may return a
-// promise: the dialog box hides and the dialog goes on once the shop is closed.
+// Effects a line or a choice can have. Inventory, spells, quests, shops and cutscenes register
+// themselves in `hooks` (e.g. hooks.give = (item, count) => ...). openShop and cutscene may
+// return a promise: the dialog box hides and the dialog goes on once it is over.
 export const hooks = {
   give: (item, count) => console.info(`[dialog] give ${count}x ${item}`),
   giveSpell: (spell) => console.info(`[dialog] give spell ${spell} (magic: step 8)`),
   startQuest: (quest) => console.info(`[dialog] start quest ${quest} (quests: step 12)`),
   openShop: (shop) => console.info(`[dialog] open shop ${shop}`),
+  cutscene: (id) => console.info(`[dialog] cutscene ${id}`),
 };
 
 function applyEffects(entry) {
@@ -38,6 +41,7 @@ function applyEffects(entry) {
   if (entry.giveSpell) hooks.giveSpell(entry.giveSpell);
   if (entry.startQuest) hooks.startQuest(entry.startQuest);
   if (entry.openShop) return hooks.openShop(entry.openShop);
+  if (entry.cutscene) return hooks.cutscene(entry.cutscene);
   return null;
 }
 
