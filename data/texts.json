@@ -16,10 +16,7 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: angreifen   Rechtsklick: zaubern   Leertaste: ausweichen   E: reden   I: Inventar",
-  "lifeLabel": "Leben",
-  "manaLabel": "Mana",
-  "silverLabel": "Silberlinge",
+  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   Tab: Ringmenü   1-4: Schnelltasten   I: Inventar",
   "inventory": {
     "heading": "Inventar",
     "items": "Gegenstände",
@@ -57,8 +54,6 @@
     "revived": "Das Kirschblütenblatt leuchtet auf. Du stehst wieder!",
     "weapon": "{name} erhalten und ausgerüstet."
   },
-  "spellLabel": "Zauber",
-  "noSpell": "keiner",
   "magic": {
     "learned": "Neuer Zauber: {name}!",
     "noMana": "Zu wenig Mana.",
@@ -66,5 +61,22 @@
     "noSpell": "Du kennst noch keinen Zauber.",
     "dragonOnly": "Das geht nur im Drachenflug.",
     "manaCost": "{n} Mana"
+  },
+  "levelLabel": "Stufe",
+  "hud": {
+    "noneLeft": "Davon hast du keine mehr.",
+    "levelUp": "Stufe {n}! Mehr Leben, mehr Mana, stärkere Schläge."
+  },
+  "ring": {
+    "rings": {
+      "items": "Gegenstände",
+      "spells": "Zauber",
+      "weapons": "Waffen"
+    },
+    "empty": "Hier ist noch nichts.",
+    "hint": "A/D oder Mausrad: drehen   W/S: Ring wechseln   E: benutzen   1-4: auf Schnelltaste legen   Tab: schliessen",
+    "assigned": "{name} liegt jetzt auf Taste {n}.",
+    "notAssignable": "Waffen kann man nicht auf Schnelltasten legen.",
+    "count": "Dabei: {n}"
   }
 }

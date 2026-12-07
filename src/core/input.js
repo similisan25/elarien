@@ -6,7 +6,7 @@ const pressed = new Set();
 window.addEventListener('keydown', (e) => {
   if (!e.repeat) pressed.add(e.code);
   held.add(e.code);
-  if (e.code === 'Space') e.preventDefault();
+  if (e.code === 'Space' || e.code === 'Tab') e.preventDefault(); // no page scroll, no focus jump
 });
 window.addEventListener('keyup', (e) => held.delete(e.code));
 window.addEventListener('blur', () => held.clear());

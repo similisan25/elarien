@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { createSpellProjectile } from '../entities/spellProjectile.js';
 import texts from '../../data/texts.json';
+import spells from '../../data/spells.json';
 
 const t = texts.magic;
 const HIT_RADIUS = 0.6; // how close a flying spell must come to an enemy
@@ -17,8 +18,9 @@ export function createMagic({ scene, grid, effects, numbers, toast }) {
   let litOrb = null;
 
   // Tries to cast the selected spell. Shows a short message when it cannot.
-  function cast(player, spellbook) {
-    const spell = spellbook.selected;
+  // spellId: cast this spell instead of the selected one (quick keys 1-4).
+  function cast(player, spellbook, spellId = spellbook.selectedId) {
+    const spell = spellId ? spells[spellId] : null;
     const s = player.combat.state;
     if (!spell) return toast.show(t.noSpell, 'warn');
     if (spell.kind === 'dragon') return toast.show(t.dragonOnly, 'warn');

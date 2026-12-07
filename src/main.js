@@ -20,6 +20,8 @@ import { createPickupManager, rollLoot } from './systems/pickupManager.js';
 import { createInventory } from './systems/inventory.js';
 import { createSpellbook } from './systems/spellbook.js';
 import { createMagic } from './systems/magic.js';
+import { createProgression } from './systems/progression.js';
+import { createHotkeys } from './systems/hotkeys.js';
 import { createRewards } from './systems/rewards.js';
 import { createInteractions } from './systems/interactions.js';
 import { hooks } from './systems/dialogRunner.js';
@@ -29,7 +31,8 @@ import { showTitleScreen } from './ui/titleScreen.js';
 import { showCharacterSelect } from './ui/characterSelect.js';
 import { startPetals } from './ui/petals.js';
 import { fadeThrough } from './ui/fade.js';
-import { createDebugOverlay } from './ui/debugOverlay.js';
+import { createHud } from './ui/hud.js';
+import { openRingMenu } from './ui/ringMenu.js';
 import { createDamageNumbers } from './ui/damageNumbers.js';
 import { createDialogBox } from './ui/dialogBox.js';
 import { createInteractPrompt } from './ui/interactPrompt.js';
@@ -78,7 +81,10 @@ const enemies = createEnemyManager({
   grid,
   walkability,
   effects,
-  onDefeated: (enemy) => pickups.spawn(enemy.position, rollLoot(enemy.data.loot)),
+  onDefeated: (enemy) => {
+    pickups.spawn(enemy.position, rollLoot(enemy.data.loot));
+    progression?.addXp(enemy.data.xp ?? 0);
+  },
 });
 const npcs = createNpcManager({ scene, map: testMap, grid, dialogBox: createDialogBox() });
 const chests = createChestManager({ scene, map: testMap, grid, rewards, toast });
@@ -93,8 +99,10 @@ hooks.giveSpell = (id) => {
 };
 
 let player = null; // created after the character choice
-let overlay = null;
-let bag = null; // the open inventory window, if any
+let progression = null;
+let hotkeys = null;
+let hud = null;
+let menu = null; // the open ring menu or inventory window, if any
 let petals = startPetals();
 
 function openTitle() {
@@ -126,13 +134,14 @@ function startGame(characterId) {
     player.characterId = characterId;
     scene.add(player.object);
     rig.snapTo(player.position);
-    const s = player.combat.state;
-    overlay = createDebugOverlay(
-      texts.controlsHint,
-      () =>
-        `${texts.lifeLabel} ${s.life}/${s.maxLife}   ${texts.manaLabel} ${s.mana}/${s.maxMana}   ` +
-        `${texts.silverLabel} ${inventory.silver}   ${texts.spellLabel}: ${spellbook.selected?.name ?? texts.noSpell}`,
-    );
+    progression = createProgression(player.combat, {
+      onLevelUp: (level) => {
+        toast.show(fill(texts.hud.levelUp, { n: level }));
+        effects.burst('spark', player.position, 2.2, 0.6);
+      },
+    });
+    hotkeys = createHotkeys();
+    hud = createHud({ characterName: character.name, player, inventory, spellbook, hotkeys, progression });
   });
 }
 
@@ -167,8 +176,8 @@ renderer.setAnimationLoop((timestamp) => {
   water.userData.update(dt, time);
   effects.update(dt);
   if (player) {
-    // While talking or looking into the bag the game stands still.
-    if (!npcs.isTalking() && !bag) {
+    // While talking or in a menu the game stands still.
+    if (!npcs.isTalking() && !menu) {
       player.update(dt, enemies.list, interactions.blockers());
       enemies.update(dt, player);
       pickups.update(dt, player);
@@ -177,16 +186,24 @@ renderer.setAnimationLoop((timestamp) => {
       const target = alive ? interactions.nearest(player) : null;
       if (target && wasPressed('KeyE')) target.use();
       if (alive && wasClicked(2)) magic.cast(player, spellbook);
-      if (alive && wasPressed('KeyI')) {
-        bag = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: () => (bag = null) });
+      for (let i = 0; alive && i < 4; i++) {
+        if (!wasPressed(`Digit${i + 1}`)) continue;
+        const message = hotkeys.use(i, { inventory, spellbook, player, numbers, magic });
+        if (message) toast.show(message, 'warn');
       }
-      prompt.update(npcs.isTalking() || bag ? null : target?.position, rig.camera);
+      const closeMenu = () => (menu = null);
+      if (alive && wasPressed('Tab')) {
+        menu = openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, onClose: closeMenu });
+      } else if (alive && wasPressed('KeyI')) {
+        menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
+      }
+      prompt.update(npcs.isTalking() || menu ? null : target?.position, rig.camera);
     } else {
       prompt.update(null, rig.camera);
     }
     npcs.update(dt, player);
     rig.follow(player.position, dt);
-    overlay.update(dt);
+    hud.update({ hideBottom: npcs.isTalking() || menu !== null });
   } else {
     npcs.update(dt, null);
     titlePath.update(time);

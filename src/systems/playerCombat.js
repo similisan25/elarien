@@ -3,7 +3,7 @@ import rules from '../../data/combat.json';
 const ARC_COS = Math.cos(((rules.attackArcDegrees / 2) * Math.PI) / 180);
 
 // The player's fighting state: attack charge, sword swings, dodge roll, getting hurt.
-// Damage = weapon damage x attack multiplier x charge (design.md, section 5).
+// Damage = (weapon damage + level bonus) x attack multiplier x charge (design.md, sections 4 and 5).
 // getWeapon() returns the weapon in hand (it can change in the inventory).
 export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefeat }) {
   const state = {
@@ -49,7 +49,7 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
       const dist = Math.hypot(dx, dz);
       if (dist > rules.attackRange + enemy.radius) continue;
       if (dist > 0.3 && (dx * dirX + dz * dirZ) / dist < ARC_COS) continue;
-      const damage = Math.max(1, Math.round(getWeapon().damage * stats.attack * charge));
+      const damage = Math.max(1, Math.round((getWeapon().damage + (state.bonusDamage ?? 0)) * stats.attack * charge));
       enemy.hit(damage, full ? { x: dirX, z: dirZ } : null);
       numbers.show(enemy.position, damage, full ? 'full' : 'normal');
     }
