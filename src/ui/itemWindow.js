@@ -1,5 +1,6 @@
 import { el } from './dom.js';
 import { clearPressedKeys } from '../core/input.js';
+import { playSound } from '../core/audio.js';
 
 const CONFIRM_KEYS = ['KeyE', 'Enter', 'NumpadEnter', 'Space'];
 
@@ -70,17 +71,20 @@ export function openItemWindow({ title, getRows, getSilver, onConfirm, hint, clo
     if (!valid.length) return;
     const at = valid.indexOf(index);
     focus(valid[(at + delta + valid.length) % valid.length]);
+    playSound('menuMove');
     message.textContent = '';
   }
 
   function confirm() {
     if (index < 0) return;
+    playSound('menuOk');
     const result = onConfirm(rows[index]);
     message.textContent = result ?? '';
     render();
   }
 
   function close() {
+    playSound('menuBack');
     window.removeEventListener('keydown', onKey);
     layer.remove();
     clearPressedKeys();

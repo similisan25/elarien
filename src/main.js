@@ -20,6 +20,7 @@ import { createQuestLog } from './systems/quests.js';
 import { createCutscenes } from './systems/cutscenes.js';
 import { collectSave, restoreHero, restoreFlags } from './systems/gameSave.js';
 import { hasSave, readSave, writeSave } from './core/saveGame.js';
+import { playMusic, playSound } from './core/audio.js';
 import { hooks } from './systems/dialogRunner.js';
 import { endInputFrame, wasPressed } from './core/input.js';
 import { endMouseFrame, wasClicked } from './core/mouse.js';
@@ -36,6 +37,7 @@ import { createToast } from './ui/toast.js';
 import { openInventoryWindow } from './ui/inventoryWindow.js';
 import { openShopWindow } from './ui/shopWindow.js';
 import { openPauseMenu } from './ui/pauseMenu.js';
+import { openOptionsWindow } from './ui/optionsWindow.js';
 import { fill } from './ui/text.js';
 import characters from '../data/characters.json';
 import weapons from '../data/weapons.json';
@@ -116,6 +118,7 @@ let saveSpot = null; // cell of the last song stone: where the hero comes back a
 let petals = startPetals();
 
 function openTitle() {
+  playMusic('titel');
   showTitleScreen({ onNewGame: openCharacterSelect, onContinue: continueGame, canContinue: hasSave() });
 }
 
@@ -139,6 +142,7 @@ function visitSongStone(stone) {
   s.mana = s.maxMana;
   saveSpot = stone.spot;
   effects.burst('spark', stone.position, 2.4, 1.2);
+  playSound('save');
   const ok = saveGame();
   toast.show(ok ? texts.save.saved : texts.save.failed, ok ? 'info' : 'warn');
 }
@@ -154,6 +158,7 @@ function travel(exit) {
   travelling = true;
   fadeThrough(() => {
     loadArea(exit.to);
+    playMusic(area.map.music);
     saveSpot = area.spawnCell(exit.spawn);
     player.enterWorld(area.grid, area.walkability, saveSpot);
     area.songStones.markNear(player);
@@ -176,6 +181,7 @@ function startGame(characterId, saved = null) {
     const mapId = hasMap(saved?.mapId) ? saved.mapId : FIRST_MAP;
     saveSpot = mapId === saved?.mapId ? saved.spot ?? null : null;
     loadArea(mapId); // built anew, so chests show the loaded flags
+    playMusic(area.map.music);
     quests.sync();
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
@@ -194,6 +200,7 @@ function startGame(characterId, saved = null) {
     progression = createProgression(player.combat, {
       onLevelUp: (level) => {
         toast.show(fill(texts.hud.levelUp, { n: level }));
+        playSound('levelUp');
         effects.burst('spark', player.position, 2.2, 0.6);
       },
     });
@@ -251,7 +258,8 @@ function play(dt) {
   } else if (alive && wasPressed('KeyI')) {
     menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
   } else if (wasPressed('Escape')) {
-    menu = openPauseMenu({ entries: quests.entries(), onClose: closeMenu });
+    const onOptions = () => (menu = openOptionsWindow({ onClose: closeMenu }));
+    menu = openPauseMenu({ entries: quests.entries(), onClose: closeMenu, onOptions });
   }
   prompt.update(area.npcs.isTalking() || menu ? null : target?.position, rig.camera);
 }

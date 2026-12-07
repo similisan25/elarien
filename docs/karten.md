@@ -8,6 +8,7 @@ Tiled gibt es gratis unter https://www.mapeditor.org.
 2. Kartengrösse unter «Karte → Kartengrösse ändern». Kacheln sind 16×16 Pixel, «Unendlich» muss aus sein.
 3. Speichern als JSON (`.json`) im Ordner `maps/`, Ebenenformat **CSV**.
 4. Unter «Karte → Karteneigenschaften» die Eigenschaft `name` setzen: So heisst das Gebiet im Spiel.
+5. Ebenfalls dort die Eigenschaft `music` setzen: ein Musikstück aus `data/audio.json` (z. B. `testwald`).
 
 ## Ebenen
 | Ebene | Art | Inhalt |

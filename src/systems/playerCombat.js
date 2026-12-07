@@ -1,4 +1,5 @@
 import rules from '../../data/combat.json';
+import { playSound } from '../core/audio.js';
 
 const ARC_COS = Math.cos(((rules.attackArcDegrees / 2) * Math.PI) / 180);
 
@@ -41,6 +42,7 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     state.charge = 0;
     state.attackTimer = rules.attackDuration;
     effects.slash(position, dirX, dirZ);
+    playSound('swing', { pitch: 0.08 });
 
     for (const enemy of enemies) {
       if (!enemy.alive) continue;
@@ -68,6 +70,7 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     state.dodgeTimer = rules.dodge.duration;
     state.dodgeCooldown = rules.dodge.duration + rules.dodge.cooldown;
     state.dodgeDir = { x: dirX, z: dirZ };
+    playSound('dodge', { pitch: 0.05 });
     return true;
   }
 
@@ -79,12 +82,16 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
     state.life = Math.max(0, state.life - amount);
     state.hurtTimer = rules.hurtInvulnerable;
     numbers.show(position, amount, 'hurt');
+    playSound('hurt', { pitch: 0.08 });
     const dx = position.x - fromPosition.x;
     const dz = position.z - fromPosition.z;
     const len = Math.hypot(dx, dz) || 1;
     const push = rules.playerKnockbackDistance * 10; // velocity that adds up to about this distance
     state.knockback = { x: (dx / len) * push, z: (dz / len) * push };
-    if (state.life === 0) onDefeat();
+    if (state.life === 0) {
+      playSound('defeat');
+      onDefeat();
+    }
     return true;
   }
 

@@ -1,6 +1,7 @@
 import items from '../../data/items.json';
 import texts from '../../data/texts.json';
 import { fill } from '../ui/text.js';
+import { playSound } from '../core/audio.js';
 
 const t = texts.inventory;
 
@@ -18,6 +19,7 @@ export function useItem(id, { inventory, player, numbers }) {
     s.life += healed;
     inventory.remove(id);
     numbers.show(player.position, healed, 'heal');
+    playSound('useItem');
     return { ok: true, message: fill(t.healed, { n: healed }) };
   }
   if (effect.mana) {
@@ -26,6 +28,7 @@ export function useItem(id, { inventory, player, numbers }) {
     s.mana += restored;
     inventory.remove(id);
     numbers.show(player.position, restored, 'mana');
+    playSound('useItem');
     return { ok: true, message: fill(t.manaRestored, { n: restored }) };
   }
   return { ok: false, message: t.notUsable };

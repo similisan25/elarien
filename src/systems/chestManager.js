@@ -2,6 +2,7 @@ import { createChest } from '../entities/chest.js';
 import { hasFlag, setFlag } from './flags.js';
 import chestContents from '../../data/chests.json';
 import texts from '../../data/texts.json';
+import { playSound } from '../core/audio.js';
 
 const OPEN_RANGE = 1.2;
 
@@ -29,6 +30,7 @@ export function createChestManager({ scene, map, grid, rewards, toast }) {
   function open(chest, player) {
     player.lookAt(chest.position);
     chest.setOpened(true);
+    playSound('chest');
     setFlag(flagOf(chest.id));
     const contents = chestContents[chest.id]?.contents ?? [];
     if (contents.length === 0) toast.show(texts.pickup.chestEmpty);

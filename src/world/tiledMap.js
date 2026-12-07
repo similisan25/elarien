@@ -58,6 +58,7 @@ export function readTiledMap(json, id) {
   const map = {
     id,
     name: propsOf(json).name ?? id,
+    music: propsOf(json).music ?? null, // a track from data/audio.json
     width: json.width,
     height: json.height,
     heights: layerRows(json, 'height', (p) => p?.level, '1'),

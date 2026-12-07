@@ -2,6 +2,7 @@ import { hasFlag, setFlag } from './flags.js';
 import { fill } from '../ui/text.js';
 import quests from '../../data/quests.json';
 import texts from '../../data/texts.json';
+import { playSound } from '../core/audio.js';
 
 const t = texts.quests;
 const startedFlag = (id) => `quest_${id}`;
@@ -25,6 +26,7 @@ export function createQuestLog({ toast }) {
     setFlag(startedFlag(id));
     known.set(id, stepIndex(quest));
     toast.show(fill(t.started, { title: quest.title }));
+    playSound('quest');
   }
 
   // Remember the current state without messages (new game or loaded game).
@@ -42,6 +44,7 @@ export function createQuestLog({ toast }) {
       const now = stepIndex(quest);
       if (now === before) continue;
       known.set(id, now);
+      if (now > before) playSound('quest');
       if (now > before && now >= quest.steps.length) toast.show(fill(t.finished, { title: quest.title }));
       else if (now > before) toast.show(fill(t.stepDone, { text: quest.steps[before].text }));
     }

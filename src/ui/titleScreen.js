@@ -1,15 +1,17 @@
 import { el } from './dom.js';
 import { createMenuNavigation } from './menuNavigation.js';
+import { openOptionsWindow } from './optionsWindow.js';
 import texts from '../../data/texts.json';
 
 // Title screen with the game name and the main menu.
 // Calls onNewGame() or onContinue(); "Fortsetzen" only works when a saved game exists.
+// "Optionen" opens the volume settings on top of the title screen.
 export function showTitleScreen({ onNewGame, onContinue, canContinue }) {
   const t = texts.menu;
   const buttons = [
     el('button', { className: 'menu-button', textContent: t.newGame }),
     el('button', { className: 'menu-button', textContent: t.continue, disabled: !canContinue }),
-    el('button', { className: 'menu-button', textContent: t.options, disabled: true, title: t.comingSoon }),
+    el('button', { className: 'menu-button', textContent: t.options }),
   ];
   const root = el(
     'div',
@@ -24,7 +26,13 @@ export function showTitleScreen({ onNewGame, onContinue, canContinue }) {
     keysPrev: ['KeyW', 'ArrowUp'],
     keysNext: ['KeyS', 'ArrowDown'],
     onConfirm: (i) => {
-      if (i > 1 || buttons[i].disabled) return;
+      if (buttons[i].disabled) return;
+      if (i === 2) {
+        // The menu must not react to keys while the options window is open.
+        nav.setActive(false);
+        openOptionsWindow({ onClose: () => setTimeout(() => nav.setActive(true), 0) });
+        return;
+      }
       close();
       if (i === 0) onNewGame();
       else onContinue();

@@ -17,9 +17,10 @@
       { "walk": "odran", "to": [12, 12] },
       { "look": "odran", "at": [11, 11] },
       { "say": "Der Liedstein summt lauter als sonst. Das Lied wird unruhig.", "who": "odran" },
-      { "music": "Mystery" },
+      { "music": "mystisch" },
       { "camera": "hero", "time": 0.1 },
       { "walk": "odran", "to": [14, 10] },
+      { "music": "area" },
       { "look": "odran", "at": "hero" }
     ]
   }

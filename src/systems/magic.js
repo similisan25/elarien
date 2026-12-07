@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createSpellProjectile } from '../entities/spellProjectile.js';
 import texts from '../../data/texts.json';
 import spells from '../../data/spells.json';
+import { playSound } from '../core/audio.js';
 
 const t = texts.magic;
 const HIT_RADIUS = 0.6; // how close a flying spell must come to an enemy
@@ -24,10 +25,14 @@ export function createMagic({ scene, grid, effects, numbers, toast }) {
     const s = player.combat.state;
     if (!spell) return toast.show(t.noSpell, 'warn');
     if (spell.kind === 'dragon') return toast.show(t.dragonOnly, 'warn');
-    if (s.mana < spell.mana) return toast.show(t.noMana, 'warn');
+    if (s.mana < spell.mana) {
+      playSound('noMana');
+      return toast.show(t.noMana, 'warn');
+    }
     if (spell.kind === 'heal' && s.life >= s.maxLife) return toast.show(t.lifeFull, 'warn');
     if (!player.combat.beginCast()) return;
     s.mana -= spell.mana;
+    playSound({ heal: 'heal', gust: 'gust' }[spell.kind] ?? 'cast', { pitch: 0.05 });
 
     const power = player.combat.stats.magic; // Ana 1.2x, Simon 0.8x
     const facing = player.getFacing();

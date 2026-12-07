@@ -11,6 +11,11 @@
  "tileheight": 16,
  "properties": [
   {
+   "name": "music",
+   "type": "string",
+   "value": "testgelaende"
+  },
+  {
    "name": "name",
    "type": "string",
    "value": "Testgelände"

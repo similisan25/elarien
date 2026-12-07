@@ -1,4 +1,5 @@
 import { createPickup, animateCoins, fitPickupToImage } from '../entities/pickup.js';
+import { playSound } from '../core/audio.js';
 
 const COLLECT_RANGE = 0.5;
 const MAGNET_RANGE = 1.6; // close pickups fly towards the hero
@@ -62,6 +63,7 @@ export function createPickupManager({ scene, grid, rewards }) {
         const dist = Math.hypot(dx, dz);
         if (dist < COLLECT_RANGE) {
           rewards.give(p.drop);
+          playSound('pickup', { pitch: 0.1 });
           removeAt(i);
           continue;
         }
