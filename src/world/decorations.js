@@ -4,6 +4,7 @@ import { loadPixelTexture, TILE_SIZE } from './tileset.js';
 import { VIEW_ANGLE_DEG } from '../core/cameraRig.js';
 import natureUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetNature.png';
 import houseUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetHouse.png';
+import eggUrl from '../../assets/ninja-adventure/Items/Food/SeedLargeWhite.png';
 import decorations from '../../data/decorations.json';
 
 // How far in front of its foot (towards the camera) a picture is drawn, in world units.
@@ -32,6 +33,7 @@ function drawAtFootDepth(material) {
 const SHEETS = {
   nature: { url: natureUrl, width: 384, height: 336 },
   house: { url: houseUrl, width: 528, height: 368 },
+  egg: { url: eggUrl, width: 14, height: 13 }, // the humming stone egg of the prologue
 };
 
 // Trees, houses, rocks of a map (Tiled class "deco", design.md, section 10).
@@ -53,8 +55,9 @@ export function createDecorations(map, grid) {
       continue;
     }
     const sheet = SHEETS[deco.sheet];
-    const w = deco.w / TILE_SIZE;
-    const h = deco.h / TILE_SIZE;
+    const scale = deco.scale ?? 1; // small pictures (e.g. the egg) can be drawn larger
+    const w = (deco.w / TILE_SIZE) * scale;
+    const h = (deco.h / TILE_SIZE) * scale;
     const cx = spot.x + 0.5;
     const cz = spot.z + 0.8; // feet a bit in front of the cell centre, so the trunk stands on it
     const y = grid.surfaceHeight(spot.x + 0.5, spot.z + 0.5);

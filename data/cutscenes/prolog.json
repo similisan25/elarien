@@ -21,6 +21,7 @@
       { "look": "hero", "at": [5, 9] },
       { "say": "Ein Ei … aus Stein? Und es summt!", "who": "hero" },
       { "give": "steinei", "setFlag": "steinei_gefunden" },
+      { "reloadArea": [6, 9] },
       { "say": "Das muss ich sofort Meister Odran zeigen.", "who": "hero" },
       { "camera": "hero", "time": 0.6 }
     ]

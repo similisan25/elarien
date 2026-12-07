@@ -1,5 +1,5 @@
 {
- "_info": "Deko für Tiled-Objekte der Klasse deco (Name = Schlüssel). x/y/w/h: Ausschnitt im Bild in Pixeln, block: so viele Felder breit/tief kann man nicht betreten (unten mittig am Objekt).",
+ "_info": "Deko für Tiled-Objekte der Klasse deco (Name = Schlüssel). x/y/w/h: Ausschnitt im Bild in Pixeln, block: so viele Felder breit/tief kann man nicht betreten (unten mittig am Objekt). scale: Bild grösser zeichnen (Standard 1).",
  "baum": { "name": "Baum", "sheet": "nature", "x": 0, "y": 2, "w": 32, "h": 29, "block": [1, 1] },
  "tanne": { "name": "Tanne", "sheet": "nature", "x": 32, "y": 1, "w": 32, "h": 30, "block": [1, 1] },
  "toter_baum": { "name": "Kahler Baum", "sheet": "nature", "x": 64, "y": 0, "w": 32, "h": 31, "block": [1, 1] },
@@ -21,5 +21,6 @@
  "laden": { "name": "Laden", "sheet": "house", "x": 256, "y": 0, "w": 48, "h": 48, "block": [3, 2] },
  "torii": { "name": "Tor", "sheet": "house", "x": 7, "y": 82, "w": 34, "h": 29, "block": [0, 0] },
  "waechter": { "name": "Wächterstatue", "sheet": "house", "x": 0, "y": 241, "w": 48, "h": 47, "block": [2, 1] },
- "steinbogen": { "name": "Steinbogen", "sheet": "house", "x": 464, "y": 322, "w": 48, "h": 42, "block": [0, 0] }
+ "steinbogen": { "name": "Steinbogen", "sheet": "house", "x": 464, "y": 322, "w": 48, "h": 42, "block": [0, 0] },
+ "steinei": { "name": "Summendes Steinei", "sheet": "egg", "x": 0, "y": 0, "w": 14, "h": 13, "block": [0, 0], "scale": 1.5 }
 }
