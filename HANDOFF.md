@@ -142,7 +142,7 @@ Projekt-Wurzel:
 - `src/systems/spellbook.js` – bekannte Zauber, gewählter Zauber
 - `src/systems/magic.js` – Zauber wirken, fliegende Zauber, Treffer
 - `src/systems/progression.js` – Erfahrung und Stufen
-- `src/systems/hotkeys.js` – Schnelltasten 1–4
+- `src/systems/hotkeys.js` – Schnelltasten 1–4; neue Tränke und Zauber landen einmalig von selbst auf einer freien Taste (`autoFill`), danach entscheidet der Spieler im Ringmenü
 - `src/entities/spellProjectile.js` – Lichtkugel und Windwirbel (Sprite-Animation)
 - `src/ui/itemWindow.js` – gemeinsames Listenfenster; `inventoryWindow.js` (I) und `shopWindow.js` bauen darauf auf
 - `src/ui/toast.js` – kurze Meldungen oben in der Mitte
