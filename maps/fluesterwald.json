@@ -131,7 +131,7 @@
     {
      "type": "deco",
      "name": "wald_gruppe",
-     "x": 40,
+     "x": 24,
      "y": 88,
      "width": 0,
      "height": 0,
@@ -143,7 +143,7 @@
     {
      "type": "deco",
      "name": "wald_gruppe",
-     "x": 56,
+     "x": 72,
      "y": 88,
      "width": 0,
      "height": 0,
@@ -155,8 +155,8 @@
     {
      "type": "deco",
      "name": "tannen_gruppe",
-     "x": 72,
-     "y": 88,
+     "x": 40,
+     "y": 376,
      "width": 0,
      "height": 0,
      "point": true,
@@ -167,62 +167,14 @@
     {
      "type": "deco",
      "name": "tannen_gruppe",
-     "x": 88,
-     "y": 88,
+     "x": 104,
+     "y": 376,
      "width": 0,
      "height": 0,
      "point": true,
      "rotation": 0,
      "visible": true,
      "id": 4
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 104,
-     "y": 88,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 5
-    },
-    {
-     "type": "deco",
-     "name": "wald_gruppe",
-     "x": 120,
-     "y": 88,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 6
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 40,
-     "y": 376,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 7
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 104,
-     "y": 376,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 8
     },
     {
      "type": "deco",
@@ -234,12 +186,60 @@
      "point": true,
      "rotation": 0,
      "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "wald_gruppe",
+     "x": 232,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 296,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 424,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "tannen_gruppe",
+     "x": 488,
+     "y": 376,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
      "id": 9
     },
     {
      "type": "deco",
      "name": "tannen_gruppe",
-     "x": 232,
+     "x": 552,
      "y": 376,
      "width": 0,
      "height": 0,
@@ -251,7 +251,7 @@
     {
      "type": "deco",
      "name": "tannen_gruppe",
-     "x": 296,
+     "x": 616,
      "y": 376,
      "width": 0,
      "height": 0,
@@ -263,7 +263,7 @@
     {
      "type": "deco",
      "name": "wald_gruppe",
-     "x": 360,
+     "x": 680,
      "y": 376,
      "width": 0,
      "height": 0,
@@ -275,8 +275,8 @@
     {
      "type": "deco",
      "name": "tannen_gruppe",
-     "x": 424,
-     "y": 376,
+     "x": 584,
+     "y": 88,
      "width": 0,
      "height": 0,
      "point": true,
@@ -287,86 +287,14 @@
     {
      "type": "deco",
      "name": "wald_gruppe",
-     "x": 488,
-     "y": 376,
+     "x": 648,
+     "y": 88,
      "width": 0,
      "height": 0,
      "point": true,
      "rotation": 0,
      "visible": true,
      "id": 14
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 552,
-     "y": 376,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 15
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 616,
-     "y": 376,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 16
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 680,
-     "y": 376,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 17
-    },
-    {
-     "type": "deco",
-     "name": "tannen_gruppe",
-     "x": 552,
-     "y": 88,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 18
-    },
-    {
-     "type": "deco",
-     "name": "wald_gruppe",
-     "x": 616,
-     "y": 88,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 19
-    },
-    {
-     "type": "deco",
-     "name": "wald_gruppe",
-     "x": 680,
-     "y": 88,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 20
     },
     {
      "type": "deco",
@@ -378,13 +306,85 @@
      "point": true,
      "rotation": 0,
      "visible": true,
+     "id": 15
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 264,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 16
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 408,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 17
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 504,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 18
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 648,
+     "y": 168,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 19
+    },
+    {
+     "type": "deco",
+     "name": "wurzelbaum",
+     "x": 104,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 20
+    },
+    {
+     "type": "deco",
+     "name": "baum",
+     "x": 248,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
      "id": 21
     },
     {
      "type": "deco",
      "name": "wurzelbaum",
-     "x": 264,
-     "y": 168,
+     "x": 440,
+     "y": 280,
      "width": 0,
      "height": 0,
      "point": true,
@@ -395,8 +395,8 @@
     {
      "type": "deco",
      "name": "baum_gross",
-     "x": 408,
-     "y": 168,
+     "x": 536,
+     "y": 328,
      "width": 0,
      "height": 0,
      "point": true,
@@ -407,8 +407,8 @@
     {
      "type": "deco",
      "name": "baum_gross",
-     "x": 504,
-     "y": 184,
+     "x": 664,
+     "y": 280,
      "width": 0,
      "height": 0,
      "point": true,
@@ -419,8 +419,8 @@
     {
      "type": "deco",
      "name": "baum_gross",
-     "x": 648,
-     "y": 168,
+     "x": 296,
+     "y": 344,
      "width": 0,
      "height": 0,
      "point": true,
@@ -431,7 +431,7 @@
     {
      "type": "deco",
      "name": "baum",
-     "x": 104,
+     "x": 200,
      "y": 248,
      "width": 0,
      "height": 0,
@@ -442,79 +442,7 @@
     },
     {
      "type": "deco",
-     "name": "baum_gross",
-     "x": 248,
-     "y": 280,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 27
-    },
-    {
-     "type": "deco",
-     "name": "baum_gross",
-     "x": 440,
-     "y": 280,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 28
-    },
-    {
-     "type": "deco",
-     "name": "baum",
-     "x": 536,
-     "y": 328,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 29
-    },
-    {
-     "type": "deco",
-     "name": "wurzelbaum",
-     "x": 664,
-     "y": 280,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 30
-    },
-    {
-     "type": "deco",
-     "name": "tanne",
-     "x": 296,
-     "y": 344,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 31
-    },
-    {
-     "type": "deco",
-     "name": "tanne",
-     "x": 200,
-     "y": 248,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "id": 32
-    },
-    {
-     "type": "deco",
-     "name": "blume",
+     "name": "busch",
      "x": 152,
      "y": 120,
      "width": 0,
@@ -522,7 +450,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 33
+     "id": 27
     },
     {
      "type": "deco",
@@ -534,11 +462,11 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 34
+     "id": 28
     },
     {
      "type": "deco",
-     "name": "busch",
+     "name": "blume",
      "x": 392,
      "y": 248,
      "width": 0,
@@ -546,11 +474,11 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 35
+     "id": 29
     },
     {
      "type": "deco",
-     "name": "blume",
+     "name": "busch",
      "x": 488,
      "y": 248,
      "width": 0,
@@ -558,11 +486,11 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 36
+     "id": 30
     },
     {
      "type": "deco",
-     "name": "busch",
+     "name": "blume",
      "x": 680,
      "y": 136,
      "width": 0,
@@ -570,11 +498,11 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 37
+     "id": 31
     },
     {
      "type": "deco",
-     "name": "busch",
+     "name": "blume",
      "x": 136,
      "y": 184,
      "width": 0,
@@ -582,7 +510,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 38
+     "id": 32
     },
     {
      "type": "deco",
@@ -594,7 +522,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 39
+     "id": 33
     },
     {
      "type": "deco",
@@ -606,7 +534,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 40
+     "id": 34
     },
     {
      "type": "songstone",
@@ -618,19 +546,19 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 41
+     "id": 35
     },
     {
      "type": "chest",
      "name": "wald_truhe",
      "x": 664,
-     "y": 88,
+     "y": 120,
      "width": 0,
      "height": 0,
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 42
+     "id": 36
     },
     {
      "type": "chest",
@@ -642,7 +570,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 43
+     "id": 37
     }
    ]
   },
@@ -666,7 +594,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 44
+     "id": 38
     },
     {
      "type": "spawn",
@@ -678,7 +606,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 45
+     "id": 39
     },
     {
      "type": "npc",
@@ -697,7 +625,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 46
+     "id": 40
     },
     {
      "type": "npc",
@@ -709,7 +637,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 47
+     "id": 41
     },
     {
      "type": "enemy",
@@ -721,7 +649,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 48
+     "id": 42
     },
     {
      "type": "enemy",
@@ -733,7 +661,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 49
+     "id": 43
     },
     {
      "type": "enemy",
@@ -745,7 +673,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 50
+     "id": 44
     },
     {
      "type": "enemy",
@@ -757,7 +685,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 51
+     "id": 45
     },
     {
      "type": "enemy",
@@ -769,7 +697,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 52
+     "id": 46
     },
     {
      "type": "enemy",
@@ -781,7 +709,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 53
+     "id": 47
     },
     {
      "type": "enemy",
@@ -793,7 +721,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 54
+     "id": 48
     },
     {
      "type": "enemy",
@@ -805,7 +733,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 55
+     "id": 49
     },
     {
      "type": "enemy",
@@ -817,7 +745,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 56
+     "id": 50
     },
     {
      "type": "trigger",
@@ -840,7 +768,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 57
+     "id": 51
     },
     {
      "type": "exit",
@@ -863,7 +791,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 58
+     "id": 52
     },
     {
      "type": "exit",
@@ -896,7 +824,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 59
+     "id": 53
     },
     {
      "type": "exit",
@@ -929,11 +857,11 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 60
+     "id": 54
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 61
+ "nextobjectid": 55
 }
