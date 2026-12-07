@@ -82,5 +82,11 @@ export function createPickupManager({ scene, grid, rewards }) {
     while (pickups.length) removeAt(pickups.length - 1);
   }
 
-  return { spawn, update, clear, list: pickups };
+  // Another area: things left lying around are gone.
+  function setGrid(newGrid) {
+    clear();
+    grid = newGrid;
+  }
+
+  return { spawn, update, clear, setGrid, list: pickups };
 }

@@ -10,7 +10,7 @@ Gebaut wird nach dem Fahrplan in `docs/design.md`, Abschnitt 16, ein Schritt pro
 
 ## 2. Aktueller Stand
 
-Fahrplan-Schritte **1 bis 9 sind fertig** und von Simon bestätigt (PRs #1–#16; #13 X-Knopf, #15 Ringmenü auf R, #16 Schnelltasten füllen sich selbst). **Schritt 10 (Speichern und Laden) ist als PR offen** und wartet auf Simons Test.
+Fahrplan-Schritte **1 bis 10 sind fertig** und von Simon bestätigt (PRs #1–#17; #13 X-Knopf, #15 Ringmenü auf R, #16 Schnelltasten füllen sich selbst). **Schritt 11 (Tiled-Karten, Gebietswechsel) ist als PR offen** und wartet auf Simons Test.
 
 | Schritt | Inhalt | Getestet |
 |---|---|---|
@@ -24,24 +24,25 @@ Fahrplan-Schritte **1 bis 9 sind fertig** und von Simon bestätigt (PRs #1–#16
 | 7 | Inventar (I), Beute, Truhen, Händlerin mit Laden, Kirschblütenblatt | Build + Playwright + Simon |
 | 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright + Simon |
 | 9 | HUD, Ringmenü (R), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright + Simon |
-| 10 | Speichern am Liedstein, Fortsetzen, Neustart am Liedstein | Build + Playwright-Durchlauf |
+| 10 | Speichern am Liedstein, Fortsetzen, Neustart am Liedstein | Build + Playwright + Simon |
+| 11 | Karten im Tiled-Format, zweites Gebiet «Testwald», Gebietswechsel mit Überblendung, Speichern beim Wechsel | Build + Playwright-Durchlauf |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
 - **Laufen:** WASD. Man kann nicht ins Wasser, nicht über den Kartenrand und keine Stufe höher als 1 hinauf.
 - **Kampf:** Linksklick schlägt in Blickrichtung. Leertaste = Ausweichrolle. Schemen streifen herum, jagen die Figur, greifen an und kommen 6 s nach dem Besiegen zurück.
-- **Niederlage:** Bei 0 Leben Überblendung und Neustart am Startpunkt mit vollem Leben (provisorisch, Speichern kommt in Schritt 10).
 - **Dialoge:** Steht man nah bei einem NPC, erscheint «E». E startet den Dialog mit Porträt, Schreibmaschinen-Text und Antworten (W/S, E). Flags und `next`-Sprünge funktionieren.
 - **Gegenstände (Schritt 7):** Schemen lassen Silberlinge, selten Heilelixier oder Mana-Tropfen fallen (`loot` in `data/enemies.json`); man sammelt sie durch Darüberlaufen. Zwei Truhen (E) auf der Testkarte. Taste I öffnet das Inventar (Gegenstände benutzen, Waffe wechseln). Die Händlerin (E, «Zeig mir deine Waren») verkauft Heilelixier, Mana-Tropfen und Silberklinge. Odran gibt bei «Ich sehe nach» zwei Heilelixiere. Ein Kirschblütenblatt belebt bei 0 Leben einmal an Ort und Stelle wieder.
 - **Magie (Schritt 8):** Rechtsklick wirkt den gewählten Zauber in Blickrichtung (`src/systems/magic.js`, Werte in `data/spells.json`). Licht = fliegende Kugel mit eigenem Licht, schadet nur Gegnern mit `fearsLight`. Heilung = 40 % Leben × Zauberstärke. Windstoss = Wirbel, der Gegner wegstösst (kein Schaden). Drachenfeuer nur als Daten, wirken geht erst im Drachenflug. Zauber wählt man vorläufig im Inventar (I). **Testinhalt:** Odran bringt nach «Ich sehe nach» beim zweiten Gespräch alle drei Zauber bei (`odran_zauber_test` in `data/dialogs/odran.json`); in Schritt 14 durch die echten Quellen ersetzen (Liedstein, Waldhüter, Fipp).
 - **HUD (Schritt 9, `src/ui/hud.js`):** oben links Name, Stufe, Leben, Mana, Erfahrungsbalken; oben rechts Silberlinge; unten Schnelltasten 1–4 und der Rechtsklick-Zauber; unten links Steuerungshinweis. Die Debug-Anzeige (fps) ist entfernt.
 - **Ringmenü (Taste R, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, R/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen. **Taste R statt Tab** (Simons Wunsch): In Chrome hat Tab den Browser-Tab bzw. Fokus bedient.
-- **Speichern (Schritt 10):** Ein Liedstein (Drachenstatue, `maps/test-terrain.json → songStones`) speichert beim Hingehen automatisch in `localStorage` (Schlüssel `elarien-save-v1`) und füllt Mana auf. Gespeichert werden Figur, Stufe/Leben/Mana, Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. offene Truhen) und der Platz vor dem Stein. «Fortsetzen» im Hauptmenü lädt das. Bei einer Niederlage geht es zurück zum letzten Liedstein (sonst zum Start), mit vollem Leben, nichts geht verloren. «Neues Spiel» überschreibt den Spielstand erst beim nächsten Liedstein. Speichern bei Gebietswechsel (Schritt 11) und nach Bossen fehlt noch.
+- **Speichern (Schritt 10):** Ein Liedstein (Drachenstatue, `maps/test-terrain.json → songStones`) speichert beim Hingehen automatisch in `localStorage` (Schlüssel `elarien-save-v1`) und füllt Mana auf. Gespeichert werden Figur, Stufe/Leben/Mana, Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. offene Truhen) und der Platz vor dem Stein. «Fortsetzen» im Hauptmenü lädt das. Bei einer Niederlage geht es zurück zum letzten Liedstein (sonst zum Start), mit vollem Leben, nichts geht verloren. «Neues Spiel» überschreibt den Spielstand erst beim nächsten Liedstein. Speichern nach Bossen fehlt noch.
+- **Karten und Gebiete (Schritt 11):** Alle Karten sind Tiled-JSON in `maps/*.json` (Dateiname = Karten-ID), Anleitung in `docs/karten.md`. `src/world/tiledMap.js` wandelt sie ins interne Format, `src/world/area.js` baut ein Gebiet (Gelände, Licht, Gegner, NPCs, Truhen, Liedsteine, Ausgänge) in einer Gruppe und räumt es beim Verlassen weg. Am Ostrand des Testgeländes (Weg nach rechts) geht es in den «Testwald» (26×20, drei Schemen, Truhe `test_truhe_wald`) und zurück. Beim Betreten eines Gebiets: Überblendung, Gebietsname als Hinweis, Eingang wird zum Neustartpunkt, Spiel wird gespeichert. Ausgänge reagieren erst, wenn man nach der Ankunft einmal ausserhalb aller Ausgänge stand.
 - **Stufen (`src/systems/progression.js`, `data/levels.json`):** Gegner geben `xp`; Schwellen 10/25/45/70/100/140/190 für Stufe 2–8. Pro Stufe +10 Leben, +4 Mana, +1 Schwertschaden, volle Heilung.
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 11: Tiled-Karten laden, Gebietswechsel** (`docs/design.md` §1/§10). Beim Gebietswechsel auch speichern (`collectSave`/`writeSave`, `mapId` ist schon im Spielstand). Die Testkarte hat ein eigenes Format (`heights`, `ground`, `enemies`, `npcs`, `chests`, `songStones`).
+1. **Fahrplan Schritt 12: Flags, Quests, Zwischensequenzen** (`docs/design.md` §11). Die Tiled-Ebene `objects` kennt bisher nur Truhen und Liedsteine; Bäume/Häuser als Objekte kommen mit den echten Gebieten (Schritt 14). Auslöser (Trigger) in `entities` gibt es noch nicht, passt zu Schritt 12.
    - Entschieden: «+1 Angriff» pro Stufe (Design §4) ist als +1 Schwertschaden umgesetzt; Simon hat das bestätigt.
    - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
@@ -59,7 +60,7 @@ Das funktioniert im Spiel:
    - 18 Akt 3
    - 19 Feinschliff
 4. Provisorien, die in späteren Schritten ersetzt werden:
-   - Testkarte `maps/test-terrain.json` (eigenes Format) → Tiled in Schritt 11
+   - Testkarten `maps/test-terrain.json` und `maps/test-wald.json` → echte Gebiete ab Schritt 14
    - «Optionen» im Hauptmenü ist deaktiviert → Schritt 13
 5. **Offen, nicht entschieden:** Balancing. Schemen machen 6 Schaden pro Berührung und haben 12 Leben. Simon hat noch nichts zur Schwierigkeit gesagt.
 6. **Offen:** Beim Drachenflug (§12) steht im Design noch «Maus zielen». Das soll entschieden werden, wenn Schritt 17 dran ist.
@@ -173,7 +174,7 @@ Projekt-Wurzel:
 - `data/enemies.json` – Schemen: 12 Leben, 6 Schaden, Tempo 1,3, Sicht 6, Respawn 6 s, xp 3
 - `data/npcs.json` – NPC-Typen (Name, Sprite, Dialog-Liste)
 - `data/dialogs/odran.json`, `data/dialogs/mira.json` – Testdialoge (Flags `quest_ruine`, `laternen_geholfen`)
-- `maps/test-terrain.json` – Testkarte: `heights` (Ziffern 0–9), `ground` (g/p/w), `start`, `enemies`, `npcs`. Erzeugt per Python-Skript, das nicht im Repo liegt; Änderungen direkt im JSON machen.
+- `maps/test-terrain.json`, `maps/test-wald.json` – Testkarten im Tiled-Format (Ebenen `ground`, `height`, `objects`, `entities`; Kachelsatz `maps/tilesets/gelaende.json` + `.png`, selbst gezeichnet: 3 Bodenarten, 10 Höhenstufen mit Ziffer). Anleitung: `docs/karten.md`.
 
 ## 6. Bekannte Probleme und Stolpersteine
 
@@ -228,6 +229,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Schritt 10 (Speichern) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 11 umsetzen: Tiled-Karten laden, Gebietswechsel.**
+2. Simon nach seiner Rückmeldung zu Schritt 11 (Gebietswechsel) fragen, falls noch nicht erfolgt.
+3. **Fahrplan Schritt 12 umsetzen: Flags, Quests, Zwischensequenzen.**
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).
