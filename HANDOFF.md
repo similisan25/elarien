@@ -36,7 +36,7 @@ Das funktioniert im Spiel:
    - Dafür vorbereitet: `hooks.give` und `hooks.openShop` in `src/systems/dialogRunner.js` (loggen bisher nur in die Konsole).
    - Gegner-Beute fehlt noch: Silberlinge, Elixiere, Mana-Tropfen. Am Gegner ist bereits `xp` in `data/enemies.json` hinterlegt, wird aber nicht verwendet.
    - Waffen stehen schon in `data/weapons.json`. Der Spieler hat fest `weapons.odrans_klinge` (in `src/main.js`).
-2. **Lose Musikdateien im Hauptordner:** `11 - Clearing.ogg` … `20 - Good Time.ogg` (10 Dateien) hat Simon nach Schritt 1 per Upload hinzugefügt (Commit `638595e`). Sie gehören nach `assets/ninja-adventure/Musics/`, wo die anderen 31 Tracks liegen. Verschieben, aber nicht in einem fremden Schritt; am besten kurz mit Simon abklären.
+2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
 3. Spätere Fahrplan-Schritte 8–19 gemäss `docs/design.md` §16:
    - 8 Magie
    - 9 HUD und Ringmenü
