@@ -192,7 +192,7 @@ renderer.setAnimationLoop((timestamp) => {
         if (message) toast.show(message, 'warn');
       }
       const closeMenu = () => (menu = null);
-      if (alive && wasPressed('Tab')) {
+      if (alive && wasPressed('KeyR')) {
         menu = openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, onClose: closeMenu });
       } else if (alive && wasPressed('KeyI')) {
         menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });

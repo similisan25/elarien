@@ -28,7 +28,7 @@ Schritt 0.2. Die Geschichte steht in `story.md`. Dieses Dokument beschreibt, **w
 | Ausgewählten Zauber wirken (in Blickrichtung der Figur) | Rechtsklick |
 | Ausweichrolle | Leertaste |
 | Reden / Aufheben / Öffnen | E |
-| Ringmenü | Tab |
+| Ringmenü | R (nicht Tab: Chrome nutzt Tab selbst) |
 | Schnelltasten | 1–4 |
 | Pause / Hauptmenü | Esc |
 
@@ -102,7 +102,7 @@ Im Ringmenü: Mausrad oder A/D zum Drehen, W/S zum Wechseln des Rings, Linksklic
 Maximal 9 Stück pro Gegenstand. Währung: Silberlinge.
 
 ## 8. Ringmenü und Anzeige (HUD)
-- **Ringmenü** (Tab): Spiel pausiert, drei Ringe um die Figur: Gegenstände, Zauber, Waffen. Symbole drehen sich, Name und Beschreibung erscheinen unten.
+- **Ringmenü** (R): Spiel pausiert, drei Ringe um die Figur: Gegenstände, Zauber, Waffen. Symbole drehen sich, Name und Beschreibung erscheinen unten.
 - **Schnelltasten 1–4:** frei belegbar mit Gegenständen oder Zaubern (im Ringmenü zuweisen)
 - **HUD:** oben links Leben- und Manabalken, Stufe; unten Schnelltasten; Ladebalken direkt unter der Figur; oben rechts Silberlinge
 - Stil: Pixel-Schrift und UI aus dem Asset-Pack

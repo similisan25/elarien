@@ -23,7 +23,7 @@ Fahrplan-Schritte **1 bis 8 sind fertig** und von Simon bestätigt (PRs #1–#13
 | 6 | Dialogsystem und NPCs (Meister Odran, Mira) | Build + Playwright + Simon |
 | 7 | Inventar (I), Beute, Truhen, Händlerin mit Laden, Kirschblütenblatt | Build + Playwright + Simon |
 | 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright + Simon |
-| 9 | HUD, Ringmenü (Tab), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright-Durchlauf |
+| 9 | HUD, Ringmenü (R), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright, Simon testet noch |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
@@ -34,14 +34,14 @@ Das funktioniert im Spiel:
 - **Gegenstände (Schritt 7):** Schemen lassen Silberlinge, selten Heilelixier oder Mana-Tropfen fallen (`loot` in `data/enemies.json`); man sammelt sie durch Darüberlaufen. Zwei Truhen (E) auf der Testkarte. Taste I öffnet das Inventar (Gegenstände benutzen, Waffe wechseln). Die Händlerin (E, «Zeig mir deine Waren») verkauft Heilelixier, Mana-Tropfen und Silberklinge. Odran gibt bei «Ich sehe nach» zwei Heilelixiere. Ein Kirschblütenblatt belebt bei 0 Leben einmal an Ort und Stelle wieder.
 - **Magie (Schritt 8):** Rechtsklick wirkt den gewählten Zauber in Blickrichtung (`src/systems/magic.js`, Werte in `data/spells.json`). Licht = fliegende Kugel mit eigenem Licht, schadet nur Gegnern mit `fearsLight`. Heilung = 40 % Leben × Zauberstärke. Windstoss = Wirbel, der Gegner wegstösst (kein Schaden). Drachenfeuer nur als Daten, wirken geht erst im Drachenflug. Zauber wählt man vorläufig im Inventar (I). **Testinhalt:** Odran bringt nach «Ich sehe nach» beim zweiten Gespräch alle drei Zauber bei (`odran_zauber_test` in `data/dialogs/odran.json`); in Schritt 14 durch die echten Quellen ersetzen (Liedstein, Waldhüter, Fipp).
 - **HUD (Schritt 9, `src/ui/hud.js`):** oben links Name, Stufe, Leben, Mana, Erfahrungsbalken; oben rechts Silberlinge; unten Schnelltasten 1–4 und der Rechtsklick-Zauber; unten links Steuerungshinweis. Die Debug-Anzeige (fps) ist entfernt.
-- **Ringmenü (Tab, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, Tab/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen.
+- **Ringmenü (Taste R, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, R/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen. **Taste R statt Tab** (Simons Wunsch): In Chrome hat Tab den Browser-Tab bzw. Fokus bedient.
 - **Stufen (`src/systems/progression.js`, `data/levels.json`):** Gegner geben `xp`; Schwellen 10/25/45/70/100/140/190 für Stufe 2–8. Pro Stufe +10 Leben, +4 Mana, +1 Schwertschaden, volle Heilung.
 
 ## 3. Offene Punkte (priorisiert)
 
 1. **Fahrplan Schritt 10: Speichern und Laden** (`docs/design.md` §14). Zu speichern: Figur, Stufe/xp/Leben/Mana (`combat.state`), Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. Truhen `chest_<id>`). «Fortsetzen» im Hauptmenü ist noch deaktiviert.
-   - **Offen, nicht entschieden:** Design §4 sagt «+1 Angriff» pro Stufe, Angriff ist aber ein Faktor (0,9 / 1,1). Umgesetzt als +1 Schwertschaden pro Stufe. Simon kann das noch ändern (`data/levels.json`).
-   - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (Tab) kommt in Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
+   - Entschieden: «+1 Angriff» pro Stufe (Design §4) ist als +1 Schwertschaden umgesetzt; Simon hat das bestätigt.
+   - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
 3. Spätere Fahrplan-Schritte 8–19 gemäss `docs/design.md` §16:
    - 8 Magie
@@ -158,7 +158,7 @@ Projekt-Wurzel:
 - `src/ui/petals.js` – Kirschblüten auf dem Titel
 - `src/ui/spritePreview.js` – animierte Figur in der Figurenwahl
 - `src/ui/hud.js` – Anzeige (Leben, Mana, Stufe, Silber, Schnelltasten)
-- `src/ui/ringMenu.js` – Ringmenü (Tab)
+- `src/ui/ringMenu.js` – Ringmenü (R)
 - `src/ui/dom.js` – Hilfsfunktion `el()`
 
 `data/` und `maps/`:
