@@ -10,7 +10,7 @@ Gebaut wird nach dem Fahrplan in `docs/design.md`, Abschnitt 16, ein Schritt pro
 
 ## 2. Aktueller Stand
 
-Fahrplan-Schritte **1 bis 8 sind fertig** und von Simon bestätigt (PRs #1–#13, #13 = X-Knopf zum Schliessen). **Schritt 9 (HUD und Ringmenü) ist als PR offen** und wartet auf Simons Test.
+Fahrplan-Schritte **1 bis 9 sind fertig** und von Simon bestätigt (PRs #1–#16; #13 X-Knopf, #15 Ringmenü auf R, #16 Schnelltasten füllen sich selbst). **Schritt 10 (Speichern und Laden) ist als PR offen** und wartet auf Simons Test.
 
 | Schritt | Inhalt | Getestet |
 |---|---|---|
@@ -23,7 +23,8 @@ Fahrplan-Schritte **1 bis 8 sind fertig** und von Simon bestätigt (PRs #1–#13
 | 6 | Dialogsystem und NPCs (Meister Odran, Mira) | Build + Playwright + Simon |
 | 7 | Inventar (I), Beute, Truhen, Händlerin mit Laden, Kirschblütenblatt | Build + Playwright + Simon |
 | 8 | Magie: Licht, Heilung, Windstoss (Rechtsklick, Blickrichtung) | Build + Playwright + Simon |
-| 9 | HUD, Ringmenü (R), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright, Simon testet noch |
+| 9 | HUD, Ringmenü (R), Schnelltasten 1–4, Erfahrung und Stufen | Build + Playwright + Simon |
+| 10 | Speichern am Liedstein, Fortsetzen, Neustart am Liedstein | Build + Playwright-Durchlauf |
 
 Das funktioniert im Spiel:
 - Titel → «Neues Spiel» → Figurenwahl (A/D, Enter, Esc) → Überblendung ins Testgelände (`maps/test-terrain.json`, 40×32 Felder).
@@ -35,11 +36,12 @@ Das funktioniert im Spiel:
 - **Magie (Schritt 8):** Rechtsklick wirkt den gewählten Zauber in Blickrichtung (`src/systems/magic.js`, Werte in `data/spells.json`). Licht = fliegende Kugel mit eigenem Licht, schadet nur Gegnern mit `fearsLight`. Heilung = 40 % Leben × Zauberstärke. Windstoss = Wirbel, der Gegner wegstösst (kein Schaden). Drachenfeuer nur als Daten, wirken geht erst im Drachenflug. Zauber wählt man vorläufig im Inventar (I). **Testinhalt:** Odran bringt nach «Ich sehe nach» beim zweiten Gespräch alle drei Zauber bei (`odran_zauber_test` in `data/dialogs/odran.json`); in Schritt 14 durch die echten Quellen ersetzen (Liedstein, Waldhüter, Fipp).
 - **HUD (Schritt 9, `src/ui/hud.js`):** oben links Name, Stufe, Leben, Mana, Erfahrungsbalken; oben rechts Silberlinge; unten Schnelltasten 1–4 und der Rechtsklick-Zauber; unten links Steuerungshinweis. Die Debug-Anzeige (fps) ist entfernt.
 - **Ringmenü (Taste R, `src/ui/ringMenu.js`):** Spiel pausiert, Symbole kreisen um die Figur. A/D oder Mausrad drehen, W/S wechseln den Ring (Gegenstände, Zauber, Waffen), E benutzt/wählt/rüstet aus, 1–4 legt Gegenstand oder Zauber auf eine Schnelltaste, R/Esc/X schliesst. Das Inventar-Fenster (I) bleibt zusätzlich bestehen. **Taste R statt Tab** (Simons Wunsch): In Chrome hat Tab den Browser-Tab bzw. Fokus bedient.
+- **Speichern (Schritt 10):** Ein Liedstein (Drachenstatue, `maps/test-terrain.json → songStones`) speichert beim Hingehen automatisch in `localStorage` (Schlüssel `elarien-save-v1`) und füllt Mana auf. Gespeichert werden Figur, Stufe/Leben/Mana, Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. offene Truhen) und der Platz vor dem Stein. «Fortsetzen» im Hauptmenü lädt das. Bei einer Niederlage geht es zurück zum letzten Liedstein (sonst zum Start), mit vollem Leben, nichts geht verloren. «Neues Spiel» überschreibt den Spielstand erst beim nächsten Liedstein. Speichern bei Gebietswechsel (Schritt 11) und nach Bossen fehlt noch.
 - **Stufen (`src/systems/progression.js`, `data/levels.json`):** Gegner geben `xp`; Schwellen 10/25/45/70/100/140/190 für Stufe 2–8. Pro Stufe +10 Leben, +4 Mana, +1 Schwertschaden, volle Heilung.
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 10: Speichern und Laden** (`docs/design.md` §14). Zu speichern: Figur, Stufe/xp/Leben/Mana (`combat.state`), Inventar, Waffen, Zauber, Schnelltasten, Flags (inkl. Truhen `chest_<id>`). «Fortsetzen» im Hauptmenü ist noch deaktiviert.
+1. **Fahrplan Schritt 11: Tiled-Karten laden, Gebietswechsel** (`docs/design.md` §1/§10). Beim Gebietswechsel auch speichern (`collectSave`/`writeSave`, `mapId` ist schon im Spielstand). Die Testkarte hat ein eigenes Format (`heights`, `ground`, `enemies`, `npcs`, `chests`, `songStones`).
    - Entschieden: «+1 Angriff» pro Stufe (Design §4) ist als +1 Schwertschaden umgesetzt; Simon hat das bestätigt.
    - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
@@ -57,9 +59,8 @@ Das funktioniert im Spiel:
    - 18 Akt 3
    - 19 Feinschliff
 4. Provisorien, die in späteren Schritten ersetzt werden:
-   - Neustart bei 0 Leben in `onDefeat()` in `src/main.js` → Schritt 10
    - Testkarte `maps/test-terrain.json` (eigenes Format) → Tiled in Schritt 11
-   - «Fortsetzen» und «Optionen» im Hauptmenü sind deaktiviert → Schritt 10 bzw. 13
+   - «Optionen» im Hauptmenü ist deaktiviert → Schritt 13
 5. **Offen, nicht entschieden:** Balancing. Schemen machen 6 Schaden pro Berührung und haben 12 Leben. Simon hat noch nichts zur Schwierigkeit gesagt.
 6. **Offen:** Beim Drachenflug (§12) steht im Design noch «Maus zielen». Das soll entschieden werden, wenn Schritt 17 dran ist.
 
@@ -142,6 +143,9 @@ Projekt-Wurzel:
 - `src/systems/spellbook.js` – bekannte Zauber, gewählter Zauber
 - `src/systems/magic.js` – Zauber wirken, fliegende Zauber, Treffer
 - `src/systems/progression.js` – Erfahrung und Stufen
+- `src/core/saveGame.js` – Spielstand in `localStorage` lesen/schreiben
+- `src/systems/gameSave.js` – Spielstand zusammenstellen und zurückspielen
+- `src/systems/songStones.js`, `src/entities/songStone.js` – Liedsteine (Speicherpunkte)
 - `src/systems/hotkeys.js` – Schnelltasten 1–4; neue Tränke und Zauber landen einmalig von selbst auf einer freien Taste (`autoFill`), danach entscheidet der Spieler im Ringmenü
 - `src/entities/spellProjectile.js` – Lichtkugel und Windwirbel (Sprite-Animation)
 - `src/ui/itemWindow.js` – gemeinsames Listenfenster; `inventoryWindow.js` (I) und `shopWindow.js` bauen darauf auf
@@ -224,6 +228,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Schritt 9 (HUD, Ringmenü) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 10 umsetzen: Speichern und Laden** (`docs/design.md` §14).
+2. Simon nach seiner Rückmeldung zu Schritt 10 (Speichern) fragen, falls noch nicht erfolgt.
+3. **Fahrplan Schritt 11 umsetzen: Tiled-Karten laden, Gebietswechsel.**
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).

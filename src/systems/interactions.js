@@ -1,5 +1,6 @@
 // What the hero can use with E right now: the closest villager or closed chest in reach.
-export function createInteractions({ npcs, chests }) {
+// others: more things that block the way (e.g. song stones).
+export function createInteractions({ npcs, chests, others = [] }) {
   const distance = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
   // Returns { position, use() } or null.
@@ -12,5 +13,5 @@ export function createInteractions({ npcs, chests }) {
     return null;
   }
 
-  return { nearest, blockers: () => [...npcs.list, ...chests.list] };
+  return { nearest, blockers: () => [...npcs.list, ...chests.list, ...others] };
 }

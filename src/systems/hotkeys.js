@@ -6,8 +6,9 @@ import spells from '../../data/spells.json';
 export const SLOT_COUNT = 4;
 
 // Quick keys 1-4 (design.md, section 8): each holds an item or a spell, set in the ring menu.
-export function createHotkeys() {
-  const slots = new Array(SLOT_COUNT).fill(null); // { kind: 'item' | 'spell', id }
+// saved: what toJSON() returned earlier, or nothing for a new game.
+export function createHotkeys(saved = null) {
+  const slots = saved?.slots ? saved.slots.slice(0, SLOT_COUNT) : new Array(SLOT_COUNT).fill(null); // { kind, id }
 
   function assign(index, entry) {
     // One thing sits on one key only: take it off any other key first.
@@ -19,7 +20,7 @@ export function createHotkeys() {
 
   // Something new that can be used (a potion, a spell) goes onto the first free key by
   // itself, once. After that the player decides in the ring menu.
-  const seen = new Set();
+  const seen = new Set(saved?.seen ?? []);
   function autoFill(inventory, spellbook) {
     const usable = [
       ...inventory.itemIds().filter((id) => items[id].use).map((id) => ({ kind: 'item', id })),
@@ -48,5 +49,5 @@ export function createHotkeys() {
     return result.ok ? null : result.message;
   }
 
-  return { slots, assign, use, autoFill };
+  return { slots, assign, use, autoFill, toJSON: () => ({ slots: [...slots], seen: [...seen] }) };
 }
