@@ -344,6 +344,8 @@
 .hud-xp { height: 4px; background: rgba(58, 29, 16, 0.35); }
 .hud-xp-fill { height: 100%; background: #ffd23a; }
 .hud-silver { position: absolute; right: 12px; top: 12px; display: flex; align-items: center; gap: 8px; font-size: 22px; padding: 0 10px; }
+.sound-button { position: absolute; right: 12px; top: 84px; pointer-events: auto; padding: 0 4px; line-height: 0; border-width: 6px; }
+.sound-icon { width: 32px; height: 32px; image-rendering: pixelated; }
 .hud-hotbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 8px; }
 .hud [hidden] { display: none; } /* display: flex above would otherwise win over the hidden attribute */
 .hud-slot {

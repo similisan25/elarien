@@ -15,7 +15,7 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   R: Ringmenü   1-4: Schnelltasten   I: Inventar   Esc: Pause",
+  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   R: Ringmenü   1-4: Schnelltasten   I: Inventar   Esc: Pause   M: Ton",
   "inventory": {
     "heading": "Inventar",
     "items": "Gegenstände",
@@ -101,5 +101,9 @@
     "music": "Musik",
     "sounds": "Effekte",
     "hint": "W/S: wählen   A/D: leiser/lauter   Esc: zurück"
+  },
+  "sound": {
+    "turnOff": "Ton aus (M)",
+    "turnOn": "Ton an (M)"
   }
 }

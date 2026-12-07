@@ -1,7 +1,7 @@
 // Player settings (volume of music and sound effects), kept in the browser.
 // Separate from the saved game, so a new game keeps them.
 const KEY = 'elarien-options-v1';
-const DEFAULTS = { music: 0.5, sounds: 0.7 };
+const DEFAULTS = { music: 0.5, sounds: 0.7, muted: false };
 
 function load() {
   try {

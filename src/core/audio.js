@@ -26,7 +26,7 @@ async function loadSound(name, { file }) {
 // pitch: a little variety, e.g. 0.1 plays it between 10 % lower and 10 % higher.
 export function playSound(name, { volume = 1, pitch = 0 } = {}) {
   const buffer = buffers.get(name);
-  if (!buffer || options.sounds <= 0) return;
+  if (!buffer || options.muted || options.sounds <= 0) return;
   const source = context.createBufferSource();
   source.buffer = buffer;
   source.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitch;
@@ -77,7 +77,7 @@ setInterval(() => {
     }
   }
   for (const track of [current, ...fading]) {
-    if (track) track.element.volume = Math.max(0, track.level) * options.music;
+    if (track) track.element.volume = options.muted ? 0 : Math.max(0, track.level) * options.music;
   }
 }, 50);
 
@@ -87,7 +87,7 @@ function unlock() {
   if (context) return;
   context = new AudioContext();
   effectsGain = context.createGain();
-  effectsGain.gain.value = options.sounds;
+  effectsGain.gain.value = options.muted ? 0 : options.sounds;
   effectsGain.connect(context.destination);
   Object.entries(audioList.sounds).forEach(([name, sound]) => loadSound(name, sound));
   if (wantedTrack) startTrack(wantedTrack);
@@ -97,6 +97,6 @@ function unlock() {
 window.addEventListener('pointerdown', unlock);
 window.addEventListener('keydown', unlock);
 
-onOptionChange((name, value) => {
-  if (name === 'sounds' && effectsGain) effectsGain.gain.value = value;
+onOptionChange(() => {
+  if (effectsGain) effectsGain.gain.value = options.muted ? 0 : options.sounds;
 });
