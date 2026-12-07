@@ -9,13 +9,15 @@ const CONFIRM_KEYS = ['KeyE', 'Enter', 'NumpadEnter', 'Space'];
 // closeKeys: extra keys that close the window besides Esc (e.g. 'KeyI').
 export function openItemWindow({ title, getRows, getSilver, onConfirm, hint, closeKeys = [], onClose }) {
   const silver = el('div', { className: 'item-window-silver' });
+  const closeButton = el('button', { className: 'menu-button item-window-close', textContent: 'X', title: 'Schliessen' });
+  closeButton.addEventListener('click', () => close());
   const list = el('div', { className: 'item-list' });
   const description = el('div', { className: 'item-description' });
   const message = el('div', { className: 'item-message' });
   const panel = el(
     'div',
     { className: 'panel item-window' },
-    el('div', { className: 'item-window-top' }, el('h2', { className: 'item-window-title', textContent: title }), silver),
+    el('div', { className: 'item-window-top' }, el('h2', { className: 'item-window-title', textContent: title }), silver, closeButton),
     list,
     description,
     message,
