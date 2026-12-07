@@ -3,6 +3,7 @@
     "name": "Schemen",
     "sprite": "Spirit",
     "tint": "#6a5590",
+    "fearsLight": true,
     "life": 12,
     "damage": 6,
     "speed": 1.3,

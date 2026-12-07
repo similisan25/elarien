@@ -18,3 +18,14 @@ export function itemIconUrl(path) {
   if (!url) console.warn(`[items] missing icon ${path}`);
   return url ?? '';
 }
+
+// Spell icons from Ui/Skill Icon/Spell, by file name (e.g. "OrbLight.png").
+const spellFiles = import.meta.glob('../../assets/ninja-adventure/Ui/Skill Icon/Spell/*.png', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+});
+
+export function spellIconUrl(name) {
+  return spellFiles[`../../assets/ninja-adventure/Ui/Skill Icon/Spell/${name}`] ?? '';
+}

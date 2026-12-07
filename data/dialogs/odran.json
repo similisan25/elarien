@@ -30,7 +30,24 @@
     "condition": { "flag": "quest_ruine" },
     "lines": [
       { "text": "Die Brunnenruine liegt hinter dem Hügel im Westen." },
-      { "text": "Nimm dich vor den Schemen in Acht. Sie fürchten das Licht, aber Licht haben wir noch keines." }
+      {
+        "text": "Nimm dich vor den Schemen in Acht. Sie fürchten das Licht.",
+        "choices": [
+          { "text": "Bringst du mir Zauber bei?", "condition": { "notFlag": "test_zauber" }, "next": "odran_zauber_test" },
+          { "text": "Ich gehe jetzt." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "odran_zauber_test",
+    "speaker": "Meister Odran",
+    "lines": [
+      { "text": "Nur fürs Übungsgelände. Im richtigen Abenteuer lernst du sie später unterwegs." },
+      { "text": "Licht: Eine Kugel, die Schemen verbrennt.", "giveSpell": "licht" },
+      { "text": "Heilung: Sie schliesst deine Wunden.", "giveSpell": "heilung" },
+      { "text": "Windstoss: Er stösst Gegner von dir weg.", "giveSpell": "windstoss", "setFlag": "test_zauber" },
+      { "text": "Mit I wählst du den Zauber, mit der rechten Maustaste wirkst du ihn. Mana kommt nicht von selbst zurück." }
     ]
   }
 ]

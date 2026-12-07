@@ -89,5 +89,5 @@ export function createPlayer({ sheetUrl, stats, getWeapon, grid, walkability, st
     combat.revive(position);
   }
 
-  return { object: group, position, combat, update, respawn, revive, lookAt };
+  return { object: group, position, combat, update, respawn, revive, lookAt, getFacing: () => facing };
 }

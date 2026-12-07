@@ -1,12 +1,16 @@
 import * as THREE from 'three';
 import slashUrl from '../../assets/ninja-adventure/FX/Attack/SlashCurved/SpriteSheet.png';
 import smokeUrl from '../../assets/ninja-adventure/FX/Smoke/Smoke/SpriteSheet.png';
+import sparkUrl from '../../assets/ninja-adventure/FX/Magic/Spark/SpriteSheet.png';
+import lightUrl from '../../assets/ninja-adventure/FX/Magic/Circle/SpriteSheetSpark.png';
 import { loadPixelTexture } from '../world/tileset.js';
 
-// Short sprite-sheet animations (sword slash, smoke puff). Sheets are horizontal strips.
+// Short sprite-sheet animations (sword slash, smoke puff, spell sparkles). Sheets are horizontal strips.
 const SHEETS = {
   slash: { url: slashUrl, frames: 4, fps: 16 },
   smoke: { url: smokeUrl, frames: 6, fps: 14 },
+  spark: { url: sparkUrl, frames: 9, fps: 14 }, // healing sparkles
+  light: { url: lightUrl, frames: 6, fps: 16 }, // light orb bursting
 };
 const baseTextures = {};
 
@@ -45,11 +49,15 @@ export function createEffects(scene) {
     },
     // Smoke puff facing the camera, e.g. when an enemy is defeated.
     smoke(position) {
-      const texture = frameTexture('smoke');
-      const mesh = makeMesh(texture, 1.4);
+      this.burst('smoke', position, 1.4);
+    },
+    // Any sheet as a picture facing the camera, centred `lift` above the position.
+    burst(name, position, size, lift = 0.6) {
+      const texture = frameTexture(name);
+      const mesh = makeMesh(texture, size);
       mesh.rotation.x = -THREE.MathUtils.degToRad(50);
-      mesh.position.set(position.x, position.y + 0.6, position.z + 0.2);
-      spawn('smoke', mesh, texture);
+      mesh.position.set(position.x, position.y + lift, position.z + 0.2);
+      spawn(name, mesh, texture);
     },
     update(dt) {
       for (let i = active.length - 1; i >= 0; i--) {

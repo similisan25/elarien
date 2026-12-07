@@ -4,7 +4,7 @@ import { clearPressedKeys } from '../core/input.js';
 const CONFIRM_KEYS = ['KeyE', 'Enter', 'NumpadEnter', 'Space'];
 
 // A wooden window with a list of things (inventory, shop). The game pauses while it is open.
-// getRows() -> [{ heading } | { icon, name, info, description, dim }], rebuilt after each action.
+// getRows() -> [{ heading } | { note } | { icon, name, info, description, dim }], rebuilt after each action.
 // onConfirm(row) may return a message shown at the bottom.
 // closeKeys: extra keys that close the window besides Esc (e.g. 'KeyI').
 export function openItemWindow({ title, getRows, getSilver, onConfirm, hint, closeKeys = [], onClose }) {
@@ -28,13 +28,14 @@ export function openItemWindow({ title, getRows, getSilver, onConfirm, hint, clo
   let rows = [];
   let nodes = [];
   let index = 0;
-  const selectable = () => rows.map((r, i) => (r.heading ? -1 : i)).filter((i) => i >= 0);
+  const selectable = () => rows.map((r, i) => (r.heading || r.note ? -1 : i)).filter((i) => i >= 0);
 
   function render() {
     rows = getRows();
     silver.replaceChildren(el('span', { className: 'coin-icon' }), String(getSilver()));
     nodes = rows.map((row, i) => {
       if (row.heading) return el('div', { className: 'item-section', textContent: row.heading });
+      if (row.note) return el('div', { className: 'item-note', textContent: row.note });
       const node = el(
         'div',
         { className: `item-row${row.dim ? ' dim' : ''}` },

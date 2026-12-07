@@ -1,0 +1,38 @@
+{
+  "licht": {
+    "name": "Licht",
+    "description": "Eine Lichtkugel fliegt in Blickrichtung. Schadet Schemen.",
+    "icon": "OrbLight.png",
+    "mana": 4,
+    "kind": "orb",
+    "damage": 8,
+    "hurts": "fearsLight",
+    "speed": 7,
+    "range": 7
+  },
+  "heilung": {
+    "name": "Heilung",
+    "description": "Heilt 40 Prozent der Leben.",
+    "icon": "Heal.png",
+    "mana": 6,
+    "kind": "heal",
+    "healPercent": 40
+  },
+  "windstoss": {
+    "name": "Windstoss",
+    "description": "Ein Windstoss in Blickrichtung stösst Gegner weg.",
+    "icon": "BookWind.png",
+    "mana": 5,
+    "kind": "gust",
+    "push": 2.5,
+    "speed": 8,
+    "range": 4
+  },
+  "drachenfeuer": {
+    "name": "Drachenfeuer",
+    "description": "Ein Feuerstrahl. Nur auf Aurins Rücken.",
+    "icon": "Fireball.png",
+    "mana": 0,
+    "kind": "dragon"
+  }
+}

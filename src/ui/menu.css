@@ -254,7 +254,7 @@
 /* Short messages at the top ("Heilelixier erhalten.") */
 .toast-layer {
   position: fixed;
-  top: 16px;
+  top: 76px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -310,6 +310,7 @@
 .item-row { display: flex; align-items: center; gap: 12px; padding: 2px 8px; font-size: 22px; cursor: pointer; }
 .item-row.focused { background: rgba(255, 244, 224, 0.55); color: #c0400a; }
 .item-row.dim { opacity: 0.5; }
+.item-note { font-size: 18px; padding: 4px 8px; opacity: 0.6; }
 .item-icon { width: 36px; height: 36px; object-fit: contain; image-rendering: pixelated; }
 .item-name { flex: 1; }
 .item-info { font-size: 18px; }
