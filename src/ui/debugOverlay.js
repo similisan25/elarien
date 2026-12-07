@@ -1,5 +1,6 @@
-// Small info box in the top-left corner: frames per second and a control hint.
-export function createDebugOverlay(hint) {
+// Small info box in the top-left corner: frames per second, a control hint and
+// optional extra info (getInfo returns a line of text, e.g. the player's life).
+export function createDebugOverlay(hint, getInfo = () => '') {
   const box = document.createElement('div');
   Object.assign(box.style, {
     position: 'fixed',
@@ -24,7 +25,7 @@ export function createDebugOverlay(hint) {
       frames++;
       elapsed += dt;
       if (elapsed >= 0.5) {
-        box.textContent = `${Math.round(frames / elapsed)} fps\n${hint}`;
+        box.textContent = `${Math.round(frames / elapsed)} fps\n${hint}\n${getInfo()}`;
         frames = 0;
         elapsed = 0;
       }

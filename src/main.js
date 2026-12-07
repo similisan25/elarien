@@ -12,12 +12,18 @@ import { createWaterMesh } from './world/waterMesh.js';
 import { createWalkability } from './world/walkability.js';
 import { createTitleCameraPath } from './world/titleCameraPath.js';
 import { createPlayer } from './entities/player.js';
+import { createEffects } from './entities/effects.js';
+import { createEnemyManager } from './systems/enemyManager.js';
+import { endInputFrame } from './core/input.js';
+import { endMouseFrame } from './core/mouse.js';
 import { showTitleScreen } from './ui/titleScreen.js';
 import { showCharacterSelect } from './ui/characterSelect.js';
 import { startPetals } from './ui/petals.js';
 import { fadeThrough } from './ui/fade.js';
 import { createDebugOverlay } from './ui/debugOverlay.js';
+import { createDamageNumbers } from './ui/damageNumbers.js';
 import characters from '../data/characters.json';
+import weapons from '../data/weapons.json';
 import texts from '../data/texts.json';
 import testMap from '../maps/test-terrain.json';
 
@@ -41,6 +47,10 @@ titlePath.update(0);
 rig.snapTo(titlePath.target);
 handleResize(renderer, rig.camera);
 
+const effects = createEffects(scene);
+const numbers = createDamageNumbers();
+const enemies = createEnemyManager({ scene, map: testMap, grid, walkability, effects });
+
 let player = null; // created after the character choice
 let overlay = null;
 let petals = startPetals();
@@ -59,15 +69,32 @@ function startGame(characterId) {
     const character = characters[characterId];
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
+      stats: character.stats,
+      weapon: weapons.odrans_klinge,
       grid,
       walkability,
       start: testMap.start,
+      effects,
+      numbers,
+      onDefeat,
     });
     player.characterId = characterId;
     scene.add(player.object);
     rig.snapTo(player.position);
-    overlay = createDebugOverlay(texts.controlsHint);
+    const life = player.combat.state;
+    overlay = createDebugOverlay(texts.controlsHint, () => `${texts.lifeLabel} ${life.life}/${life.maxLife}`);
   });
+}
+
+// Gentle defeat for now: back to the start with full life (saving comes in step 10).
+function onDefeat() {
+  setTimeout(() => {
+    fadeThrough(() => {
+      player.respawn(testMap.start);
+      enemies.reviveAll();
+      rig.snapTo(player.position);
+    });
+  }, 600);
 }
 
 openTitle();
@@ -78,13 +105,18 @@ renderer.setAnimationLoop((timestamp) => {
   const dt = Math.min(timer.getDelta(), 0.1);
   const time = timer.getElapsed();
   water.userData.update(dt, time);
+  effects.update(dt);
   if (player) {
-    player.update(dt);
+    player.update(dt, rig.camera, enemies.list);
+    enemies.update(dt, player);
     rig.follow(player.position, dt);
     overlay.update(dt);
   } else {
     titlePath.update(time);
     rig.follow(titlePath.target, dt);
   }
+  numbers.update(dt, rig.camera);
   renderer.render(scene, rig.camera);
+  endInputFrame();
+  endMouseFrame();
 });

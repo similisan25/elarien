@@ -136,3 +136,14 @@
 .fade.visible { opacity: 1; }
 
 .petals { position: fixed; inset: 0; pointer-events: none; }
+
+.damage-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+.damage-number {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: 'NinjaPixel', monospace;
+  font-size: 24px;
+  text-shadow: 2px 2px 0 #2a1030, -1px -1px 0 #2a1030;
+  -webkit-font-smoothing: none;
+}
