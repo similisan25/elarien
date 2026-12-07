@@ -203,6 +203,7 @@ renderer.setAnimationLoop((timestamp) => {
     }
     npcs.update(dt, player);
     rig.follow(player.position, dt);
+    hotkeys.autoFill(inventory, spellbook);
     hud.update({ hideBottom: npcs.isTalking() || menu !== null });
   } else {
     npcs.update(dt, null);

@@ -1,5 +1,7 @@
 import { useItem } from './itemUse.js';
 import texts from '../../data/texts.json';
+import items from '../../data/items.json';
+import spells from '../../data/spells.json';
 
 export const SLOT_COUNT = 4;
 
@@ -15,6 +17,24 @@ export function createHotkeys() {
     slots[index] = { kind: entry.kind, id: entry.id };
   }
 
+  // Something new that can be used (a potion, a spell) goes onto the first free key by
+  // itself, once. After that the player decides in the ring menu.
+  const seen = new Set();
+  function autoFill(inventory, spellbook) {
+    const usable = [
+      ...inventory.itemIds().filter((id) => items[id].use).map((id) => ({ kind: 'item', id })),
+      ...spellbook.ids().filter((id) => spells[id].kind !== 'dragon').map((id) => ({ kind: 'spell', id })),
+    ];
+    for (const entry of usable) {
+      const key = `${entry.kind}:${entry.id}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const onKey = slots.some((s) => s && s.kind === entry.kind && s.id === entry.id);
+      const free = slots.indexOf(null);
+      if (!onKey && free >= 0) slots[free] = entry;
+    }
+  }
+
   // Uses the thing on a key. Returns a message to show, or null.
   function use(index, { inventory, spellbook, player, numbers, magic }) {
     const slot = slots[index];
@@ -28,5 +48,5 @@ export function createHotkeys() {
     return result.ok ? null : result.message;
   }
 
-  return { slots, assign, use };
+  return { slots, assign, use, autoFill };
 }
