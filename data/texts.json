@@ -1,0 +1,20 @@
+{
+  "title": "Elarien",
+  "subtitle": "Das verstummte Lied",
+  "menu": {
+    "newGame": "Neues Spiel",
+    "continue": "Fortsetzen",
+    "options": "Optionen",
+    "comingSoon": "Kommt in einem späteren Schritt"
+  },
+  "characterSelect": {
+    "heading": "Wähle deine Figur",
+    "life": "Leben",
+    "mana": "Mana",
+    "attack": "Angriff",
+    "magic": "Zauber",
+    "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
+    "back": "Zurück"
+  },
+  "controlsHint": "WASD: laufen"
+}
