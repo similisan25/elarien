@@ -16,7 +16,7 @@
     "hint": "A/D: wählen   Enter: bestätigen   Esc: zurück",
     "back": "Zurück"
   },
-  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   Tab: Ringmenü   1-4: Schnelltasten   I: Inventar",
+  "controlsHint": "WASD: laufen   Linksklick: Schwert   Rechtsklick: Zauber   Leertaste: ausweichen   E: reden   R: Ringmenü   1-4: Schnelltasten   I: Inventar",
   "inventory": {
     "heading": "Inventar",
     "items": "Gegenstände",
@@ -74,7 +74,7 @@
       "weapons": "Waffen"
     },
     "empty": "Hier ist noch nichts.",
-    "hint": "A/D oder Mausrad: drehen   W/S: Ring wechseln   E: benutzen   1-4: auf Schnelltaste legen   Tab: schliessen",
+    "hint": "A/D oder Mausrad: drehen   W/S: Ring wechseln   E: benutzen   1-4: auf Schnelltaste legen   R: schliessen",
     "assigned": "{name} liegt jetzt auf Taste {n}.",
     "notAssignable": "Waffen kann man nicht auf Schnelltasten legen.",
     "count": "Dabei: {n}"

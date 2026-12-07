@@ -29,7 +29,7 @@ function entriesOf(ring, { inventory, spellbook }) {
     info: id === inventory.weaponId ? texts.inventory.equipped : `${weapons[id].damage}` }));
 }
 
-// Ring menu (Tab, design.md, section 8): the game pauses and the things you carry circle
+// Ring menu (key R, design.md, section 8): the game pauses and the things you carry circle
 // around the hero, one ring each for items, spells and weapons.
 export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera, onClose }) {
   const title = el('div', { className: 'ring-title' });
@@ -152,7 +152,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
     else if (['KeyS', 'ArrowDown'].includes(e.code)) switchRing(1);
     else if (['KeyE', 'Enter', 'NumpadEnter', 'Space'].includes(e.code)) confirm();
     else if (HOTKEY_CODES.includes(e.code)) assign(HOTKEY_CODES.indexOf(e.code));
-    else if (['Tab', 'Escape'].includes(e.code)) close();
+    else if (['KeyR', 'Escape'].includes(e.code)) close();
     else return;
     e.preventDefault();
   }
@@ -169,7 +169,7 @@ export function openRingMenu({ inventory, spellbook, hotkeys, player, numbers, c
   closeButton.addEventListener('click', close);
   layer.addEventListener('wheel', onWheel, { passive: false });
   build();
-  // Wait one tick so the Tab that opened the menu does not close it at once.
+  // Wait one tick so the R that opened the menu does not close it at once.
   setTimeout(() => window.addEventListener('keydown', onKey), 0);
   return { close };
 }
