@@ -3,56 +3,121 @@
     "id": "odran_fest",
     "speaker": "Meister Odran",
     "lines": [
-      { "text": "Ah, da bist du ja! Heute Abend ist das Laternenfest. Siehst du, wie alles leuchtet?" },
-      { "text": "Ana, deine heilenden Hände sind heute gefragt. Aber zuerst brauche ich dich für etwas anderes.", "only": "ana" },
-      { "text": "Simon, die Schmiede bleibt heute kalt. Da hast du doch sicher Zeit für einen alten Mann.", "only": "simon" },
+      {
+        "text": "Ah, da bist du ja! Heute Abend ist das Laternenfest. Siehst du, wie alles leuchtet?"
+      },
+      {
+        "text": "Ana, deine heilenden Hände sind heute gefragt. Aber zuerst brauche ich dich für etwas anderes.",
+        "only": "ana"
+      },
+      {
+        "text": "Simon, die Schmiede bleibt heute kalt. Da hast du doch sicher Zeit für einen alten Mann.",
+        "only": "simon"
+      },
       {
         "text": "In der alten Brunnenruine im Westen summt etwas. Seit Tagen schon. Ich bin zu alt für die Stufen dort.",
         "choices": [
-          { "text": "Ich sehe nach.", "setFlag": "odran_auftrag", "give": { "item": "heilelixier", "count": 2 } },
-          { "text": "Später.", "next": "odran_spaeter" }
+          {
+            "text": "Ich sehe nach.",
+            "setFlag": "odran_auftrag",
+            "give": {
+              "item": "heilelixier",
+              "count": 2
+            }
+          },
+          {
+            "text": "Später.",
+            "next": "odran_spaeter"
+          }
         ]
       },
-      { "text": "Danke. Nimm diese zwei Heilelixiere mit. Mit I öffnest du deine Tasche." },
-      { "text": "Und sei vorsichtig. Die Schatten werden länger, seit der Nebel näher kommt." }
+      {
+        "text": "Danke. Nimm diese zwei Heilelixiere mit. Mit I öffnest du deine Tasche."
+      },
+      {
+        "text": "Und sei vorsichtig. Die Schatten werden länger, seit der Nebel näher kommt."
+      }
     ]
   },
   {
     "id": "odran_spaeter",
     "speaker": "Meister Odran",
     "lines": [
-      { "text": "Natürlich, natürlich. Geniess zuerst das Fest." },
-      { "text": "Aber vergiss das Summen nicht. Manche Lieder warten nicht ewig." }
+      {
+        "text": "Natürlich, natürlich. Geniess zuerst das Fest."
+      },
+      {
+        "text": "Aber vergiss das Summen nicht. Manche Lieder warten nicht ewig."
+      }
     ]
   },
   {
     "id": "odran_unterwegs",
     "speaker": "Meister Odran",
-    "condition": { "flag": "odran_auftrag", "notFlag": "steinei_gefunden" },
+    "condition": {
+      "flag": "odran_auftrag",
+      "notFlag": "steinei_gefunden"
+    },
     "lines": [
-      { "text": "Die Brunnenruine liegt am Ende der Strasse im Westen." },
-      { "text": "Wenn du müde bist, ruh dich hier am Liedstein aus. Er hält fest, wie weit du gekommen bist." }
+      {
+        "text": "Die Brunnenruine liegt am Ende der Strasse im Westen."
+      },
+      {
+        "text": "Wenn du müde bist, ruh dich hier am Liedstein aus. Er hält fest, wie weit du gekommen bist."
+      }
     ]
   },
   {
     "id": "odran_ei",
     "speaker": "Meister Odran",
-    "condition": { "flag": "steinei_gefunden", "notFlag": "prolog_nacht" },
+    "condition": {
+      "flag": "steinei_gefunden",
+      "notFlag": "prolog_nacht"
+    },
     "lines": [
-      { "text": "Du bist zurück! Was hast du denn da?" },
-      { "text": "Ein Ei … aus Stein. Und es summt, wie ein Lied ganz tief unten." },
-      { "text": "Bei den alten Liedern. Das ist ein Drachenei! Seit hundert Jahren hat niemand mehr eines gesehen." },
-      { "text": "Pass gut darauf auf. Es …", "cutscene": "nacht_beginnt" }
+      {
+        "text": "Du bist zurück! Was hast du denn da?"
+      },
+      {
+        "text": "Ein Ei … aus Stein. Und es summt, wie ein Lied ganz tief unten."
+      },
+      {
+        "text": "Bei den alten Liedern. Das ist ein Drachenei! Seit hundert Jahren hat niemand mehr eines gesehen."
+      },
+      {
+        "text": "Pass gut darauf auf. Es …",
+        "cutscene": "nacht_beginnt"
+      }
     ]
   },
   {
     "id": "odran_vergessen",
     "speaker": "Odran",
-    "condition": { "flag": "prolog_morgen" },
+    "condition": {
+      "flag": "prolog_morgen"
+    },
     "lines": [
-      { "text": "Entschuldige, kennen wir uns? Ich vergesse in letzter Zeit so viel." },
-      { "text": "Der Reiterturm? Der liegt weit im Osten, hinter dem Flüsterwald." },
-      { "text": "Komisch. Bei dem Wort wird mir ganz warm ums Herz. Ich weiss nur nicht, warum." }
+      {
+        "text": "Entschuldige, kennen wir uns? Ich vergesse in letzter Zeit so viel."
+      },
+      {
+        "text": "Der Reiterturm? Der liegt weit im Osten, hinter dem Flüsterwald."
+      },
+      {
+        "text": "Komisch. Bei dem Wort wird mir ganz warm ums Herz. Ich weiss nur nicht, warum."
+      }
+    ]
+  },
+  {
+    "id": "odran_nacht",
+    "speaker": "Meister Odran",
+    "condition": {
+      "flag": "nacht_laeuft"
+    },
+    "lines": [
+      {
+        "text": "Wehr dich gegen die Schemen! Ich halte den Nebel hier auf, solange ich kann."
+      }
     ]
   }
 ]

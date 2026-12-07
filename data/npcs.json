@@ -4,6 +4,7 @@
     "sprite": "Master",
     "dialogs": [
       "odran_vergessen",
+      "odran_nacht",
       "odran_ei",
       "odran_unterwegs",
       "odran_fest"
