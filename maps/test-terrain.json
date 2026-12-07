@@ -135,6 +135,13 @@
       "z": 10
     }
   ],
+  "songStones": [
+    {
+      "id": "test_liedstein",
+      "x": 11,
+      "z": 11
+    }
+  ],
   "chests": [
     {
       "id": "test_truhe",

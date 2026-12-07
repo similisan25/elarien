@@ -1,9 +1,10 @@
 import spells from '../../data/spells.json';
 
 // The spells the hero knows, and the one right click casts.
-export function createSpellbook() {
-  const known = [];
-  let selected = null;
+// saved: what toJSON() returned earlier, or nothing for a new game.
+export function createSpellbook(saved = null) {
+  const known = [...(saved?.known ?? [])];
+  let selected = saved?.selected ?? null;
 
   return {
     // Returns true if the spell is new.
@@ -22,6 +23,7 @@ export function createSpellbook() {
     get selectedId() {
       return selected;
     },
+    toJSON: () => ({ known: [...known], selected }),
     get selected() {
       return selected ? spells[selected] : null;
     },

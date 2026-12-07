@@ -24,6 +24,9 @@ import { createProgression } from './systems/progression.js';
 import { createHotkeys } from './systems/hotkeys.js';
 import { createRewards } from './systems/rewards.js';
 import { createInteractions } from './systems/interactions.js';
+import { createSongStones } from './systems/songStones.js';
+import { collectSave, restoreHero, restoreFlags } from './systems/gameSave.js';
+import { hasSave, readSave, writeSave } from './core/saveGame.js';
 import { hooks } from './systems/dialogRunner.js';
 import { endInputFrame, wasPressed } from './core/input.js';
 import { endMouseFrame, wasClicked } from './core/mouse.js';
@@ -88,7 +91,9 @@ const enemies = createEnemyManager({
 });
 const npcs = createNpcManager({ scene, map: testMap, grid, dialogBox: createDialogBox() });
 const chests = createChestManager({ scene, map: testMap, grid, rewards, toast });
-const interactions = createInteractions({ npcs, chests });
+// Song stones save the game and fill up mana (design.md, sections 6 and 14).
+const songStones = createSongStones({ scene, map: testMap, grid, onVisit: visitSongStone });
+const interactions = createInteractions({ npcs, chests, others: songStones.list });
 const prompt = createInteractPrompt();
 
 // Dialogs can hand out things and open the shop window.
@@ -103,22 +108,43 @@ let progression = null;
 let hotkeys = null;
 let hud = null;
 let menu = null; // the open ring menu or inventory window, if any
+let saveSpot = null; // cell of the last song stone: where the hero comes back after a defeat
 let petals = startPetals();
 
 function openTitle() {
-  showTitleScreen({ onNewGame: openCharacterSelect });
+  showTitleScreen({ onNewGame: openCharacterSelect, onContinue: continueGame, canContinue: hasSave() });
 }
 
 function openCharacterSelect() {
   showCharacterSelect({ onChoose: startGame, onBack: openTitle });
 }
 
-function startGame(characterId) {
+function continueGame() {
+  const saved = readSave();
+  if (saved) startGame(saved.characterId, saved);
+  else openTitle();
+}
+
+function visitSongStone(stone) {
+  const s = player.combat.state;
+  s.mana = s.maxMana;
+  saveSpot = stone.spot;
+  effects.burst('spark', stone.position, 2.4, 1.2);
+  const data = collectSave({ characterId: player.characterId, mapId: testMap.id ?? 'test-terrain', spot: saveSpot,
+    player, inventory, spellbook, hotkeys });
+  const ok = writeSave(data);
+  toast.show(ok ? texts.save.saved : texts.save.failed, ok ? 'info' : 'warn');
+}
+
+// Starts a new game, or continues a saved one (saved = what readSave() returned).
+function startGame(characterId, saved = null) {
   fadeThrough(() => {
     petals.stop();
     const character = characters[characterId];
-    inventory = createInventory();
-    spellbook = createSpellbook();
+    restoreFlags(saved);
+    inventory = createInventory(saved?.inventory);
+    spellbook = createSpellbook(saved?.spells);
+    saveSpot = saved?.spot ?? null;
     chests.refresh();
     player = createPlayer({
       sheetUrl: characterSheetUrl(character.sprite),
@@ -126,7 +152,7 @@ function startGame(characterId) {
       getWeapon: () => inventory.weapon,
       grid,
       walkability,
-      start: testMap.start,
+      start: saveSpot ?? testMap.start,
       effects,
       numbers,
       onDefeat,
@@ -140,13 +166,15 @@ function startGame(characterId) {
         effects.burst('spark', player.position, 2.2, 0.6);
       },
     });
-    hotkeys = createHotkeys();
+    if (saved) restoreHero(player, saved);
+    hotkeys = createHotkeys(saved?.hotkeys);
+    songStones.markNear(player);
     hud = createHud({ characterName: character.name, player, inventory, spellbook, hotkeys, progression });
   });
 }
 
 // A cherry blossom petal in the bag brings the hero back on the spot.
-// Otherwise, gentle defeat for now: back to the start with full life (saving comes in step 10).
+// Otherwise gentle defeat: back at the last song stone (or the start) with full life, nothing lost.
 function onDefeat() {
   if (inventory.has('kirschbluetenblatt')) {
     setTimeout(() => {
@@ -158,7 +186,7 @@ function onDefeat() {
   }
   setTimeout(() => {
     fadeThrough(() => {
-      player.respawn(testMap.start);
+      player.respawn(saveSpot ?? testMap.start);
       enemies.reviveAll();
       magic.clear();
       rig.snapTo(player.position);
@@ -202,11 +230,13 @@ renderer.setAnimationLoop((timestamp) => {
       prompt.update(null, rig.camera);
     }
     npcs.update(dt, player);
+    songStones.update(dt, menu || npcs.isTalking() ? null : player);
     rig.follow(player.position, dt);
     hotkeys.autoFill(inventory, spellbook);
     hud.update({ hideBottom: npcs.isTalking() || menu !== null });
   } else {
     npcs.update(dt, null);
+    songStones.update(dt, null);
     titlePath.update(time);
     rig.follow(titlePath.target, dt);
   }

@@ -17,5 +17,12 @@ export function clearAllFlags() {
   flags.clear();
 }
 
+// For saving and loading.
+export const flagList = () => [...flags];
+export function setAllFlags(list) {
+  flags.clear();
+  list.forEach((name) => flags.add(name));
+}
+
 // Accepts a single flag name or a list of names.
 export const asList = (value) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);

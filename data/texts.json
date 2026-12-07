@@ -78,5 +78,9 @@
     "assigned": "{name} liegt jetzt auf Taste {n}.",
     "notAssignable": "Waffen kann man nicht auf Schnelltasten legen.",
     "count": "Dabei: {n}"
+  },
+  "save": {
+    "saved": "Der Liedstein summt. Spiel gespeichert, Mana aufgefüllt.",
+    "failed": "Speichern hat nicht geklappt (Browser-Speicher gesperrt?)."
   }
 }
