@@ -6,6 +6,29 @@ import natureUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/Tileset
 import houseUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetHouse.png';
 import decorations from '../../data/decorations.json';
 
+// How far in front of its foot (towards the camera) a picture is drawn, in world units.
+const DEPTH_NUDGE = 0.35;
+
+// Draws every picture at the depth of its foot, like the figures (entities/billboard.js):
+// a step or a hill next to a tree no longer cuts a piece out of its crown or trunk.
+function drawAtFootDepth(material) {
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nattribute vec3 foot;')
+      .replace(
+        '#include <project_vertex>',
+        `#include <project_vertex>
+        {
+          vec4 footView = modelViewMatrix * vec4( foot, 1.0 );
+          footView.z += ${DEPTH_NUDGE.toFixed(2)};
+          vec4 footClip = projectionMatrix * footView;
+          gl_Position.z = footClip.z / footClip.w * gl_Position.w;
+        }`,
+      );
+  };
+  material.customProgramCacheKey = () => 'decoration-foot-depth';
+}
+
 const SHEETS = {
   nature: { url: natureUrl, width: 384, height: 336 },
   house: { url: houseUrl, width: 528, height: 368 },
@@ -18,6 +41,7 @@ const SHEETS = {
 export function createDecorations(map, grid) {
   const group = new THREE.Group();
   const builders = {};
+  const feet = {}; // per sheet: the foot point of every corner
   const angle = THREE.MathUtils.degToRad(VIEW_ANGLE_DEG);
   const up = [0, Math.cos(angle), -Math.sin(angle)]; // leaning back, facing the camera
   const normal = [0, Math.sin(angle), Math.cos(angle)];
@@ -42,6 +66,8 @@ export function createDecorations(map, grid) {
       v1: 1 - deco.y / sheet.height,
     };
     builders[deco.sheet] ??= new QuadBuilder();
+    feet[deco.sheet] ??= [];
+    for (let i = 0; i < 4; i++) feet[deco.sheet].push(cx, y, cz);
     builders[deco.sheet].add([at(-w / 2, 0), at(w / 2, 0), at(w / 2, h), at(-w / 2, h)], normal, uv);
 
     // Cells that cannot be entered: "block" wide, centred, and reaching back from the feet.
@@ -54,7 +80,10 @@ export function createDecorations(map, grid) {
   for (const [name, builder] of Object.entries(builders)) {
     const texture = loadPixelTexture(SHEETS[name].url);
     const material = new THREE.MeshBasicMaterial({ map: texture, alphaTest: 0.5, side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(builder.build(), material);
+    drawAtFootDepth(material);
+    const geometry = builder.build();
+    geometry.setAttribute('foot', new THREE.Float32BufferAttribute(feet[name], 3));
+    const mesh = new THREE.Mesh(geometry, material);
     mesh.castShadow = true;
     // Shadows follow the picture's outline, not the whole rectangle.
     mesh.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: texture, alphaTest: 0.5 });
