@@ -433,3 +433,6 @@
 /* Night: everything a bit darker and bluer */
 .night-tint { position: fixed; inset: 0; pointer-events: none; background: rgba(60, 70, 150, 0.55); mix-blend-mode: multiply; }
 .night-tint[hidden] { display: none; }
+
+/* Secret title code */
+.game-subtitle.golden { color: #ffd04a; }

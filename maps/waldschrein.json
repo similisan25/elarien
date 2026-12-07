@@ -29,6 +29,11 @@
    "name": "musicAfterFlag",
    "type": "string",
    "value": "liedstein1_befreit"
+  },
+  {
+   "name": "fogEnd",
+   "type": "string",
+   "value": "liedstein1_befreit"
   }
  ],
  "tilesets": [

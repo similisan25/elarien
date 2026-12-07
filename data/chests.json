@@ -37,5 +37,25 @@
         "count": 2
       }
     ]
+  },
+  "hoehle_truhe": {
+    "contents": [
+      {
+        "weapon": "silberklinge"
+      },
+      {
+        "item": "drachenstatue"
+      }
+    ]
+  },
+  "alp_truhe": {
+    "contents": [
+      {
+        "item": "drachenstatue"
+      },
+      {
+        "item": "kirschbluetenblatt"
+      }
+    ]
   }
 }

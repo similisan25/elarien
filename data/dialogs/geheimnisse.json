@@ -1,0 +1,12 @@
+[
+  {
+    "id": "kuh_gruezi",
+    "speaker": "Kuh",
+    "lines": [
+      { "text": "Muuuh." },
+      { "text": "…" },
+      { "text": "Grüezi.", "setFlag": "kuh_gruezi" },
+      { "text": "Muuh. Schöne Aussicht hier oben, gell?" }
+    ]
+  }
+]

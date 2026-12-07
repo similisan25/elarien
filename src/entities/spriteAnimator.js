@@ -42,3 +42,20 @@ export function directionFromVector(x, z) {
   if (Math.abs(x) > Math.abs(z)) return x > 0 ? 'right' : 'left';
   return z > 0 ? 'down' : 'up';
 }
+
+// A small animal sheet: a few frames side by side, all facing the viewer (e.g. the cow).
+// Same use as createSpriteAnimator; it simply flips between its frames.
+export function createStripAnimator(sheetUrl, frames) {
+  const texture = loadPixelTexture(sheetUrl);
+  texture.repeat.set(1 / frames, 1);
+  let time = Math.random() * 3;
+  return {
+    texture,
+    update(dt) {
+      time += dt;
+      texture.offset.set(Math.floor(time * 1.5) % frames / frames, 0);
+    },
+    setDirection() {},
+    setPose() {},
+  };
+}

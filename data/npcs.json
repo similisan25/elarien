@@ -40,6 +40,22 @@
     "sprite": "Spirit",
     "dialogs": [
       "fipp_glas"
+    ],
+    "idleLines": [
+      "Hallo? Bist du eingeschlafen? Ich zähle bis drei. Eins … zwei …",
+      "Wenn du nichts tust, tu ich auch nichts. Ich bin sehr gut im Nichtstun.",
+      "Psst, du da vor dem Bildschirm: Mit W A S D geht es weiter. Nur so als Tipp.",
+      "Ich habe gerade ein Blatt gezählt. Es war eins.",
+      "Ist das Spiel kaputt? Nein? Dann lauf weiter!"
+    ]
+  },
+  "kuh": {
+    "name": "Kuh",
+    "animal": "Cow",
+    "sheet": "SpriteSheetWhite.png",
+    "frames": 2,
+    "dialogs": [
+      "kuh_gruezi"
     ]
   }
 }

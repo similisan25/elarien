@@ -32,7 +32,8 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
     songStones: present(fullMap.songStones),
     decorations: present(fullMap.decorations),
   };
-  const night = Boolean(map.night && hasFlag(map.night) && !hasFlag(map.nightEnd));
+  const night = map.dark || Boolean(map.night && hasFlag(map.night) && !hasFlag(map.nightEnd));
+  const fogged = Boolean(map.fogEnd && !hasFlag(map.fogEnd) && (!map.fog || hasFlag(map.fog)));
   if (map.musicAfter && hasFlag(map.musicAfterFlag)) map.music = map.musicAfter;
   if (night && map.nightMusic) map.music = map.nightMusic;
   const root = new THREE.Group();
@@ -65,6 +66,7 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
     id: mapId,
     map,
     night,
+    fogged,
     grid,
     walkability,
     water,

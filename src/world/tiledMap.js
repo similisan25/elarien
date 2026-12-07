@@ -64,6 +64,11 @@ export function readTiledMap(json, id) {
     night: propsOf(json).night ?? null,
     nightEnd: propsOf(json).nightEnd ?? null,
     nightMusic: propsOf(json).nightMusic ?? null, // played instead of "music" at night
+    dark: propsOf(json).dark === true, // always night light (caves)
+    // In the fog of forgetting (grey) while the flag "fog" is set (or always, without it)
+    // and "fogEnd" is not (e.g. until the song stone is freed).
+    fog: propsOf(json).fog ?? null,
+    fogEnd: propsOf(json).fogEnd ?? null,
     // A fuller piece once a flag is set (e.g. after a song stone was freed).
     musicAfter: propsOf(json).musicAfter ?? null,
     musicAfterFlag: propsOf(json).musicAfterFlag ?? null,
