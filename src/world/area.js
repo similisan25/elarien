@@ -16,6 +16,7 @@ import { createDecorations } from './decorations.js';
 import { conditionMet } from '../systems/dialogRunner.js';
 import { hasFlag } from '../systems/flags.js';
 import { createTriggers } from '../systems/triggers.js';
+import { createWindmills } from '../systems/windmills.js';
 
 // One area of the world (design.md, section 10): terrain, water, light, enemies,
 // villagers, chests, song stones, exits and triggers of one map. Everything sits in one group,
@@ -40,7 +41,7 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
   const grid = createTerrainGrid(map);
   const walkability = createWalkability(grid);
   const center = new THREE.Vector3(grid.width / 2, 0, grid.height / 2);
-  root.add(createLights(center, Math.max(grid.width, grid.height), night));
+  root.add(createLights(center, Math.max(grid.width, grid.height), night, map.mood));
   root.add(createDecorations(map, grid));
   root.add(createTerrainMesh(grid));
   const water = createWaterMesh(grid);
@@ -51,6 +52,7 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
   const chests = createChestManager({ scene: root, map, grid, rewards, toast });
   // Song stones save the game and fill up mana (design.md, sections 6 and 14).
   const songStones = createSongStones({ scene: root, map, grid, onVisit });
+  const windmills = createWindmills({ scene: root, map, grid, toast });
   const interactions = createInteractions({ npcs, chests, others: songStones.list });
   scene.add(root);
 
@@ -74,6 +76,9 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
     npcs,
     chests,
     songStones,
+    windmills,
+    // What spells can touch: enemies and windmills.
+    spellTargets: () => [...enemies.list, ...windmills.list],
     interactions,
     exits: createExits(map),
     triggers: createTriggers(map),

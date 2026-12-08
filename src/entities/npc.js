@@ -17,6 +17,9 @@ export function createNpc({ id, data, spawn, grid }) {
     ? createStripAnimator(characterSheetUrl(data.animal, 'Animal', data.sheet), data.frames)
     : createSpriteAnimator(characterSheetUrl(data.sprite));
   const sprite = createBillboard(animator.texture);
+  // Ghostly figures (e.g. the Grey Lady): pale colour, half see-through.
+  if (data.tint) sprite.material.color.set(data.tint);
+  if (data.opacity) Object.assign(sprite.material, { transparent: true, opacity: data.opacity, alphaTest: 0.05 });
   const shadow = createBlobShadow();
   shadow.position.y = 0.02;
   group.add(sprite, shadow);

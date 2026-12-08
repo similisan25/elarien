@@ -60,21 +60,24 @@ export function createMagic({ scene, grid, effects, numbers, toast }) {
     if (p === litOrb) litOrb = null;
   }
 
-  // Light orb: hurts enemies that fear light and bursts. Gust: pushes every enemy it passes.
+  // Light orb: hurts enemies that fear light and bursts. Gust: pushes every enemy it passes
+  // and turns windmills (they are targets too). The third argument tells what hit them,
+  // e.g. light shows Graufang when he hides in the fog.
   function touch(p, enemy) {
     const dir = { x: p.dir.x, z: p.dir.z };
     if (p.spell.kind === 'orb') {
       if (!enemy.data[p.spell.hurts]) return false;
-      const dealt = enemy.hit(p.damage, dir) ?? p.damage;
+      const dealt = enemy.hit(p.damage, dir, 'light') ?? p.damage;
       numbers.show(enemy.position, dealt, 'full');
       return true; // the orb is used up
     }
-    if (p.hitEnemies.has(enemy)) return false;
+    if (p.hitEnemies.has(enemy) || enemy.hidden) return false;
     p.hitEnemies.add(enemy);
-    enemy.hit(0, { ...dir, strength: p.spell.push });
+    enemy.hit(0, { ...dir, strength: p.spell.push }, 'wind');
     return false;
   }
 
+  // targets: the enemies and windmills of the area.
   function update(dt, enemies) {
     for (let i = flying.length - 1; i >= 0; i--) {
       const p = flying[i];

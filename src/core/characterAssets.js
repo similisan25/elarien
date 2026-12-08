@@ -5,7 +5,7 @@ const sheets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character/*
   query: '?url',
   import: 'default',
 });
-const facesets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character,Animal}/*/Faceset.png', {
+const facesets = import.meta.glob('../../assets/ninja-adventure/Actor/{Character,Animal,Monster}/*/Faceset.png', {
   eager: true,
   query: '?url',
   import: 'default',

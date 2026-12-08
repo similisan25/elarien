@@ -123,5 +123,89 @@
         }
       ]
     }
+  },
+  "moorkriecher": {
+    "name": "Moorkriecher",
+    "sprite": "Axolot",
+    "behavior": "dive",
+    "tint": "#c9a8e0",
+    "life": 22,
+    "damage": 9,
+    "speed": 1.3,
+    "diveSpeed": 3.2,
+    "upTime": 2.6,
+    "diveTime": 1.8,
+    "detectRange": 6,
+    "attackRange": 0.7,
+    "retreatTime": 1.0,
+    "roamRadius": 2.5,
+    "respawnTime": 14,
+    "xp": 8,
+    "loot": {
+      "silverChance": 0.7,
+      "silver": [3, 7],
+      "items": [{ "item": "heilelixier", "chance": 0.15 }]
+    }
+  },
+  "irrlicht": {
+    "name": "Irrlicht",
+    "sprite": "Flam2",
+    "behavior": "wisp",
+    "tint": "#d0c8ff",
+    "opacity": 0.85,
+    "fearsLight": false,
+    "life": 14,
+    "damage": 6,
+    "speed": 1.8,
+    "fleeRange": 2.6,
+    "shootTime": 1.8,
+    "shotSpeed": 4.5,
+    "shotRange": 7,
+    "shotDamage": 7,
+    "shotColor": "#c8ecff",
+    "detectRange": 7,
+    "attackRange": 0.5,
+    "retreatTime": 0.8,
+    "roamRadius": 4,
+    "respawnTime": 14,
+    "xp": 8,
+    "loot": {
+      "silverChance": 0.6,
+      "silver": [2, 6],
+      "items": [{ "item": "mana_tropfen", "chance": 0.18 }]
+    }
+  },
+  "graufang": {
+    "name": "Graufang",
+    "boss": "shadowWolf",
+    "animal": "DogBlack",
+    "sheet": "SpriteSheet.png",
+    "frames": 2,
+    "tint": "#c8c0f0",
+    "fearsLight": true,
+    "size": 2.0,
+    "life": 130,
+    "armor": 0.35,
+    "damage": 7,
+    "leapDamage": 12,
+    "wakeRange": 7,
+    "speed": 2.4,
+    "stalkDistance": 3.8,
+    "stalkTime": 1.8,
+    "crouchTime": 0.7,
+    "leapSpeed": 9,
+    "leapTime": 0.45,
+    "restTime": 1.5,
+    "leapsBeforeVanish": 2,
+    "hideTime": 2.2,
+    "ambushTime": 0.8,
+    "dazeTime": 3,
+    "summons": "schemen",
+    "xp": 70,
+    "loot": {
+      "silverChance": 1,
+      "silver": [50, 70],
+      "items": [{ "item": "grosses_elixier", "chance": 1 }]
+    }
   }
 }

@@ -9,7 +9,7 @@ Tiled gibt es gratis unter https://www.mapeditor.org.
 3. Speichern als JSON (`.json`) im Ordner `maps/`, Ebenenformat **CSV**.
 4. Unter «Karte → Karteneigenschaften» die Eigenschaft `name` setzen: So heisst das Gebiet im Spiel.
 5. Ebenfalls dort die Eigenschaft `music` setzen: ein Musikstück aus `data/audio.json` (z. B. `wald`).
-6. Freiwillig: `night` + `nightEnd` (Flags): Nacht, solange `night` gesetzt ist und `nightEnd` nicht; `nightMusic` läuft dann statt `music`. `musicAfter` + `musicAfterFlag`: anderes Stück, sobald das Flag gesetzt ist. `fog` + `fogEnd` (Flags): Gebiet ist grau (Nebel des Vergessens), solange `fog` gesetzt ist (ohne `fog`: von Anfang an) und `fogEnd` nicht. `dark` (Ja/Nein, Typ bool): immer Nachtlicht und kein Himmel, z. B. für Höhlen.
+6. Freiwillig: `night` + `nightEnd` (Flags): Nacht, solange `night` gesetzt ist und `nightEnd` nicht; `nightMusic` läuft dann statt `music`. `musicAfter` + `musicAfterFlag`: anderes Stück, sobald das Flag gesetzt ist. `fog` + `fogEnd` (Flags): Gebiet ist grau (Nebel des Vergessens), solange `fog` gesetzt ist (ohne `fog`: von Anfang an) und `fogEnd` nicht. `dark` (Ja/Nein, Typ bool): immer Nachtlicht und kein Himmel, z. B. für Höhlen. `mood`: Lichtfarbe, z. B. `moor` (violetter Sonnenuntergang).
 
 ## Ebenen
 | Ebene | Art | Inhalt |
@@ -32,6 +32,7 @@ Jedes Objekt bekommt eine **Klasse** (in älteren Tiled-Versionen «Typ») und e
 | `npc` | Punkt | Figur aus `data/npcs.json`, z. B. `mira` | `path`: Laufweg, z. B. `19,13 24,13 24,14` |
 | `chest` | Punkt | Truhe aus `data/chests.json` | – |
 | `songstone` | Punkt | beliebige ID | – |
+| `windmill` | Punkt | beliebige ID | `setFlag`: Flag, sobald ein Windstoss es dreht; `text`: Hinweis dazu |
 | `deco` | Punkt | Deko aus `data/decorations.json`, z. B. `kirschbaum` | – (die Felder unter dem Fuss sind gesperrt) |
 | `exit` | Rechteck | beliebig | `to`: Ziel-Karte (z. B. `brunnwald`), `spawn`: Ankunftspunkt dort, `blockedText`: Hinweis, solange die Bedingung fehlt |
 | `trigger` | Rechteck | beliebig | `cutscene`: Zwischensequenz aus `data/cutscenes`, `setFlag`: Flag setzen, `flag` / `notFlag`: nur wenn dieses Flag (nicht) gesetzt ist |

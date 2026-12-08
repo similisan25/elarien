@@ -2,5 +2,9 @@
   "haendlerin": {
     "name": "Händlerin",
     "goods": ["heilelixier", "mana_tropfen", "silberklinge"]
+  },
+  "moor": {
+    "name": "Moorhändlerin",
+    "goods": ["heilelixier", "mana_tropfen", "silberklinge"]
   }
 }

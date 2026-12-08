@@ -11,11 +11,11 @@ import { createSecrets } from './secrets.js';
 import { el } from '../ui/dom.js';
 
 // The world the hero walks in: the current area (map), changing areas through exits,
-// Fipp the companion, the boss life bar, the dark of night and the grey fog of forgetting.
+// the companions (Fipp, later Aurin), the boss life bar, the dark of night and the grey fog of forgetting.
 // onArea(area): called after every new build, e.g. so spells know the new terrain.
 export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }) {
   const fog = createFogEffect(renderer);
-  const companion = createCompanion({ scene, toast });
+  const companions = { fipp: createCompanion({ scene, toast, id: 'fipp' }), aurin: createCompanion({ scene, toast, id: 'aurin' }) };
   const secrets = createSecrets({ toast });
   const bossBar = createBossBar();
   const nightTint = el('div', { className: 'night-tint' });
@@ -41,7 +41,7 @@ export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }
   // Puts the hero (and Fipp) into the current area at a cell.
   function place(player, cell) {
     player.enterWorld(area.grid, area.walkability, cell);
-    companion.enterWorld(area.grid, player);
+    for (const friend of Object.values(companions)) friend.enterWorld(area.grid, player);
     area.songStones.markNear(player);
     rig.snapTo(player.position);
   }
@@ -87,7 +87,7 @@ export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }
     get area() {
       return area;
     },
-    companion,
+    companions,
     secrets,
     load,
     place,
@@ -105,7 +105,7 @@ export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }
     },
     // paused: the game stands still (dialog, menu, cutscene).
     update(dt, player, paused) {
-      companion.update(dt, player, paused);
+      for (const friend of Object.values(companions)) friend.update(dt, player, paused);
       if (player) secrets.update();
       const boss = player ? area.enemies.list.find((e) => e.isBoss && e.alive && e.engaged) : null;
       bossBar.update(boss ?? null);

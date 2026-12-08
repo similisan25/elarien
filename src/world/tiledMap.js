@@ -2,7 +2,7 @@
 // Layers (design.md, section 10):
 //   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water)
 //   height   – tile layer, each tile has the property "level" (0-9, 0.5 world units each)
-//   objects  – object layer: chests, song stones, decorations (trees, houses, rocks)
+//   objects  – object layer: chests, song stones, windmills, decorations (trees, houses, rocks)
 //   entities – object layer: start, spawn points, enemies, villagers, exits, triggers
 // Objects are told apart by their class (Tiled: "Class", older versions "Type").
 // Every object may have the conditions "flag" / "notFlag": it only exists while they hold.
@@ -65,6 +65,7 @@ export function readTiledMap(json, id) {
     nightEnd: propsOf(json).nightEnd ?? null,
     nightMusic: propsOf(json).nightMusic ?? null, // played instead of "music" at night
     dark: propsOf(json).dark === true, // always night light (caves)
+    mood: propsOf(json).mood ?? null, // light colour, e.g. "moor" (violet sunset)
     // In the fog of forgetting (grey) while the flag "fog" is set (or always, without it)
     // and "fogEnd" is not (e.g. until the song stone is freed).
     fog: propsOf(json).fog ?? null,
@@ -85,6 +86,7 @@ export function readTiledMap(json, id) {
     exits: [],
     triggers: [],
     decorations: [],
+    windmills: [],
   };
 
   const objects = json.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects);
@@ -102,6 +104,10 @@ export function readTiledMap(json, id) {
     else if (kind === 'chest') map.chests.push({ id: o.name, x, z, ...when });
     else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z, ...when });
     else if (kind === 'deco') map.decorations.push({ type: o.name, x, z, ...when });
+    else if (kind === 'windmill') {
+      // Turns once a gust of wind hits it: sets the flag "setFlag" and shows "text".
+      map.windmills.push({ id: o.name, x, z, setFlag: props.setFlag, text: props.text });
+    }
     else if (kind === 'exit') {
       // A rectangle: walking into it leads to the spawn point "spawn" of the map "to".
       // With flag / notFlag the way is closed until they hold; blockedText says why.

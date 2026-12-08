@@ -48,6 +48,37 @@
       }
     ]
   },
+  "moor_truhe": {
+    "contents": [
+      {
+        "item": "heilelixier",
+        "count": 2
+      },
+      {
+        "silver": 40
+      }
+    ]
+  },
+  "moor_insel_truhe": {
+    "contents": [
+      {
+        "item": "drachenstatue"
+      },
+      {
+        "item": "grosses_elixier"
+      }
+    ]
+  },
+  "turm_truhe": {
+    "contents": [
+      {
+        "item": "drachenstatue"
+      },
+      {
+        "item": "liedfragment"
+      }
+    ]
+  },
   "alp_truhe": {
     "contents": [
       {

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "moor_ankunft",
+    "steps": [
+      { "wait": 0.4 },
+      { "say": "Das Nebelmoor. Hier ist alles so … violett.", "who": "hero" },
+      { "say": "Und nass. Und es riecht nach alten Socken.", "who": "fipp" },
+      { "say": "Moment! Mir ist gerade etwas eingefallen. Ich bin ja ein Windgeist!", "who": "fipp" },
+      { "burst": "spark", "at": "fipp" },
+      { "giveSpell": "windstoss" },
+      { "say": "Windstoss! Damit pustest du Gegner weg. Und alte Windräder drehen sich wieder.", "who": "fipp" },
+      { "say": "Der Reiterturm liegt im Osten. Aber davor hängt eine dicke Nebelwand. Vielleicht hilft das Windrad auf dem Hügel?", "who": "fipp" },
+      { "startQuest": "akt2" },
+      { "setFlag": "nebelmoor_betreten" }
+    ]
+  },
+  {
+    "id": "graue_dame",
+    "steps": [
+      { "setFlag": "graue_dame_da" },
+      { "wait": 0.2 },
+      { "burst": "smoke", "at": [14, 18] },
+      { "music": "dame" },
+      { "camera": [14, 18], "time": 1.2 },
+      { "greyWave": [14, 18], "time": 2.5 },
+      { "say": "Wer … wer ist das? Mir ist plötzlich so kalt.", "who": "fipp" },
+      { "dialog": "graue_dame_angebot", "who": "graue_dame" },
+      { "say": "Was? Nein! Du kannst Odran doch nicht einfach vergessen!", "who": "fipp", "if": { "flag": "graue_dame_angenommen" } },
+      { "hint": "Etwas in dir ist still geworden.", "if": { "flag": "graue_dame_angenommen" } },
+      { "say": "Gut gesagt! Die war mir sowieso unheimlich.", "who": "fipp", "if": { "flag": "graue_dame_abgelehnt" } },
+      { "burst": "smoke", "at": [14, 18] },
+      { "setFlag": "graue_dame_getroffen" },
+      { "colorWave": [14, 18], "time": 2 },
+      { "camera": "hero", "time": 0.8 },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "graufang_intro",
+    "steps": [
+      { "camera": [15, 8], "time": 1.6 },
+      { "say": "Da! Im Nebel. Zwei Augen.", "who": "fipp" },
+      { "say": "Ein Schattenwolf. Er bewacht den Turm.", "who": "hero" },
+      { "say": "Das ist Graufang. Duckt er sich und wird rot: weg da, Rolle mit der Leertaste!", "who": "fipp" },
+      { "say": "Nach dem Sprung ist er kurz müde. Dann zuschlagen! Und verschwindet er im Nebel, wirf Licht.", "who": "fipp" },
+      { "camera": "hero", "time": 0.8 },
+      { "music": "bosskampf" },
+      { "setFlag": "graufang_gesehen" }
+    ]
+  },
+  {
+    "id": "graufang_besiegt",
+    "steps": [
+      { "wait": 1.2 },
+      { "say": "Er löst sich auf. Wie Nebel in der Sonne.", "who": "hero" },
+      { "setFlag": "liedstein2_befreit" },
+      { "reloadArea": [17, 9] },
+      { "music": "mystisch" },
+      { "camera": [19, 6], "time": 1.6 },
+      { "colorWave": [19, 6], "time": 3.5 },
+      { "say": "Der zweite Liedstein! Er singt wieder!", "who": "fipp" },
+      { "give": "reiterklinge" },
+      { "say": "Beim Stein lag ein Schwert. Darauf steht: «Für die Reiter von Elarien.»", "who": "hero" },
+      { "camera": "hero", "time": 0.8 },
+      { "say": "Das Ei! Es ist ganz warm … und es klopft!", "who": "hero" },
+      { "burst": "spark", "at": "hero" },
+      { "wait": 0.8 },
+      { "take": "steinei" },
+      { "setFlag": "aurin_geschluepft" },
+      { "burst": "light", "at": "hero" },
+      { "music": "aurin" },
+      { "wait": 0.8 },
+      { "look": "hero", "at": "aurin" },
+      { "say": "Piep! … Pieeep?", "who": "aurin" },
+      { "say": "Ein Drache! Ein echter kleiner Drache! Sie schaut dich an, als wärst du ihre Mama.", "who": "fipp" },
+      { "say": "Hallo, Kleine. Ich nenne dich Aurin. Das heisst «die Goldene».", "who": "hero" },
+      { "say": "Seltsam. Ich habe das Gefühl, jemand sollte das hier sehen. Aber wer?", "who": "hero", "if": { "flag": "graue_dame_angenommen" } },
+      { "say": "Odran, das hättest du sehen sollen. Ich erzähle es dir, sobald du dich wieder erinnerst.", "who": "hero", "if": { "flag": "graue_dame_abgelehnt" } },
+      { "say": "Da drüben beim Turm liegt ein altes Buch. Schauen wir mal rein?", "who": "fipp" },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "tagebuch",
+    "steps": [
+      { "say": "Ein altes Tagebuch. Die Schrift ist fast verblasst.", "who": "hero" },
+      { "say": "«Velra war die letzte Drachin von Elarien. Ihr Lied hielt den Nebel fern.»", "who": "hero" },
+      { "say": "«Als der Nebel sie holte, blieb nur ein Ei. Ich hüllte es in Stein und versteckte es im alten Brunnen.»", "who": "hero" },
+      { "say": "«Wer es findet: Bring es zum Turm. Wo die Lieder klingen, wird es erwachen.»", "who": "hero" },
+      { "say": "Velra … Dann ist Aurin ihr Kind. Das letzte Drachenkind von Elarien!", "who": "fipp" },
+      { "say": "Piep!", "who": "aurin" },
+      { "setFlag": "tagebuch_gelesen" }
+    ]
+  }
+]
