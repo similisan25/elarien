@@ -3,6 +3,7 @@
     "name": "Meister Odran",
     "sprite": "Master",
     "dialogs": [
+      "odran_erinnert",
       "odran_vergessen",
       "odran_nacht",
       "odran_ei",
@@ -58,6 +59,9 @@
     "joinFlag": "aurin_geschluepft",
     "grownFlag": "aurin_gewachsen",
     "grownSize": 1.8,
+    "goldSprite": "DragonYellow",
+    "goldFlags": ["chest_hoehle_truhe", "chest_alp_truhe", "chest_moor_insel_truhe", "chest_turm_truhe", "chest_zitadelle_truhe"],
+    "goldText": "Fünf Drachenstatuen! Aurin glänzt plötzlich golden, wie ihr Name sagt.",
     "followDistance": 2.1,
     "side": 0.8,
     "float": 0
@@ -75,6 +79,7 @@
     "name": "Fischer Bruno",
     "sprite": "OldMan2",
     "dialogs": [
+      "fischer_fisch",
       "fischer_danach",
       "fischer_gruss"
     ]
@@ -93,7 +98,14 @@
     "sheet": "SpriteSheetWhite.png",
     "frames": 2,
     "dialogs": [
+      "kuh_fest",
       "kuh_gruezi"
     ]
+  },
+  "morvain": {
+    "name": "Morvain",
+    "sprite": "Knight",
+    "tint": "#c8c0e0",
+    "dialogs": []
   }
 }

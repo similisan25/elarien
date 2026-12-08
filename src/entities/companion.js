@@ -18,8 +18,9 @@ export function createCompanion({ scene, toast, id }) {
   const folder = data.folder ?? 'Character';
   const followDistance = data.followDistance ?? 1.4;
   const group = new THREE.Group();
-  const animator = createSpriteAnimator(characterSheetUrl(data.sprite, folder), folder === 'Monster' ? 4 : 7);
+  let animator = createSpriteAnimator(characterSheetUrl(data.sprite, folder), folder === 'Monster' ? 4 : 7);
   const sprite = createBillboard(animator.texture);
+  let golden = false;
   const shadow = createBlobShadow(0.6);
   group.add(sprite, shadow);
   group.visible = false;
@@ -90,6 +91,13 @@ export function createCompanion({ scene, toast, id }) {
       if (!present || !grid) return;
       // Aurin grows when she takes in a song (flag "grownFlag").
       const size = data.grownFlag && hasFlag(data.grownFlag) ? data.grownSize : 1;
+      // All five dragon statues found (flags "goldFlags"): Aurin turns golden ("goldSprite").
+      if (!golden && data.goldFlags?.every(hasFlag)) {
+        golden = true;
+        animator = createSpriteAnimator(characterSheetUrl(data.goldSprite, folder), folder === 'Monster' ? 4 : 7);
+        sprite.material.map = animator.texture;
+        if (data.goldText) toast?.show(data.goldText);
+      }
       sprite.scale.set(size, size, 1);
       time += dt;
       watchIdle(dt, player, paused);

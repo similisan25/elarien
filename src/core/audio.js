@@ -24,12 +24,13 @@ async function loadSound(name, { file }) {
 
 // Plays a short sound from data/audio.json ("sounds"), e.g. playSound('hit').
 // pitch: a little variety, e.g. 0.1 plays it between 10 % lower and 10 % higher.
-export function playSound(name, { volume = 1, pitch = 0 } = {}) {
+// rate: a fixed playback speed (higher = a higher note); pitch: a little random change.
+export function playSound(name, { volume = 1, pitch = 0, rate = 1 } = {}) {
   const buffer = buffers.get(name);
   if (!buffer || options.muted || options.sounds <= 0) return;
   const source = context.createBufferSource();
   source.buffer = buffer;
-  source.playbackRate.value = 1 + (Math.random() * 2 - 1) * pitch;
+  source.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * pitch);
   const gain = context.createGain();
   gain.gain.value = volume * (audioList.sounds[name].volume ?? 1);
   source.connect(gain).connect(effectsGain);

@@ -10,9 +10,10 @@ export const HITBOX = { dy: 1.3, radius: 0.7 }; // a circle around Aurin's body
 
 // Aurin, grown up, with the hero on her back, seen from the side. WASD moves her inside a
 // box around the camera (she flies forward by herself).
-export function createAurinRider(scene) {
+// sprite: the dragon's sheet (golden in the epilogue, if all five statues were found).
+export function createAurinRider(scene, sprite = 'Dragon') {
   const group = new THREE.Group();
-  const dragon = createSpriteAnimator(characterSheetUrl('Dragon', 'Monster'), 4);
+  const dragon = createSpriteAnimator(characterSheetUrl(sprite, 'Monster'), 4);
   dragon.setDirection('right');
   dragon.setPose('walk'); // her walking frames look like flapping wings
   const dragonSprite = createBillboard(dragon.texture, DRAGON_SIZE);

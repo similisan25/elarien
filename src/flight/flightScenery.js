@@ -16,23 +16,25 @@ const between = (rnd, [a, b]) => a + rnd() * (b - a);
 
 export const WATER_Y = -1.5;
 
-// Rows of rock needles behind the flight path: pink near, violet far. Flat-topped rocks in
-// the nearest row carry a house now and then (story.md: «Häuser an Klippen»).
+// Rows of rock needles behind the flight path (colours from the palette, near to far).
+// Flat-topped rocks in the nearest row carry a house now and then (story.md: «Häuser an Klippen»).
 const LAYERS = [
-  { z: -12, color: '#d27cb0', height: [4, 11], gap: [4, 8], width: [2, 3.5], houses: true },
-  { z: -22, color: '#a463b0', height: [10, 22], gap: [3, 6], width: [3, 5] },
-  { z: -40, color: '#74509c', height: [16, 32], gap: [4, 8], width: [5, 8] },
+  { z: -12, height: [4, 11], gap: [4, 8], width: [2, 3.5], houses: true },
+  { z: -22, height: [10, 22], gap: [3, 6], width: [3, 5] },
+  { z: -40, height: [16, 32], gap: [4, 8], width: [5, 8] },
 ];
 
-function makeSky() {
+// The colours of a flight (data/flight.json: "palette"): sky from top to bottom, fog,
+// light from above and below, sun, water, the three rock rows, the flat rocks.
+function makeSky(colors) {
   const canvas = document.createElement('canvas');
   canvas.width = 2;
   canvas.height = 256;
   const ctx = canvas.getContext('2d');
   const gradient = ctx.createLinearGradient(0, 0, 0, 256);
-  gradient.addColorStop(0, '#2a1846');
-  gradient.addColorStop(0.55, '#8a4a90');
-  gradient.addColorStop(0.85, '#f0a0c0');
+  gradient.addColorStop(0, colors[0]);
+  gradient.addColorStop(0.55, colors[1]);
+  gradient.addColorStop(0.85, colors[2]);
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, 2, 256);
   const texture = new THREE.CanvasTexture(canvas);
@@ -47,12 +49,12 @@ export function needleGeometry(top = 0.3) {
   return geometry;
 }
 
-function needleRows(scene, from, to) {
+function needleRows(scene, from, to, palette) {
   const rnd = seededRandom(7);
   const geometry = needleGeometry(0.25);
-  const mesa = new THREE.MeshLambertMaterial({ color: '#c070a8', flatShading: true });
+  const mesa = new THREE.MeshLambertMaterial({ color: palette.mesa, flatShading: true });
   const mesaGeometry = needleGeometry(0.85);
-  for (const layer of LAYERS) {
+  LAYERS.forEach((layer, row) => {
     const spots = [];
     for (let x = from; x < to; x += between(rnd, layer.gap)) spots.push(x);
     const material = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
@@ -64,7 +66,7 @@ function needleRows(scene, from, to) {
       const h = between(rnd, layer.height);
       matrix.makeScale(w, h - WATER_Y, w).setPosition(x, WATER_Y, layer.z + (rnd() - 0.5) * 3);
       mesh.setMatrixAt(i, matrix);
-      mesh.setColorAt(i, color.set(layer.color).offsetHSL(0, 0, (rnd() - 0.5) * 0.08));
+      mesh.setColorAt(i, color.set(palette.rows[row]).offsetHSL(0, 0, (rnd() - 0.5) * 0.08));
       if (layer.houses && rnd() < 0.1) {
         // A broad flat rock with a house on top, in front of the needle.
         const rock = new THREE.Mesh(mesaGeometry, mesa);
@@ -75,7 +77,7 @@ function needleRows(scene, from, to) {
       }
     });
     scene.add(mesh);
-  }
+  });
 }
 
 // Houses on top of the cliffs (story.md: «Häuser an Klippen»).
@@ -156,25 +158,26 @@ function createRain(scene) {
 
 // Everything the flight passes: sky, water, rows of rock needles, houses, clouds, rain,
 // lightning and at the end the castle. length: how far the flight goes (world units).
-export function createFlightScenery(scene, length) {
-  scene.background = makeSky();
-  scene.fog = new THREE.Fog('#b878b0', 30, 95);
-  const sky = new THREE.HemisphereLight('#ffd4f0', '#3a2050', 1.3);
-  const sun = new THREE.DirectionalLight('#ffb4d4', 1.5);
+// palette: the colours (see makeSky); castle: false leaves the castle out (epilogue).
+export function createFlightScenery(scene, length, palette, castleAtEnd = true) {
+  scene.background = makeSky(palette.sky);
+  scene.fog = new THREE.Fog(palette.fog, 30, 95);
+  const sky = new THREE.HemisphereLight(palette.light[0], palette.light[1], 1.3);
+  const sun = new THREE.DirectionalLight(palette.sun, 1.5);
   sun.position.set(-10, 20, 15);
   scene.add(sky, sun);
 
   const water = new THREE.Mesh(
     new THREE.PlaneGeometry(length + 200, 220),
-    new THREE.MeshLambertMaterial({ color: '#5a4690' }),
+    new THREE.MeshLambertMaterial({ color: palette.water }),
   );
   water.rotation.x = -Math.PI / 2;
   water.position.set(length / 2, WATER_Y, -60);
   scene.add(water);
 
-  needleRows(scene, -40, length + 60);
+  needleRows(scene, -40, length + 60, palette);
   clouds(scene, -60, length + 80);
-  castle(scene, length + 16);
+  if (castleAtEnd) castle(scene, length + 16);
   const rain = createRain(scene);
   let flash = 0;
 

@@ -207,5 +207,45 @@
       "silver": [50, 70],
       "items": [{ "item": "grosses_elixier", "chance": 1 }]
     }
+  },
+  "morvain": {
+    "name": "Morvain, der Stille Fürst",
+    "boss": "morvain",
+    "sprite": "Knight",
+    "tint": "#a8a0c8",
+    "size": 1.7,
+    "life": 200,
+    "armor": 0.45,
+    "damage": 8,
+    "lungeDamage": 14,
+    "wakeRange": 6,
+    "speed": 2.4,
+    "reach": 2.2,
+    "windupTime": 0.65,
+    "lungeTime": 0.35,
+    "lungeSpeed": 9,
+    "restTime": 1.3,
+    "phase2": 0.6,
+    "phase3": 0.2,
+    "keepAway": 4.5,
+    "castEvery": 2.2,
+    "castTime": 0.6,
+    "ringOrbs": 10,
+    "orbSpeed": 5,
+    "orbRange": 13,
+    "orbDamage": 9,
+    "orbColor": "#c8c0e8",
+    "summons": "schemen",
+    "wakeFlag": "morvain_gesehen",
+    "weakFlag": "morvain_schwach",
+    "endFlag": "krone_zerbrochen",
+    "xp": 0
+  },
+  "liedsaeule": {
+    "name": "Liedsäule",
+    "boss": "songPillar",
+    "activeFlag": "morvain_schwach",
+    "notes": [1, 1.26, 1.5],
+    "xp": 0
   }
 }

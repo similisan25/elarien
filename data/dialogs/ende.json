@@ -1,0 +1,34 @@
+[
+  {
+    "id": "odran_erinnert",
+    "speaker": "Meister Odran",
+    "condition": { "flag": "spiel_beendet" },
+    "lines": [
+      { "text": "Weisst du, was ich heute als Erstes gemacht habe? Alle Namen im Archiv laut vorgelesen. Jeden einzelnen." },
+      { "text": "Ana. Mira. Bruno. Aurin. Und Fipp, sonst ist er beleidigt.", "only": "ana" },
+      { "text": "Simon. Mira. Bruno. Aurin. Und Fipp, sonst ist er beleidigt.", "only": "simon" },
+      { "text": "Es tut gut, sich zu erinnern. Auch an das, was wehtut." }
+    ]
+  },
+  {
+    "id": "fischer_fisch",
+    "speaker": "Fischer Bruno",
+    "condition": { "flag": "spiel_beendet" },
+    "lines": [
+      { "text": "DA! Er beisst! ER BEISST!" },
+      { "text": "…" },
+      { "text": "Hundert Jahre. Und da ist er. Der Fisch. Der eine.", "setFlag": "fischer_fisch_gesehen" },
+      { "text": "Weisst du was? Ich lasse ihn wieder schwimmen. Hauptsache, wir haben uns kennengelernt." },
+      { "text": "Und ich weiss meinen Namen wieder: Bruno. Ganz sicher. Bruno." }
+    ]
+  },
+  {
+    "id": "kuh_fest",
+    "speaker": "Kuh",
+    "condition": { "flag": "spiel_beendet" },
+    "lines": [
+      { "text": "Grüezi." },
+      { "text": "Muuuh. Ein schönes Fest, gell?" }
+    ]
+  }
+]
