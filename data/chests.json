@@ -88,5 +88,8 @@
         "item": "kirschbluetenblatt"
       }
     ]
+  },
+  "zitadelle_truhe": {
+    "contents": [{ "item": "drachenstatue" }, { "item": "grosses_elixier", "count": 2 }]
   }
 }

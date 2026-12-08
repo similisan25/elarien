@@ -15,7 +15,12 @@
     "turm": "Musics/16 - Melancholia.ogg",
     "aurin": "Musics/19 - Ascension.ogg",
     "flug": "Musics/1 - Adventure Begin.ogg",
-    "zitadelle": "Musics/10 - Dark Castle.ogg"
+    "zitadelle": "Musics/10 - Dark Castle.ogg",
+    "thronsaal": "Musics/24 - Final Area.ogg",
+    "endkampf": "Musics/34  - Fight.ogg",
+    "erinnerung": "Musics/29 - Lament.ogg",
+    "abspann": "Musics/15 - Credit Theme.ogg",
+    "ende": "Musics/8 - End Theme.ogg"
   },
   "sounds": {
     "fire": {
@@ -117,6 +122,9 @@
     "slam": {
       "file": "Sounds/Elemental/Explosion2.wav",
       "volume": 0.8
-    }
+    },
+    "note": { "file": "Sounds/Bonus/Gold1.wav", "volume": 0.8 },
+    "block": { "file": "Sounds/Hit & Impact/Hit3.wav", "volume": 0.7 },
+    "shatter": { "file": "Sounds/Elemental/Explosion5.wav", "volume": 0.8 }
   }
 }

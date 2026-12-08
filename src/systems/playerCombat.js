@@ -54,7 +54,7 @@ export function createPlayerCombat({ stats, getWeapon, effects, numbers, onDefea
       const damage = Math.max(1, Math.round((getWeapon().damage + (state.bonusDamage ?? 0)) * stats.attack * charge));
       // A boss may take less than the full damage (armour); hit() then says how much.
       const dealt = enemy.hit(damage, full ? { x: dirX, z: dirZ } : null) ?? damage;
-      numbers.show(enemy.position, dealt, full ? 'full' : 'normal');
+      if (dealt > 0) numbers.show(enemy.position, dealt, full ? 'full' : 'normal'); // 0: a pillar or a shield
     }
     return true;
   }

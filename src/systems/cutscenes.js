@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { runDialog, getDialog, hooks, conditionMet } from './dialogRunner.js';
 import { setFlag, clearFlag, asList } from './flags.js';
-import { playMusic } from '../core/audio.js';
+import { playMusic, playSound } from '../core/audio.js';
+import { showEndCard } from '../ui/endCard.js';
 
 // All cutscenes from data/cutscenes/*.json, by id. A file holds one cutscene or a list.
 const files = import.meta.glob('../../data/cutscenes/*.json', { eager: true, import: 'default' });
@@ -32,6 +33,10 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "take": "<item>" }                         takes an item out of the bag (e.g. the egg)
 //   { "burst": "spark" | "smoke" | "light", "at": "hero" | "<npc>" | [x, z] }  a short effect
 //   { "flight": true }                           the dragon flight; goes on once it is over
+//   { "flight": "epilog" }                       the calm flight with the credits (the end)
+//   { "endCard": true }                          the card «Ende» after the credits
+//   { "sound": "<name>" }                        plays a sound from data/audio.json
+//   { "say": "…", "name": "Morvain" }             a line by someone who is no villager (e.g. a boss)
 //   { "goto": "<map>", "spawn": "<spawn point>" } travel to another area (and save there)
 // Actors: "hero", a companion once he is there ("fipp", "aurin") or a villager of the area.
 // context() -> { area, player, companions, effects, startFlight(), travelTo(), hero: { name, portraitUrl }, reloadArea(), fogWave() }.
@@ -68,7 +73,7 @@ export function createCutscenes({ dialogBox, toast, context }) {
       await wait(step.time ?? 1.2);
     }
     if (step.say !== undefined) {
-      const speaker = who === ctx.player ? ctx.hero : { name: who?.data.name, portraitUrl: who?.portraitUrl };
+      const speaker = who === ctx.player ? ctx.hero : { name: step.name ?? who?.data.name, portraitUrl: who?.portraitUrl };
       await dialogBox.say(speaker.name ?? '', speaker.portraitUrl, step.say);
     }
     if (step.dialog) {
@@ -94,11 +99,13 @@ export function createCutscenes({ dialogBox, toast, context }) {
       if (at) ctx.effects.burst(step.burst, at, 2.4, 0.8);
     }
     if (step.hint) toast.show(step.hint);
+    if (step.sound) playSound(step.sound);
+    if (step.endCard) await showEndCard(ctx.hero.name);
     if (step.colorWave) await ctx.fogWave(step.colorWave, false, step.time ?? 3);
     if (step.greyWave) await ctx.fogWave(step.greyWave, true, step.time ?? 3);
     if (step.giveSpell) hooks.giveSpell?.(step.giveSpell);
     if (step.startQuest) hooks.startQuest?.(step.startQuest);
-    if (step.flight) await ctx.startFlight();
+    if (step.flight) await ctx.startFlight(step.flight);
     if (step.goto) {
       await ctx.travelTo(step.goto, step.spawn);
       ctx.area = context().area;

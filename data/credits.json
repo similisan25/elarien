@@ -1,0 +1,15 @@
+{
+  "_info": "Abspann am Ende (Epilog-Flug). Jeder Block: eine Überschrift und Zeilen. 'seconds': wie lange der ganze Abspann läuft.",
+  "seconds": 70,
+  "title": "Elarien – Das verstummte Lied",
+  "blocks": [
+    { "heading": "Eine Geschichte von", "lines": ["Simon"] },
+    { "heading": "Gebaut mit", "lines": ["Claude Code"] },
+    { "heading": "Grafik, Musik und Klänge", "lines": ["Ninja Adventure Asset Pack", "von Pixel-boy und AAA", "(CC0, frei für alle)"] },
+    { "heading": "Technik", "lines": ["Three.js", "Vite"] },
+    { "heading": "Mit dabei", "lines": ["{hero}", "Aurin, die Goldene", "Fipp, der Windgeist", "Meister Odran", "Fischer Bruno", "Mira", "die Kuh von der Alp"] },
+    { "heading": "In Erinnerung an", "lines": ["Velra", "und Morvain, den letzten Reiter"] },
+    { "heading": "", "lines": ["Wer den Schmerz auslöscht,", "löscht auch die Liebe aus."] },
+    { "heading": "", "lines": ["Danke fürs Spielen!"] }
+  ]
+}

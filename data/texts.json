@@ -67,6 +67,13 @@
     "fall": "Aurin fängt sich wieder. Noch einmal!",
     "hit": "Autsch! Pass auf, Aurin!"
   },
+  "ending": {
+    "title": "Ende",
+    "thanks": "Danke fürs Spielen, {name}!",
+    "secrets": "Geheimnisse entdeckt: {n} von {total}",
+    "more": "Elarien ist wieder bunt. Du kannst weiterspielen und alles erkunden.",
+    "continue": "Weiter mit E"
+  },
   "levelLabel": "Stufe",
   "hud": {
     "noneLeft": "Davon hast du keine mehr.",

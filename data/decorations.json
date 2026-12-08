@@ -24,5 +24,10 @@
  "steinbogen": { "name": "Steinbogen", "sheet": "house", "x": 464, "y": 322, "w": 48, "h": 42, "block": [0, 0] },
  "reiterturm": { "name": "Alter Wachturm", "sheet": "house", "x": 256, "y": 96, "w": 48, "h": 79, "block": [3, 1], "scale": 1.5 },
  "tagebuch": { "name": "Altes Tagebuch", "sheet": "book", "x": 0, "y": 0, "w": 16, "h": 16, "block": [0, 0] },
- "steinei": { "name": "Summendes Steinei", "sheet": "egg", "x": 0, "y": 0, "w": 14, "h": 13, "block": [0, 0], "scale": 1.5 }
+ "steinei": { "name": "Summendes Steinei", "sheet": "egg", "x": 0, "y": 0, "w": 14, "h": 13, "block": [0, 0], "scale": 1.5 },
+ "tempelsaeule": { "name": "Säule", "sheet": "temple", "x": 0, "y": 0, "w": 16, "h": 48, "block": [1, 1], "scale": 1.3 },
+ "gargoyle": { "name": "Steinwächter", "sheet": "temple", "x": 16, "y": 192, "w": 32, "h": 48, "block": [2, 1] },
+ "gitter": { "name": "Eisengitter", "sheet": "temple", "x": 61, "y": 202, "w": 27, "h": 34, "block": [2, 1] },
+ "tor_dunkel": { "name": "Dunkles Tor", "sheet": "temple", "x": 128, "y": 96, "w": 48, "h": 48, "block": [0, 0], "scale": 1.3 },
+ "torbogen": { "name": "Grosser Torbogen", "sheet": "temple", "x": 192, "y": 96, "w": 80, "h": 80, "block": [0, 0], "scale": 1.2 }
 }

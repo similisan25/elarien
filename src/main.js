@@ -106,7 +106,7 @@ const cutscenes = createCutscenes({
       hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) },
       reloadArea: (cell) => world.reload(player, cell).then(() => (area = world.area)),
       fogWave: world.fogWave,
-      startFlight: () => flight.play(characterSheetUrl(character.sprite)),
+      startFlight: (mode) => flight.play(characterSheetUrl(character.sprite), mode, character.name),
       travelTo: (to, spawn) => travel({ to, spawn }),
     };
   },

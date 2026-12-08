@@ -35,7 +35,147 @@
       { "say": "Hier ist es so still. Nicht einmal der Wind traut sich her.", "who": "fipp" },
       { "say": "Grrr …", "who": "aurin" },
       { "camera": "hero", "time": 0.8 },
-      { "setFlag": "zitadelle_gelandet" }
+      { "setFlag": "zitadelle_gelandet" },
+      { "say": "Das Tor da vorne. Gehen wir näher hin?", "who": "fipp" }
+    ]
+  },
+  {
+    "id": "tor_oeffnen",
+    "steps": [
+      { "camera": [10, 2], "time": 1.2 },
+      { "say": "Kein Griff, kein Schloss. Wie kommt man hier hinein?", "who": "hero" },
+      { "say": "Vielleicht hört das Tor zu. Hier ist alles so still, als würde es auf etwas warten.", "who": "fipp" },
+      { "music": "erinnerung" },
+      { "say": "Mmmm … mm-mmm … mmmm …", "who": "aurin" },
+      { "burst": "light", "at": [10, 2] },
+      { "wait": 0.6 },
+      { "say": "Aurin summt ein Lied. Ein ganz altes. Und das Tor … es zittert!", "who": "fipp" },
+      { "sound": "slam" },
+      { "setFlag": "zitadelle_offen" },
+      { "reloadArea": [10, 5] },
+      { "burst": "smoke", "at": [10, 2] },
+      { "say": "Es ist offen. Es hat Aurins Lied gekannt.", "who": "hero" },
+      { "camera": "hero", "time": 0.6 },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "graue_dame_ende",
+    "steps": [
+      { "camera": [12, 17], "time": 1.2 },
+      { "music": "dame" },
+      { "say": "Du bist also gekommen. Bis hierher.", "who": "graue_dame" },
+      { "say": "Erinnerst du dich an den alten Mann aus deinem Dorf? Nein? Siehst du. Es tut nicht mehr weh.", "who": "graue_dame", "if": { "flag": "graue_dame_angenommen" } },
+      { "say": "Es tut nicht weh. Aber da ist ein Loch in mir. Wo früher etwas Warmes war.", "who": "hero", "if": { "flag": "graue_dame_angenommen" } },
+      { "say": "Du trägst deinen Schmerz noch immer. Warum tust du dir das an?", "who": "graue_dame", "if": { "notFlag": "graue_dame_angenommen" } },
+      { "say": "Weil er zu Odran gehört. Und Odran gehört zu mir.", "who": "hero", "if": { "notFlag": "graue_dame_angenommen" } },
+      { "say": "…", "who": "graue_dame" },
+      { "say": "Das hat Morvain auch einmal gesagt. Vor langer Zeit. Bevor er die Krone schmiedete.", "who": "graue_dame" },
+      { "say": "Geh. Er wartet im Thronsaal. Vielleicht … hörst du ihm zu.", "who": "graue_dame" },
+      { "burst": "smoke", "at": "graue_dame" },
+      { "setFlag": "graue_dame_ende" },
+      { "wait": 0.6 },
+      { "say": "Brrr. Die ist mir unheimlich. Aber sie klang ein bisschen traurig, oder?", "who": "fipp" },
+      { "camera": "hero", "time": 0.6 },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "morvain_tagebuch",
+    "steps": [
+      { "say": "Noch ein Tagebuch. Dieselbe Schrift wie im Reiterturm.", "who": "hero" },
+      { "music": "erinnerung" },
+      { "say": "«Velra ist fort. Der Himmel ist leer, und jedes Lied tut weh. Jeder Ton erinnert mich an sie.»", "who": "hero" },
+      { "say": "«Ich werde eine Krone schmieden, die alle Lieder verstummen lässt. Dann muss niemand mehr trauern. Nie mehr.»", "who": "hero" },
+      { "say": "«Ihr letztes Ei habe ich in der Brunnenruine versteckt. Ich bringe es nicht übers Herz, es zu zerstören.»", "who": "hero" },
+      { "say": "Dann hat Morvain Aurins Ei versteckt? Er wollte sie beschützen!", "who": "fipp" },
+      { "say": "Grrr … mmm.", "who": "aurin" },
+      { "setFlag": "morvain_tagebuch_gelesen" },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "morvain_intro",
+    "steps": [
+      { "camera": [10, 6], "time": 1.6 },
+      { "say": "Ein Kind. Mit einem Windgeist. Und einem … Drachen.", "who": "morvain", "name": "Morvain" },
+      { "say": "Hundert Jahre Stille. Kein Lied, kein Schmerz. Und du willst das alles wieder aufwecken?", "who": "morvain", "name": "Morvain" },
+      { "say": "Du hast allen ihre Erinnerungen genommen. Auch Odran.", "who": "hero" },
+      { "say": "Ich habe ihnen den Schmerz genommen. Das ist ein Geschenk. Leg dein Schwert nieder.", "who": "morvain", "name": "Morvain" },
+      { "say": "Pass auf! Wird er rot, holt er zum Schlag aus: weg da, Rolle mit der Leertaste! Danach ist er offen.", "who": "fipp" },
+      { "camera": "hero", "time": 0.8 },
+      { "music": "endkampf" },
+      { "setFlag": "morvain_gesehen" }
+    ]
+  },
+  {
+    "id": "morvain_schwach",
+    "steps": [
+      { "wait": 0.4 },
+      { "say": "Genug! Die Krone schützt mich. Kein Schwert kann mich mehr berühren.", "who": "morvain", "name": "Morvain" },
+      { "say": "Das Schwert prallt ab! Aber schau, die Säulen! Sie leuchten!", "who": "fipp" },
+      { "say": "Schlag sie an, alle drei! Spiel den Weltgesang!", "who": "fipp" },
+      { "setFlag": "saeulen_hinweis" },
+      { "hint": "Schlag die drei Liedsäulen mit dem Schwert an." }
+    ]
+  },
+  {
+    "id": "krone_zerbricht",
+    "steps": [
+      { "wait": 0.6 },
+      { "camera": [10, 9], "time": 1.2 },
+      { "burst": "light", "at": [4, 9] },
+      { "burst": "light", "at": [16, 8] },
+      { "burst": "light", "at": [10, 13] },
+      { "music": "aurin" },
+      { "say": "Die Säulen singen zusammen. Das ist … der Weltgesang!", "who": "hero" },
+      { "say": "ROOOAAAR … Mmmm-mm-mmmm …", "who": "aurin" },
+      { "say": "Aurin singt mit! Hör doch hin, Morvain!", "who": "fipp" },
+      { "say": "Dieses Lied … Velra hat es gesungen. Jeden Abend, hoch über den Wolken.", "who": "morvain", "name": "Morvain" },
+      { "say": "Diese Augen. Sie ist Velras Tochter. Aus ihrem letzten Ei. Ich … hatte es vergessen. Ich wollte es vergessen.", "who": "morvain", "name": "Morvain" },
+      { "sound": "shatter" },
+      { "setFlag": "krone_zerbrochen" },
+      { "reloadArea": [10, 10] },
+      { "burst": "spark", "at": "morvain" },
+      { "music": "erinnerung" },
+      { "camera": [10, 7], "time": 1 },
+      { "say": "Die Krone ist zerbrochen. Und mit ihr alles, was ich weggesperrt habe. Es tut weh. So sehr.", "who": "morvain" },
+      { "say": "Und doch … ich hatte vergessen, wie sehr ich sie geliebt habe. Das war das Schlimmste von allem.", "who": "morvain" },
+      { "say": "Wer den Schmerz auslöscht, löscht auch die Liebe aus.", "who": "hero" },
+      { "say": "Ja. Du bist klüger, als ich es war.", "who": "morvain" },
+      { "look": "morvain", "at": "aurin" },
+      { "say": "Pass gut auf sie auf.", "who": "morvain" },
+      { "burst": "light", "at": "morvain" },
+      { "setFlag": "morvain_vergangen" },
+      { "wait": 1.2 },
+      { "say": "Er ist fort. Wie ein Lied, das zu Ende gesungen ist.", "who": "fipp" },
+      { "music": "aurin" },
+      { "colorWave": [10, 8], "time": 4 },
+      { "say": "Schau! Die Farben kommen zurück. Überall!", "who": "fipp" },
+      { "say": "Dann erinnert sich Odran vielleicht wieder. Komm, Aurin. Wir fliegen nach Hause!", "who": "hero" },
+      { "goto": "brunnwald", "spawn": "heimkehr" },
+      { "camera": [20, 9], "time": 1.4 },
+      { "music": "dorf" },
+      { "say": "Ana! Da bist du ja! Ana … ich weiss deinen Namen wieder!", "who": "odran", "only": "ana" },
+      { "say": "Simon! Da bist du ja! Simon … ich weiss deinen Namen wieder!", "who": "odran", "only": "simon" },
+      { "say": "Mir war, als hätte ich einen langen grauen Traum gehabt. Und du warst die ganze Zeit darin, nur ohne Gesicht.", "who": "odran" },
+      { "say": "Ich habe dir so viel zu erzählen, Odran. Das hier ist Aurin.", "who": "hero" },
+      { "say": "Ein Drache. Bei den alten Liedern … Die Reiter sind zurück.", "who": "odran" },
+      { "say": "Und ein Windgeist! Vergiss den Windgeist nicht. Der Windgeist hat am meisten geholfen.", "who": "fipp" },
+      { "say": "Hahaha! Geht nur, ihr beiden. Zeigt Aurin die Welt, die ihr gerettet habt. Heute Abend feiern wir!", "who": "odran" },
+      { "setFlag": "spiel_beendet" },
+      { "camera": "hero", "time": 0.5 },
+      { "flight": "epilog" },
+      { "music": "ende" },
+      { "wait": 0.8 },
+      { "say": "Psst! Du da vor dem Bildschirm! Ist der Abspann vorbei? … Gut.", "who": "fipp" },
+      { "say": "Weisst du, was das Beste ist? Heute Abend ist doch noch Laternenfest. Und diesmal vergisst niemand irgendwen.", "who": "fipp" },
+      { "say": "Und schau mal, wer extra von der Alp heruntergekommen ist!", "who": "fipp" },
+      { "camera": [16, 11], "time": 1.2 },
+      { "say": "Grüezi! … Muuuh.", "who": "kuh" },
+      { "camera": "hero", "time": 0.8 },
+      { "endCard": true },
+      { "music": "area" }
     ]
   }
 ]

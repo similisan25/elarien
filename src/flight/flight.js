@@ -5,6 +5,7 @@ import { createHazards } from './flightHazards.js';
 import { createDragonFire } from './dragonFire.js';
 import { createBursts } from './flightBursts.js';
 import { createFlightHud } from './flightHud.js';
+import { createEpilogueFlight } from './epilogueFlight.js';
 import { isMouseDown, mouseUprightPoint } from '../core/mouse.js';
 import { playMusic, playSound } from '../core/audio.js';
 import { fadeThrough } from '../ui/fade.js';
@@ -29,12 +30,13 @@ export function createFlight({ renderer }) {
     length += s.seconds * data.speed;
   }
 
-  const scenery = createFlightScenery(scene, length);
+  const scenery = createFlightScenery(scene, length, data.palette);
   const bursts = createBursts(scene);
   const rider = createAurinRider(scene);
   const hazards = createHazards({ scene, data: data.enemy, speed: data.speed, bursts });
   const fire = createDragonFire({ scene, fire: data.fire, flightSpeed: data.speed, hazards, bursts });
   const hud = createFlightHud(data.lives);
+  const epilogue = createEpilogueFlight({ renderer }); // the calm flight at the very end
   const aim = new THREE.Vector3();
   const mouth = new THREE.Vector3();
 
@@ -130,9 +132,11 @@ export function createFlight({ renderer }) {
   }
 
   return {
-    isActive: () => active,
+    isActive: () => active || epilogue.isActive(),
     // Starts the flight; heroSheetUrl: the sprite sheet of Ana or Simon.
-    play(heroSheetUrl) {
+    // mode "epilog": the calm flight with the credits instead (heroName shows in them).
+    play(heroSheetUrl, mode, heroName) {
+      if (mode === 'epilog') return epilogue.play(heroSheetUrl, heroName);
       rider.setHero(heroSheetUrl);
       active = true;
       hud.show(true);
@@ -144,6 +148,7 @@ export function createFlight({ renderer }) {
       });
     },
     update(dt) {
+      if (epilogue.isActive()) return epilogue.update(dt);
       if (state === 'fly') fly(dt);
       else if (state === 'falling') {
         rider.fall(dt);

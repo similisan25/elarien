@@ -1,0 +1,493 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 21,
+ "height": 21,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Thronsaal"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "thronsaal"
+  },
+  {
+   "name": "mood",
+   "type": "string",
+   "value": "moor"
+  },
+  {
+   "name": "fogEnd",
+   "type": "string",
+   "value": "krone_zerbrochen"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tilesets/gelaende.json"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 21,
+   "height": 21,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,
+1,1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,
+1,1,1,1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1]
+  },
+  {
+   "id": 2,
+   "name": "height",
+   "type": "tilelayer",
+   "width": 21,
+   "height": 21,
+   "x": 0,
+   "y": 0,
+   "opacity": 0.5,
+   "visible": true,
+   "data": [
+10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,
+10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,
+10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,
+10,10,6,6,6,6,6,7,7,7,7,7,7,7,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,7,7,7,7,7,7,7,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,7,7,7,7,7,7,7,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,10,10,
+10,10,10,10,10,10,10,10,10,6,6,6,10,10,10,10,10,10,10,10,10,
+10,10,10,10,10,10,10,10,10,6,6,6,10,10,10,10,10,10,10,10,10]
+  },
+  {
+   "id": 3,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "deco",
+     "name": "tor_dunkel",
+     "x": 168,
+     "y": 56,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 1
+    },
+    {
+     "type": "deco",
+     "name": "gargoyle",
+     "x": 120,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 2
+    },
+    {
+     "type": "deco",
+     "name": "gargoyle",
+     "x": 216,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 3
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 40,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 4
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 296,
+     "y": 120,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 40,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 296,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 40,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "tempelsaeule",
+     "x": 296,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 9
+    },
+    {
+     "type": "songstone",
+     "name": "thron_liedstein",
+     "x": 248,
+     "y": 280,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 10
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "entities",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "enemy",
+     "name": "morvain",
+     "x": 168,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "krone_zerbrochen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "morvain"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 11
+    },
+    {
+     "type": "enemy",
+     "name": "liedsaeule",
+     "x": 72,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "saeulen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 12
+    },
+    {
+     "type": "enemy",
+     "name": "liedsaeule",
+     "x": 264,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "saeulen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 13
+    },
+    {
+     "type": "enemy",
+     "name": "liedsaeule",
+     "x": 168,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "saeulen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 14
+    },
+    {
+     "type": "npc",
+     "name": "morvain",
+     "x": 168,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "krone_zerbrochen"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "morvain_vergangen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 15
+    },
+    {
+     "type": "spawn",
+     "name": "sued",
+     "x": 168,
+     "y": 296,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 16
+    },
+    {
+     "type": "trigger",
+     "name": "morvain_intro",
+     "x": 48,
+     "y": 240,
+     "width": 240,
+     "height": 16,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "morvain_intro"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "morvain_gesehen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 17
+    },
+    {
+     "type": "trigger",
+     "name": "morvain_schwach",
+     "x": 0,
+     "y": 0,
+     "width": 336,
+     "height": 336,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "morvain_schwach"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "morvain_schwach"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "saeulen_hinweis"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 18
+    },
+    {
+     "type": "trigger",
+     "name": "krone",
+     "x": 0,
+     "y": 0,
+     "width": 336,
+     "height": 336,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "krone_zerbricht"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "besiegt_saeulen"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "krone_zerbrochen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 19
+    },
+    {
+     "type": "exit",
+     "name": "zum_hof",
+     "x": 144,
+     "y": 320,
+     "width": 48,
+     "height": 16,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "zitadelle"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "nord"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 20
+    }
+   ]
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 21
+}

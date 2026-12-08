@@ -83,8 +83,20 @@
       {
         "text": "Finde einen Weg in die Zitadelle.",
         "doneWhen": "zitadelle_offen"
+      },
+      {
+        "text": "Finde Morvain im Thronsaal der Zitadelle.",
+        "doneWhen": "morvain_gesehen"
+      },
+      {
+        "text": "Spiel an den drei Liedsäulen den Weltgesang.",
+        "doneWhen": "krone_zerbrochen"
+      },
+      {
+        "text": "Flieg mit Aurin nach Hause zu Odran.",
+        "doneWhen": "spiel_beendet"
       }
     ],
-    "doneText": "Du bist in der Stillen Zitadelle."
+    "doneText": "Der Weltgesang klingt wieder. Elarien erinnert sich."
   }
 }

@@ -452,3 +452,19 @@
 .flight-title small { display: block; font-size: 20px; margin-bottom: 6px; }
 .flight-note { position: absolute; top: 44%; width: 100%; text-align: center; font-size: 26px; text-shadow: 2px 2px 0 #2a1030; opacity: 0; }
 .flight-hint { position: absolute; bottom: 12px; width: 100%; text-align: center; font-size: 16px; white-space: pre; text-shadow: 2px 2px 0 #2a1030; }
+
+/* Credits and end card (step 18) */
+.credits { position: fixed; inset: 0; pointer-events: none; overflow: hidden; font-family: 'NinjaPixel', monospace; color: #fff6e8; word-spacing: 0.4em; text-align: center; }
+.credits[hidden] { display: none; }
+.credits-roll { position: absolute; left: 0; right: 0; top: 100%; }
+.credits-roll.rolling { animation-name: credits-up; animation-timing-function: linear; animation-fill-mode: forwards; }
+@keyframes credits-up { from { transform: translateY(0); } to { transform: translateY(calc(-100% - 100vh)); } }
+.credits-title { font-size: 44px; margin: 0 0 30vh; text-shadow: 3px 3px 0 #2a4a78; }
+.credits-block { margin-bottom: 18vh; }
+.credits-block h2 { font-size: 18px; color: #ffe08a; margin: 0 0 10px; text-shadow: 2px 2px 0 #2a4a78; }
+.credits-block p { font-size: 26px; margin: 6px 0; text-shadow: 2px 2px 0 #2a4a78; }
+.end-card { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(20, 12, 36, 0.86); font-family: 'NinjaPixel', monospace; color: #fff6e8; word-spacing: 0.4em; text-align: center; z-index: 50; }
+.end-card h1 { font-size: 64px; margin: 0 0 24px; color: #ffe08a; text-shadow: 4px 4px 0 #5b2a86; }
+.end-card p { font-size: 22px; margin: 8px 0; }
+.end-card .end-thanks { font-size: 30px; }
+.end-card .end-continue { margin-top: 30px; font-size: 16px; opacity: 0.8; }
