@@ -13,9 +13,27 @@
     "moor": "Musics/37 - Dark Forest.ogg",
     "dame": "Musics/14 - Curse.ogg",
     "turm": "Musics/16 - Melancholia.ogg",
-    "aurin": "Musics/19 - Ascension.ogg"
+    "aurin": "Musics/19 - Ascension.ogg",
+    "flug": "Musics/1 - Adventure Begin.ogg",
+    "zitadelle": "Musics/10 - Dark Castle.ogg"
   },
   "sounds": {
+    "fire": {
+      "file": "Sounds/Elemental/Fireball.wav",
+      "volume": 0.45
+    },
+    "boom": {
+      "file": "Sounds/Elemental/Explosion.wav",
+      "volume": 0.6
+    },
+    "thunder": {
+      "file": "Sounds/Ambient/Storm.wav",
+      "volume": 0.7
+    },
+    "wings": {
+      "file": "Sounds/Creature/Wings.wav",
+      "volume": 0.6
+    },
     "swing": {
       "file": "Sounds/Whoosh & Slash/Slash.wav",
       "volume": 0.6

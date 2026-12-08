@@ -89,7 +89,9 @@
       { "say": "«Wer es findet: Bring es zum Turm. Wo die Lieder klingen, wird es erwachen.»", "who": "hero" },
       { "say": "Velra … Dann ist Aurin ihr Kind. Das letzte Drachenkind von Elarien!", "who": "fipp" },
       { "say": "Piep!", "who": "aurin" },
-      { "setFlag": "tagebuch_gelesen" }
+      { "setFlag": "tagebuch_gelesen" },
+      { "say": "Schau mal, Aurin starrt die ganze Zeit zum Liedstein. Gehen wir hin?", "who": "fipp" },
+      { "startQuest": "akt3" }
     ]
   }
 ]

@@ -538,10 +538,38 @@
      "rotation": 0,
      "visible": true,
      "id": 26
+    },
+    {
+     "type": "trigger",
+     "name": "aufbruch",
+     "x": 272,
+     "y": 112,
+     "width": 80,
+     "height": 32,
+     "properties": [
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "aufbruch"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "tagebuch_gelesen"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "sturmflug_geschafft"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 27
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 27
+ "nextobjectid": 28
 }

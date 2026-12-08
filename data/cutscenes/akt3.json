@@ -1,0 +1,41 @@
+[
+  {
+    "id": "aufbruch",
+    "steps": [
+      { "startQuest": "akt3" },
+      { "camera": [19, 6], "time": 1.2 },
+      { "say": "Hörst du das? Aurin singt mit dem Liedstein!", "who": "fipp" },
+      { "music": "aurin" },
+      { "burst": "light", "at": "aurin" },
+      { "wait": 0.8 },
+      { "setFlag": "aurin_gewachsen" },
+      { "burst": "spark", "at": "aurin" },
+      { "wait": 0.6 },
+      { "say": "Piiieeep! … ROAAAR!", "who": "aurin" },
+      { "say": "Sie ist gewachsen! Lieder machen Drachen gross. Das wusste ich. Wirklich.", "who": "fipp" },
+      { "say": "Aurin will mich tragen. Zur Stillen Zitadelle, wo Morvain wohnt.", "who": "hero" },
+      { "dialog": "aufbruch_frage", "who": "fipp" },
+      { "say": "Halt dich gut fest! Mit W A S D weicht ihr aus, mit der Maus zielst du, und die linke Maustaste spuckt Feuer.", "who": "fipp", "if": { "flag": "flug_los" } },
+      { "say": "Drei Treffer hält Aurin aus. Danach probiert ihr den Abschnitt einfach noch einmal.", "who": "fipp", "if": { "flag": "flug_los" } },
+      { "flight": true, "if": { "flag": "flug_los" } },
+      { "setFlag": "sturmflug_geschafft", "if": { "flag": "flug_los" } },
+      { "goto": "zitadelle_ufer", "spawn": "landung", "if": { "flag": "flug_los" } },
+      { "say": "Gut. Sag Bescheid, wenn du so weit bist. Aurin wartet hier beim Stein.", "who": "fipp", "if": { "notFlag": "flug_los" } },
+      { "camera": "hero", "time": 0.6 },
+      { "music": "area" }
+    ]
+  },
+  {
+    "id": "landung",
+    "steps": [
+      { "wait": 0.5 },
+      { "say": "Geschafft! Mir ist ein bisschen schlecht. Aber geschafft!", "who": "fipp" },
+      { "camera": [10, 2], "time": 1.6 },
+      { "say": "Die Stille Zitadelle. Hier wohnt Morvain.", "who": "hero" },
+      { "say": "Hier ist es so still. Nicht einmal der Wind traut sich her.", "who": "fipp" },
+      { "say": "Grrr …", "who": "aurin" },
+      { "camera": "hero", "time": 0.8 },
+      { "setFlag": "zitadelle_gelandet" }
+    ]
+  }
+]
