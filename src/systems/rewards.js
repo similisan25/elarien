@@ -17,6 +17,12 @@ export function createRewards({ getInventory, toast }) {
     return true;
   }
 
+  // Is there room for all of it?
+  function fits(gift) {
+    if (!gift.item) return true;
+    return getInventory().count(gift.item) + (gift.count ?? 1) <= MAX_STACK;
+  }
+
   // Returns true if everything fitted into the bag.
   function give(gift) {
     const inventory = getInventory();
@@ -39,5 +45,5 @@ export function createRewards({ getInventory, toast }) {
     return fitted === count;
   }
 
-  return { give, canTake };
+  return { give, canTake, fits };
 }

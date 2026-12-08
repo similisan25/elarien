@@ -33,6 +33,9 @@ export function createCompanion({ scene, toast, id }) {
   let idle = 0;
   let lineIndex = 0;
   const lastHero = new THREE.Vector3();
+  const slot = new THREE.Vector3();
+  const slotSide = Math.sign(data.side ?? -1) * followDistance * 0.8; // left or right of the hero
+  let catchingUp = false;
 
   // paused: in a dialog, menu or cutscene; that is not waiting.
   function watchIdle(dt, player, paused) {
@@ -47,7 +50,7 @@ export function createCompanion({ scene, toast, id }) {
   }
 
   function placeNear(player) {
-    position.set(player.position.x + (data.side ?? -0.8), player.position.y, player.position.z + 0.6);
+    position.set(player.position.x + slotSide, player.position.y, player.position.z - 0.35);
   }
 
   // One step towards a point; false once there.
@@ -111,8 +114,14 @@ export function createCompanion({ scene, toast, id }) {
       } else {
         const dist = position.distanceTo(player.position);
         if (dist > TELEPORT_DISTANCE) placeNear(player);
+        // A spot beside the hero and a little behind (further from the camera), so the
+        // companion never stands in front of the hero. Moves only once the spot is a bit away.
+        slot.set(player.position.x + slotSide, 0, player.position.z - 0.35);
+        const fromSlot = Math.hypot(slot.x - position.x, slot.z - position.z);
+        if (fromSlot > 1) catchingUp = true;
         const speed = dist > 3 ? 6 : 3.5;
-        moving = moveTowards(player.position, speed, dt, followDistance);
+        moving = catchingUp && moveTowards(slot, speed, dt, 0.15);
+        if (!moving) catchingUp = false;
       }
       animator.setPose(moving ? 'walk' : 'idle');
       animator.update(dt);
