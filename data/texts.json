@@ -49,6 +49,7 @@
     "itemCount": "{count}x {name} erhalten.",
     "silver": "{n} Silberlinge erhalten.",
     "full": "Du kannst keine weiteren {name} tragen.",
+    "chestFull": "In der Truhe liegt {name}, aber davon kannst du nicht mehr tragen. Brauch zuerst etwas auf.",
     "chestEmpty": "Die Truhe ist leer.",
     "revived": "Das Kirschblütenblatt leuchtet auf. Du stehst wieder!",
     "weapon": "{name} erhalten und ausgerüstet."

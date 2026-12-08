@@ -1,4 +1,4 @@
-# HANDOFF – Elarien (Stand 2026-12-08, Schritt 18)
+# HANDOFF – Elarien (Stand 2026-12-08, Schritt 19)
 
 Übergabe für eine neue Claude-Code-Sitzung. Zuerst `CLAUDE.md` lesen (Projektregeln), dann diese Datei.
 
@@ -31,6 +31,7 @@ Fahrplan-Schritte **1 bis 12 sind fertig** und von Simon bestätigt (PRs #1–#1
 | 14 | Prolog (Brunnwald, Brunnenruine, Nachtangriff, Odran vergisst) und Akt 1 (Flüsterwald, Fipp, Waldhüter, Moosgolem im Waldschrein) | Build + Playwright-Durchlauf |
 | 15 | Nebel des Vergessens (graue Gebiete, Farbwelle), Geheimnis-System mit Zähler, Wasserfallhöhle, Alp mit Kuh, Fipp-Sprüche, Titelcode | Build + Playwright-Durchlauf |
 | 16 | Akt 2: Nebelmoor (Windstoss, Windrad, Graue Dame mit Wahl, Fischer, Moorhändlerin), Reiterturm (Graufang, Liedstein 2, Reiterklinge, Aurin schlüpft, Tagebuch), Moorkriecher, Irrlicht | Build + Playwright-Durchlauf |
+| 19 | Feinschliff: Fipp und Aurin gehen neben statt vor der Figur, volle Tasche: Truhe bleibt zu statt Inhalt zu verlieren, Morvain hat mehr Leben (280) | Build + Playwright (Begleiter, Truhe, alle Karten laden) |
 | 18 | Akt 3 und Ende: Tor der Zitadelle, Zitadelle (Graue Dame, verstecktes Zimmer), Thronsaal mit Morvain (3 Phasen) und drei Liedsäulen, Heimkehr zu Odran, Epilog-Flug mit Abspann, Ende-Karte; Drachenstatue 5 (Aurin golden), Morvains Tagebuch, Fischer fängt seinen Fisch | Build + Playwright-Durchlauf (Tor bis Ende-Karte) |
 | 17 | Drachenflug: Aufbruch am Reiterturm (Aurin wächst), Flug in 4 Abschnitten mit Felsnadeln, Nebelwesen und Drachenfeuer, Landung am Zitadellen-Ufer | Build + Playwright-Durchlauf mit Autopilot bis zur Landung |
 
@@ -60,9 +61,10 @@ Das funktioniert im Spiel:
 
 ## 3. Offene Punkte (priorisiert)
 
-1. **Fahrplan Schritt 19 (Feinschliff und Balancing)** (siehe `docs/design.md`, Abschnitt 16). Das ganze Spiel ist spielbar vom Anfang bis zur Ende-Karte. Offen: Schwierigkeit (Morvain, Drachenflug) mit Simon abstimmen; vom Ufer gibt es vor dem Ende keinen Weg zurück aufs Festland (Absicht, ggf. prüfen). Fipp steht manchmal direkt vor der Figur; Feinschliff in Schritt 19.
+1. **Der Fahrplan ist abgeschlossen** (Schritte 1–19). Weitere Wünsche von Simon nach seinem Durchspielen umsetzen. Mögliche Punkte: Schwierigkeit (Morvain, Drachenflug) nach Rückmeldung; vom Ufer gibt es vor dem Ende keinen Weg zurück aufs Festland (Absicht); «Musik wächst mit» (Design §13) ist nicht umgesetzt; Inventar-Fenster (I) ist noch provisorisch.
+   - Begleiter (Schritt 19): Fipp und Aurin haben je einen Platz neben der Figur, leicht dahinter (weiter weg von der Kamera), Seite aus `side` in `data/npcs.json`, Abstand aus `followDistance`.
    - Entschieden: «+1 Angriff» pro Stufe (Design §4) ist als +1 Schwertschaden umgesetzt; Simon hat das bestätigt.
-   - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), geht er verloren.
+   - Offen aus Schritt 7: Inventar-Fenster ist provisorisch (Taste I), das Ringmenü (R) gibt es seit Schritt 9. Schlüssel, Liedfragment und Drachenstatue sind als Gegenstände angelegt, haben aber noch keine Wirkung. Passt ein Truheninhalt nicht mehr in die Tasche (9 Stück), bleibt die Truhe zu (Hinweis `pickup.chestFull`).
 2. Erledigt: Die Musikdateien `11 - Clearing.ogg` … `20 - Good Time.ogg` liegen jetzt bei den anderen in `assets/ninja-adventure/Musics/` (41 Tracks).
 3. Spätere Fahrplan-Schritte 8–19 gemäss `docs/design.md` §16:
    - 8 Magie
@@ -245,6 +247,6 @@ gh api "repos/similisan25/elarien/actions/runs?per_page=1" --jq '.workflow_runs[
 ## 8. Nächster Schritt
 
 1. `CLAUDE.md` lesen, dann `git fetch origin main && git checkout -B claude/blissful-newton-ct7t6l origin/main`.
-2. Simon nach seiner Rückmeldung zu Akt 3 und dem Ende (Schritt 18) fragen, falls noch nicht erfolgt.
-3. **Fahrplan Schritt 19 umsetzen: Feinschliff und Balancing.**
+2. Simon nach seiner Rückmeldung zum ganzen Spiel fragen (Schwierigkeit, Ende, Fehler).
+3. **Simons Rückmeldungen zum ganzen Spiel umsetzen** (der Fahrplan ist fertig).
 4. Wie immer zum Abschluss: `npm run build`, Commit, Push, PR mit `gh api`, kurze deutsche Zusammenfassung für Simon (höchstens 5 Zeilen).

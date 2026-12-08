@@ -214,7 +214,7 @@
     "sprite": "Knight",
     "tint": "#a8a0c8",
     "size": 1.7,
-    "life": 200,
+    "life": 280,
     "armor": 0.45,
     "damage": 8,
     "lungeDamage": 14,
