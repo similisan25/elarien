@@ -149,6 +149,7 @@ Dialog-Format (Beispiel `data/dialogs/odran.json`):
 - WASD: ausweichen (hoch, runter, links, rechts); Maus zielen; Linksklick: Drachenfeuer
 - Nebelwesen und Felsen; 3 Treffer erlaubt, danach Neustart am letzten Abschnitt
 - Dauer ca. 3 Minuten, endet bei der Zitadelle
+- Umsetzung: Seitenansicht (Aurin fliegt nach rechts), weil das Asset-Paket keinen Drachen von hinten hat. Linke Maustaste gedrückt halten = Dauerfeuer
 - Epilog: freier, ruhiger Flug über die farbige Welt, Abspann
 
 ## 13. Musik und Ton

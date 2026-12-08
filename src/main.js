@@ -7,6 +7,7 @@ import { characterSheetUrl, characterFacesetUrl } from './core/characterAssets.j
 import { createSkyTexture, FOG_COLOR } from './world/sky.js';
 import { FIRST_MAP, hasMap } from './world/maps.js';
 import { createWorld } from './systems/world.js';
+import { createFlight } from './flight/flight.js';
 import { createPlayer } from './entities/player.js';
 import { createEffects } from './entities/effects.js';
 import { createPickupManager, rollLoot } from './systems/pickupManager.js';
@@ -30,14 +31,11 @@ import { showCharacterSelect } from './ui/characterSelect.js';
 import { startPetals } from './ui/petals.js';
 import { fadeThrough } from './ui/fade.js';
 import { createHud } from './ui/hud.js';
-import { openRingMenu } from './ui/ringMenu.js';
 import { createDamageNumbers } from './ui/damageNumbers.js';
 import { createDialogBox } from './ui/dialogBox.js';
 import { createInteractPrompt } from './ui/interactPrompt.js';
 import { createToast } from './ui/toast.js';
-import { openInventoryWindow } from './ui/inventoryWindow.js';
-import { openPauseMenu } from './ui/pauseMenu.js';
-import { openOptionsWindow } from './ui/optionsWindow.js';
+import { openMenuByKey } from './ui/menuKeys.js';
 import { fill } from './ui/text.js';
 import characters from '../data/characters.json';
 import texts from '../data/texts.json';
@@ -90,6 +88,7 @@ rig.snapTo(area.titlePath.target);
 magic = createMagic({ scene, grid: area.grid, effects, numbers, toast });
 pickups = createPickupManager({ scene, grid: area.grid, rewards });
 const prompt = createInteractPrompt();
+const flight = createFlight({ renderer }); // the dragon flight has its own scene
 
 connectGiftHooks({ rewards, toast, getInventory: () => inventory, getSpellbook: () => spellbook });
 const quests = createQuestLog({ toast });
@@ -107,6 +106,8 @@ const cutscenes = createCutscenes({
       hero: { name: character.name, portraitUrl: characterFacesetUrl(character.sprite) },
       reloadArea: (cell) => world.reload(player, cell).then(() => (area = world.area)),
       fogWave: world.fogWave,
+      startFlight: () => flight.play(characterSheetUrl(character.sprite)),
+      travelTo: (to, spawn) => travel({ to, spawn }),
     };
   },
 });
@@ -154,7 +155,7 @@ function visitSongStone(stone) {
 // Walking into an exit leads to the next area. The entrance becomes the place to come
 // back to after a defeat, and the game is saved.
 function travel(exit) {
-  world.travel(exit, player)?.then((cell) => {
+  return world.travel(exit, player)?.then((cell) => {
     area = world.area;
     saveSpot = cell;
     if (!saveGame()) toast.show(texts.save.failed, 'warn');
@@ -245,15 +246,9 @@ function play(dt) {
     const message = hotkeys.use(i, { inventory, spellbook, player, numbers, magic });
     if (message) toast.show(message, 'warn');
   }
-  const closeMenu = () => (menu = null);
-  if (alive && wasPressed('KeyR')) {
-    menu = openRingMenu({ inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, onClose: closeMenu });
-  } else if (alive && wasPressed('KeyI')) {
-    menu = openInventoryWindow({ inventory, spellbook, player, numbers, onClose: closeMenu });
-  } else if (wasPressed('Escape')) {
-    const onOptions = () => (menu = openOptionsWindow({ onClose: closeMenu }));
-    menu = openPauseMenu({ entries: quests.entries(), secrets: world.secrets.summary(), onClose: closeMenu, onOptions });
-  }
+  const setMenu = (open) => (menu = open);
+  const opened = openMenuByKey({ alive, inventory, spellbook, hotkeys, player, numbers, camera: rig.camera, quests, secrets: world.secrets, setMenu });
+  if (opened) menu = opened;
   prompt.update(area.npcs.isTalking() || menu ? null : target?.position, rig.camera);
 }
 
@@ -264,6 +259,10 @@ renderer.setAnimationLoop((timestamp) => {
   timer.update(timestamp);
   const dt = Math.min(timer.getDelta(), 0.1);
   const time = timer.getElapsed();
+  if (flight.isActive()) {
+    flight.update(dt); // the dragon flight draws its own world
+    return endFrame();
+  }
   area = world.area; // the area may have been built anew (exits, cutscenes)
   area.water.userData.update(dt, time);
   effects.update(dt);
@@ -290,6 +289,10 @@ renderer.setAnimationLoop((timestamp) => {
   }
   numbers.update(dt, rig.camera);
   world.render(rig.camera, dt);
+  endFrame();
+});
+
+function endFrame() {
   endInputFrame();
   endMouseFrame();
-});
+}

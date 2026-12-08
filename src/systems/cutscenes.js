@@ -31,8 +31,10 @@ const WALK_TIMEOUT = 8; // seconds: nobody gets stuck forever behind a wall
 //   { "greyWave": [x, z], "time": 3 }            the fog takes the colour away
 //   { "take": "<item>" }                         takes an item out of the bag (e.g. the egg)
 //   { "burst": "spark" | "smoke" | "light", "at": "hero" | "<npc>" | [x, z] }  a short effect
+//   { "flight": true }                           the dragon flight; goes on once it is over
+//   { "goto": "<map>", "spawn": "<spawn point>" } travel to another area (and save there)
 // Actors: "hero", a companion once he is there ("fipp", "aurin") or a villager of the area.
-// context() -> { area, player, companions, effects, hero: { name, portraitUrl }, reloadArea(), fogWave() }.
+// context() -> { area, player, companions, effects, startFlight(), travelTo(), hero: { name, portraitUrl }, reloadArea(), fogWave() }.
 export function createCutscenes({ dialogBox, toast, context }) {
   let playing = false;
   let cameraTarget = null; // null: the camera follows the hero
@@ -96,6 +98,11 @@ export function createCutscenes({ dialogBox, toast, context }) {
     if (step.greyWave) await ctx.fogWave(step.greyWave, true, step.time ?? 3);
     if (step.giveSpell) hooks.giveSpell?.(step.giveSpell);
     if (step.startQuest) hooks.startQuest?.(step.startQuest);
+    if (step.flight) await ctx.startFlight();
+    if (step.goto) {
+      await ctx.travelTo(step.goto, step.spawn);
+      ctx.area = context().area;
+    }
     if (step.reloadArea) {
       await ctx.reloadArea(Array.isArray(step.reloadArea) ? step.reloadArea : null);
       ctx.area = context().area; // villagers of the new build

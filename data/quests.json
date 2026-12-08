@@ -68,5 +68,23 @@
       }
     ],
     "doneText": "Aurin ist geschlüpft, und der zweite Liedstein singt wieder."
+  },
+  "akt3": {
+    "title": "Die Stille Zitadelle",
+    "steps": [
+      {
+        "text": "Geh mit Aurin zum Liedstein beim Reiterturm.",
+        "doneWhen": "aurin_gewachsen"
+      },
+      {
+        "text": "Flieg mit Aurin durch den Sturm zur Stillen Zitadelle.",
+        "doneWhen": "sturmflug_geschafft"
+      },
+      {
+        "text": "Finde einen Weg in die Zitadelle.",
+        "doneWhen": "zitadelle_offen"
+      }
+    ],
+    "doneText": "Du bist in der Stillen Zitadelle."
   }
 }

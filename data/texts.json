@@ -61,6 +61,12 @@
     "dragonOnly": "Das geht nur im Drachenflug.",
     "manaCost": "{n} Mana"
   },
+  "flight": {
+    "hint": "WASD: ausweichen   Maus: zielen   Linke Maustaste (gedrückt halten): Drachenfeuer",
+    "section": "Abschnitt {n} von {total}",
+    "fall": "Aurin fängt sich wieder. Noch einmal!",
+    "hit": "Autsch! Pass auf, Aurin!"
+  },
   "levelLabel": "Stufe",
   "hud": {
     "noneLeft": "Davon hast du keine mehr.",

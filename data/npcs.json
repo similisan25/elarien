@@ -56,6 +56,8 @@
     "sprite": "Dragon",
     "folder": "Monster",
     "joinFlag": "aurin_geschluepft",
+    "grownFlag": "aurin_gewachsen",
+    "grownSize": 1.8,
     "followDistance": 2.1,
     "side": 0.8,
     "float": 0

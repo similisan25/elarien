@@ -88,6 +88,9 @@ export function createCompanion({ scene, toast, id }) {
       companion.present = present;
       group.visible = present;
       if (!present || !grid) return;
+      // Aurin grows when she takes in a song (flag "grownFlag").
+      const size = data.grownFlag && hasFlag(data.grownFlag) ? data.grownSize : 1;
+      sprite.scale.set(size, size, 1);
       time += dt;
       watchIdle(dt, player, paused);
       let moving = false;

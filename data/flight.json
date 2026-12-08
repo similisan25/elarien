@@ -1,0 +1,14 @@
+{
+  "_info": "Drachenflug (design.md, Abschnitt 12). Aurin fliegt von selbst nach rechts. speed: Felder pro Sekunde. Jeder Abschnitt dauert 'seconds'; alle 'rockEvery' Sekunden kommt eine Felsnadel (unten, oben oder beides mit Lücke), alle 'enemyEvery' Sekunden ein Nebelwesen mit einem der 'patterns' (straight = gerade, wave = Wellen, swoop = stösst auf Aurin zu). 'seed' macht den Abschnitt bei jedem Versuch gleich. 3 Treffer, dann beginnt der Abschnitt neu.",
+  "speed": 9,
+  "lives": 3,
+  "hurtTime": 1.6,
+  "fire": { "cooldown": 0.22, "speed": 24, "range": 26, "damage": 1 },
+  "enemy": { "name": "Nebelwesen", "sprite": "Spirit", "tint": "#d8d0f0", "opacity": 0.8, "life": 2, "size": 1.7, "speed": 3.5 },
+  "sections": [
+    { "name": "Die Felsnadeln", "seconds": 38, "seed": 11, "rockEvery": 3.0, "enemyEvery": 5.5, "patterns": ["straight"], "rain": false },
+    { "name": "Der Sturm", "seconds": 44, "seed": 23, "rockEvery": 2.2, "enemyEvery": 3.4, "patterns": ["straight", "wave"], "rain": true },
+    { "name": "Die Nebelschwärme", "seconds": 44, "seed": 37, "rockEvery": 2.9, "enemyEvery": 1.9, "patterns": ["wave", "swoop"], "rain": true },
+    { "name": "Vor der Stillen Zitadelle", "seconds": 40, "seed": 41, "rockEvery": 1.9, "enemyEvery": 2.5, "patterns": ["straight", "wave", "swoop"], "rain": true, "castle": true }
+  ]
+}

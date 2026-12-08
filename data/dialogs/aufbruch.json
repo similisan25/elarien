@@ -1,0 +1,15 @@
+[
+  {
+    "id": "aufbruch_frage",
+    "speaker": "Fipp",
+    "lines": [
+      {
+        "text": "Bereit? Aurin fliegt mit dir durch den Sturm zur Stillen Zitadelle. Zurück geht es dann nicht so schnell.",
+        "choices": [
+          { "text": "Los, Aurin, flieg!", "setFlag": "flug_los" },
+          { "text": "Noch nicht." }
+        ]
+      }
+    ]
+  }
+]
