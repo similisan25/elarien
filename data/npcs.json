@@ -15,8 +15,10 @@
     "name": "Mira",
     "sprite": "Villager3",
     "dialogs": [
+      "mira_laternen_belohnung",
       "mira_morgen",
       "mira_laternen_fertig",
+      "mira_laternen_unterwegs",
       "mira_laternen"
     ]
   },

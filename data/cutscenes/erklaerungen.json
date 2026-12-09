@@ -16,5 +16,15 @@
       { "say": "(Unten ist etwas eingeritzt: «Fünf Wächter für den goldenen Drachen. Wer sie alle findet, dem leuchtet sie.»)", "who": "hero" },
       { "say": "(Fünf Stück also. Die anderen sind bestimmt gut versteckt. Ich halte die Augen offen.)", "who": "hero" }
     ]
+  },
+  {
+    "id": "laterne_aufstellen",
+    "steps": [
+      { "say": "(So, die Laterne kommt hierhin. Ein bisschen gerade rücken … fertig!)", "who": "hero" },
+      { "sound": "quest" },
+      { "reloadArea": true },
+      { "if": { "flag": ["laterne_1", "laterne_2", "laterne_3"] }, "setFlag": "laternen_aufgestellt" },
+      { "if": { "flag": "laternen_aufgestellt" }, "say": "(Alle drei stehen. Das sieht schön aus! Jetzt schnell zu Mira.)", "who": "hero" }
+    ]
   }
 ]

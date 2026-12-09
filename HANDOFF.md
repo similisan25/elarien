@@ -217,6 +217,7 @@ Projekt-Wurzel:
   - Falls Simon den Hänger wieder sieht: fragen, was genau passiert (Box sichtbar? Figur bewegt sich? Musik läuft?).
 - **Erste Begegnung erklären:** `interactions.js` kennt eine Liste `examine` (Dinge, Flag, Cutscene): Beim ersten E an einem Liedstein läuft `liedstein_erklaerung`. Gegenstände mit `firstCutscene` in `data/items.json` spielen beim ersten Erhalt eine Cutscene (Drachenstatue). Texte in `data/cutscenes/erklaerungen.json`.
 - **Dorfleute:** Neue NPCs in `data/npcs.json`, Dialoge in `data/dialogs/dorfleute.json`: Elsi (Geschichte) und Tobi (Ringmenü) im Dorf, Beni und Holzfällerin Greta im Flüsterwald, Anne-Sophie und Pilger Anselm im Nebelmoor.
+- **Laternen und Miras Aufgabe:** Deko `laterne` und `laternenkorb` (Bild `TilesetElement.png`, Sheet `element`). Neue Kartenobjekte der Klasse `spot` (Eigenschaften `flag`/`notFlag`, `setFlag`, `cutscene`): E an einem offenen Platz setzt das Flag und spielt die Cutscene (`laterne_aufstellen`, baut das Gebiet neu, damit die Laterne erscheint). Offene Plätze blockieren den Weg (`radius`). Aufgabe `laternen` in `data/quests.json`; Mira belohnt mit Kirschblütenblatt und 2 Heilelixieren (`mira_laternen_belohnung`).
 - **NPCs während Dialogen:** Andere NPCs laufen während eines Dialogs weiter, Gegner und Spieler sind pausiert. Bewusst so gelassen; bei Bedarf in `src/main.js` ändern.
 
 ## 7. Nützliche Befehle
