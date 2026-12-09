@@ -542,10 +542,10 @@
     {
      "type": "trigger",
      "name": "aufbruch",
-     "x": 272,
-     "y": 112,
-     "width": 80,
-     "height": 32,
+     "x": 256,
+     "y": 48,
+     "width": 112,
+     "height": 112,
      "properties": [
       {
        "name": "cutscene",
