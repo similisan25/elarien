@@ -15,7 +15,7 @@ export function createNpc({ id, data, spawn, grid }) {
   // Animals (data.animal) have a small sheet of a few frames instead of a character sheet.
   const animator = data.animal
     ? createStripAnimator(characterSheetUrl(data.animal, 'Animal', data.sheet), data.frames)
-    : createSpriteAnimator(characterSheetUrl(data.sprite));
+    : createSpriteAnimator(characterSheetUrl(data.sprite), data.rows ?? 7);
   const sprite = createBillboard(animator.texture);
   // Ghostly figures (e.g. the Grey Lady): pale colour, half see-through.
   if (data.tint) sprite.material.color.set(data.tint);
