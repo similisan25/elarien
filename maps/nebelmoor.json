@@ -613,6 +613,44 @@
     },
     {
      "type": "npc",
+     "name": "anne_sophie",
+     "x": 264,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "path",
+       "type": "string",
+       "value": "16,21 24,21"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 39
+    },
+    {
+     "type": "npc",
+     "name": "anselm",
+     "x": 168,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "path",
+       "type": "string",
+       "value": "9,9 12,9"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 40
+    },
+    {
+     "type": "npc",
      "name": "graue_dame",
      "x": 232,
      "y": 296,
@@ -633,7 +671,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 39
+     "id": 41
     },
     {
      "type": "enemy",
@@ -645,7 +683,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 40
+     "id": 42
     },
     {
      "type": "enemy",
@@ -657,7 +695,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 41
+     "id": 43
     },
     {
      "type": "enemy",
@@ -669,7 +707,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 42
+     "id": 44
     },
     {
      "type": "enemy",
@@ -681,7 +719,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 43
+     "id": 45
     },
     {
      "type": "enemy",
@@ -693,7 +731,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 44
+     "id": 46
     },
     {
      "type": "enemy",
@@ -705,7 +743,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 45
+     "id": 47
     },
     {
      "type": "enemy",
@@ -717,7 +755,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 46
+     "id": 48
     },
     {
      "type": "enemy",
@@ -729,7 +767,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 47
+     "id": 49
     },
     {
      "type": "enemy",
@@ -741,7 +779,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 48
+     "id": 50
     },
     {
      "type": "trigger",
@@ -764,7 +802,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 49
+     "id": 51
     },
     {
      "type": "trigger",
@@ -787,7 +825,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 50
+     "id": 52
     },
     {
      "type": "exit",
@@ -810,7 +848,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 51
+     "id": 53
     },
     {
      "type": "exit",
@@ -843,11 +881,11 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 52
+     "id": 54
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 53
+ "nextobjectid": 55
 }

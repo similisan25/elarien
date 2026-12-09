@@ -1,0 +1,109 @@
+[
+  {
+    "id": "elsi_geschichte",
+    "speaker": "Grossmutter Elsi",
+    "lines": [
+      { "text": "Komm, setz dich zu mir. Am Laternenfest erzählt man die alte Geschichte. Willst du sie hören?",
+        "choices": [{ "text": "Ja, erzähl!" }, { "text": "Vielleicht später.", "next": "elsi_spaeter" }] },
+      { "text": "Man sagt, Elarien wurde einst gesungen. Berge, Flüsse, jedes Blatt: alles aus einem einzigen grossen Lied, dem Weltgesang." },
+      { "text": "Dieses Lied lebt noch heute in den Liedsteinen. Einer steht gleich dort oben, bei Meister Odran." },
+      { "text": "Früher hüteten Drachen und ihre Reiter die Liedsteine. Sie flogen von Stein zu Stein und sangen mit ihnen, damit das Lied nie leiser wird." },
+      { "text": "Doch vor hundert Jahren starb Velra, die letzte Drachin. Ihr Reiter verschwand, und mit ihm verstummten die Steine, einer nach dem anderen." },
+      { "text": "Seither kriecht jedes Jahr ein grauer Nebel näher. Was er berührt, verliert seine Farbe. Und die Menschen vergessen: Namen, Lieder, einander." },
+      { "text": "Darum zünden wir heute die Laternen an. Damit wir nicht vergessen." },
+      { "text": "Ach, hör nicht auf eine alte Frau. Geniess das Fest, Kind!" }
+    ]
+  },
+  {
+    "id": "elsi_spaeter",
+    "speaker": "Grossmutter Elsi",
+    "lines": [{ "text": "Die Geschichte läuft nicht weg. Sie ist schon hundert Jahre alt, ein paar Stunden mehr schaden ihr nicht." }]
+  },
+  {
+    "id": "elsi_nebel",
+    "speaker": "Grossmutter Elsi",
+    "condition": { "flag": "prolog_morgen" },
+    "lines": [
+      { "text": "Ich wollte dir doch etwas erzählen … von Drachen? Oder von Steinen? Es ist weg. Wie ausgewischt." },
+      { "text": "Der Nebel war heute Nacht im Dorf, nicht wahr? Alles ist so grau." },
+      { "text": "Wenn die Liedsteine wieder singen, kommt vielleicht auch meine Geschichte zurück. Hilfst du ihnen?" }
+    ]
+  },
+  {
+    "id": "elsi_ende",
+    "speaker": "Grossmutter Elsi",
+    "condition": { "flag": "spiel_beendet" },
+    "lines": [
+      { "text": "Meine Geschichte ist wieder da! Und ich habe ihr ein neues Ende gegeben." },
+      { "text": "Ein Kind aus Brunnwald und eine goldene Drachin brachten den Weltgesang zurück. Und der letzte Reiter erinnerte sich an seine Liebe." },
+      { "text": "Gefällt es dir? Ich erzähle es nächstes Jahr am Laternenfest. Dann bist du der Ehrengast." }
+    ]
+  },
+  {
+    "id": "tobi_ring",
+    "speaker": "Tobi",
+    "lines": [
+      { "text": "Hallo! Weisst du schon, wie das Ringmenü geht? Ich erklär's dir!" },
+      { "text": "Drück R. Dann erscheinen Ringe rund um dich: einer für Gegenstände, einer für Zauber und einer für Waffen." },
+      { "text": "Mit A und D oder dem Mausrad drehst du den Ring. Mit W und S wechselst du zum nächsten Ring." },
+      { "text": "Mit E benutzt du, was ausgewählt ist: einen Trank trinken, einen Zauber wählen oder die Waffe wechseln." },
+      { "text": "Und der Trick: Drück im Ring eine Zahl von 1 bis 4. Dann liegt das Ding auf dieser Schnelltaste, und du musst den Ring gar nicht mehr öffnen." },
+      { "text": "Mit R machst du den Ring wieder zu. Solange er offen ist, wartet das Spiel. Keine Angst!" }
+    ]
+  },
+  {
+    "id": "tobi_ende",
+    "speaker": "Tobi",
+    "condition": { "flag": "spiel_beendet" },
+    "lines": [
+      { "text": "Hast du wirklich einen Drachen? Einen echten?" },
+      { "text": "Darf ich sie streicheln? … Sie ist ganz warm! Und sie schnurrt. Drachen schnurren!" }
+    ]
+  },
+  {
+    "id": "beni_wandern",
+    "speaker": "Beni",
+    "lines": [{ "text": "Ist es nicht ein schöner Tag zum Wandern?" }]
+  },
+  {
+    "id": "greta_nebel",
+    "speaker": "Holzfällerin Greta",
+    "lines": [
+      { "text": "Siehst du, wie grau die Blätter hier sind? Der Nebel hat den Wald erwischt." },
+      { "text": "Meine Axt finde ich jeden Morgen an einem anderen Ort. Oder vergesse ich, wo ich sie hinlege?" },
+      { "text": "Im Schrein im Osten steht ein Liedstein. Er singt nicht mehr. Seitdem ist es hier so still." }
+    ]
+  },
+  {
+    "id": "greta_frei",
+    "speaker": "Holzfällerin Greta",
+    "condition": { "flag": "liedstein1_befreit" },
+    "lines": [
+      { "text": "Hörst du? Der Wald singt wieder! Die Blätter sind grün." },
+      { "text": "Und meine Axt lag heute genau da, wo ich sie hingelegt habe. Ein Wunder!" }
+    ]
+  },
+  {
+    "id": "anne_sophie_bett",
+    "speaker": "Anne-Sophie",
+    "lines": [{ "text": "Solltest du um diese Zeit nicht im Bett sein?" }]
+  },
+  {
+    "id": "anselm_turm",
+    "speaker": "Pilger Anselm",
+    "lines": [
+      { "text": "Ich pilgere zum alten Reiterturm im Osten. Dort lebten einst die Drachenreiter." },
+      { "text": "Man erzählt, der letzte Reiter sei nach Velras Tod nach Norden geflogen, zu einer dunklen Burg über dem Wasser. Seither hat ihn niemand gesehen." },
+      { "text": "Manche sagen, der Nebel komme von dort. Aber das sind nur Geschichten … oder?" }
+    ]
+  },
+  {
+    "id": "anselm_frei",
+    "speaker": "Pilger Anselm",
+    "condition": { "flag": "liedstein2_befreit" },
+    "lines": [
+      { "text": "Der Turm singt wieder! Ich habe es bis hierher gehört." },
+      { "text": "Hundert Jahre zu spät bin ich gekommen. Und doch genau zur rechten Zeit." }
+    ]
+  }
+]

@@ -715,6 +715,37 @@
      "id": 45
     },
     {
+     "type": "npc",
+     "name": "beni",
+     "x": 216,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "path",
+       "type": "string",
+       "value": "13,12 17,12 17,13 13,13"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 46
+    },
+    {
+     "type": "npc",
+     "name": "greta",
+     "x": 552,
+     "y": 184,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 47
+    },
+    {
      "type": "enemy",
      "name": "pilzling",
      "x": 136,
@@ -724,7 +755,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 46
+     "id": 48
     },
     {
      "type": "enemy",
@@ -736,7 +767,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 47
+     "id": 49
     },
     {
      "type": "enemy",
@@ -748,7 +779,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 48
+     "id": 50
     },
     {
      "type": "enemy",
@@ -760,7 +791,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 49
+     "id": 51
     },
     {
      "type": "enemy",
@@ -772,7 +803,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 50
+     "id": 52
     },
     {
      "type": "enemy",
@@ -784,7 +815,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 51
+     "id": 53
     },
     {
      "type": "enemy",
@@ -796,7 +827,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 52
+     "id": 54
     },
     {
      "type": "enemy",
@@ -808,7 +839,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 53
+     "id": 55
     },
     {
      "type": "enemy",
@@ -820,7 +851,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 54
+     "id": 56
     },
     {
      "type": "trigger",
@@ -843,7 +874,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 55
+     "id": 57
     },
     {
      "type": "exit",
@@ -866,7 +897,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 56
+     "id": 58
     },
     {
      "type": "exit",
@@ -899,7 +930,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 57
+     "id": 59
     },
     {
      "type": "spawn",
@@ -911,7 +942,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 58
+     "id": 60
     },
     {
      "type": "exit",
@@ -944,11 +975,11 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 59
+     "id": 61
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 60
+ "nextobjectid": 62
 }

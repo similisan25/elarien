@@ -107,5 +107,35 @@
     "sprite": "Knight",
     "tint": "#c8c0e0",
     "dialogs": []
+  },
+  "elsi": {
+    "name": "Grossmutter Elsi",
+    "sprite": "OldWoman",
+    "dialogs": ["elsi_ende", "elsi_nebel", "elsi_geschichte"]
+  },
+  "tobi": {
+    "name": "Tobi",
+    "sprite": "Child",
+    "dialogs": ["tobi_ende", "tobi_ring"]
+  },
+  "beni": {
+    "name": "Beni",
+    "sprite": "Villager6",
+    "dialogs": ["beni_wandern"]
+  },
+  "greta": {
+    "name": "Holzfällerin Greta",
+    "sprite": "Cavegirl",
+    "dialogs": ["greta_frei", "greta_nebel"]
+  },
+  "anne_sophie": {
+    "name": "Anne-Sophie",
+    "sprite": "Princess",
+    "dialogs": ["anne_sophie_bett"]
+  },
+  "anselm": {
+    "name": "Pilger Anselm",
+    "sprite": "OldMan3",
+    "dialogs": ["anselm_frei", "anselm_turm"]
   }
 }

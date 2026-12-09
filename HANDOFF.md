@@ -1,4 +1,4 @@
-# HANDOFF – Elarien (Stand 2026-12-08, Schritt 19)
+# HANDOFF – Elarien (Stand 2026-12-09, nach Schritt 19: Dorfleute und Erklärungen)
 
 Übergabe für eine neue Claude-Code-Sitzung. Zuerst `CLAUDE.md` lesen (Projektregeln), dann diese Datei.
 
@@ -210,6 +210,13 @@ Projekt-Wurzel:
   - Die Dialog-Ebene deckt den ganzen Bildschirm ab, damit Klicks nicht als Schwerthieb ankommen.
 - **Screenshots/Tests:** Kein Test-Framework im Projekt. Geprüft wird mit `npm run build` plus Playwright-Skripten im Scratchpad. Chromium mit `--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader`; Software-Rendering liefert nur ca. 20 fps, das ist normal.
 - **Asset-Pack-Ordner:** `Actor/Character/…` und `Actor/Monster/…` (nicht «Characters»). `Ui/Theme/Theme Wood/` enthält ein Leerzeichen, in CSS-URLs in Anführungszeichen setzen.
+- **Hänger nach Fipps Befreiung (Simon, 2026-12-09):** Liess sich mit Playwright nicht nachstellen (mehrere Wege, Tasten, Klicks). Darum drei Sicherheitsnetze:
+  - `npcManager.talk` beendet das Gespräch im `finally`, auch wenn der Dialog oder eine davon gestartete Cutscene einen Fehler wirft. Vorher blieb `talking` gesetzt und das Spiel für immer pausiert.
+  - `cutscenes.play` überspringt einen fehlerhaften Schritt (mit `console.error`) statt abzubrechen.
+  - `dialogBox.close()` beendet eine Zeile, die noch auf einen Tastendruck wartet, damit nie eine unsichtbare Box das Spiel blockiert.
+  - Falls Simon den Hänger wieder sieht: fragen, was genau passiert (Box sichtbar? Figur bewegt sich? Musik läuft?).
+- **Erste Begegnung erklären:** `interactions.js` kennt eine Liste `examine` (Dinge, Flag, Cutscene): Beim ersten E an einem Liedstein läuft `liedstein_erklaerung`. Gegenstände mit `firstCutscene` in `data/items.json` spielen beim ersten Erhalt eine Cutscene (Drachenstatue). Texte in `data/cutscenes/erklaerungen.json`.
+- **Dorfleute:** Neue NPCs in `data/npcs.json`, Dialoge in `data/dialogs/dorfleute.json`: Elsi (Geschichte) und Tobi (Ringmenü) im Dorf, Beni und Holzfällerin Greta im Flüsterwald, Anne-Sophie und Pilger Anselm im Nebelmoor.
 - **NPCs während Dialogen:** Andere NPCs laufen während eines Dialogs weiter, Gegner und Spieler sind pausiert. Bewusst so gelassen; bei Bedarf in `src/main.js` ändern.
 
 ## 7. Nützliche Befehle

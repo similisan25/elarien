@@ -18,6 +18,7 @@ export function createDialogBox() {
   const layer = el('div', { className: 'dialog-layer' }, box);
 
   let open = false;
+  let pending = null; // ends the line that is waiting for a key (see close)
 
   function say(speaker, portraitUrl, message, choices) {
     if (!open) {
@@ -35,6 +36,7 @@ export function createDialogBox() {
       let shown = 0;
       let blipped = 0; // a soft "voice" blip every few letters
       let typing = true;
+      let nav = null; // keyboard choice of answers
       const start = performance.now();
       const timer = setInterval(() => {
         shown = Math.min(message.length, Math.floor(((performance.now() - start) / 1000) * CHARS_PER_SECOND));
@@ -57,13 +59,10 @@ export function createDialogBox() {
       function showChoices() {
         const buttons = choices.map((c) => el('button', { className: 'dialog-choice', textContent: c }));
         choiceList.replaceChildren(...buttons);
-        const nav = createMenuNavigation(buttons, {
+        nav = createMenuNavigation(buttons, {
           keysPrev: ['KeyW', 'ArrowUp'],
           keysNext: ['KeyS', 'ArrowDown'],
-          onConfirm: (i) => {
-            nav.dispose();
-            done(i);
-          },
+          onConfirm: (i) => done(i),
         });
       }
 
@@ -80,12 +79,19 @@ export function createDialogBox() {
         if (!e.target.classList.contains('dialog-choice')) advance();
       }
       function done(result) {
+        if (pending !== done) return;
+        pending = null;
+        clearInterval(timer);
+        nav?.dispose();
         window.removeEventListener('keydown', onKey);
         layer.removeEventListener('click', onClick);
         resolve(result);
       }
+      pending?.(null); // a line still waiting is over
+      pending = done;
       // Wait one tick so the key that opened the dialog does not skip the first line.
       setTimeout(() => {
+        if (pending !== done) return; // already over (the box was closed)
         window.addEventListener('keydown', onKey);
         layer.addEventListener('click', onClick);
       }, 0);
@@ -95,6 +101,8 @@ export function createDialogBox() {
   return {
     say,
     close() {
+      // A line must never wait for a key while the box is hidden: that would freeze the game.
+      pending?.(null);
       layer.remove();
       open = false;
     },

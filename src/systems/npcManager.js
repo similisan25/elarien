@@ -37,10 +37,16 @@ export function createNpcManager({ scene, map, grid, dialogBox }) {
     talking = npc;
     npc.lookAt(player.position);
     player.lookAt(npc.position);
-    await runDialog(dialog, { box: dialogBox, characterId: player.characterId, portraitUrl: npc.portraitUrl });
-    dialogBox.close();
-    clearPressedKeys(); // the E that ended the dialog must not start it again
-    talking = null;
+    try {
+      await runDialog(dialog, { box: dialogBox, characterId: player.characterId, portraitUrl: npc.portraitUrl });
+    } catch (error) {
+      console.error(`Dialog with ${npc.id} failed`, error);
+    } finally {
+      // Whatever happened in the dialog (or a cutscene it started), the game must go on.
+      dialogBox.close();
+      clearPressedKeys(); // the E that ended the dialog must not start it again
+      talking = null;
+    }
   }
 
   return {
