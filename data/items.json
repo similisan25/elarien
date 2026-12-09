@@ -44,6 +44,7 @@
   "drachenstatue": {
     "name": "Drachenstatue",
     "description": "Eine kleine Figur aus Stein. Es gibt fünf davon.",
+    "firstCutscene": "drachenstatue_erklaerung",
     "icon": "Resource/GemPurple.png"
   },
   "steinei": {

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "liedstein_erklaerung",
+    "steps": [
+      { "say": "(Ein Liedstein. Er summt ganz leise, wie jemand, der ein Lied im Schlaf singt.)", "who": "hero" },
+      { "say": "(Meister Odran sagt, in jedem Liedstein lebt ein Stück vom Weltgesang. Dem Lied, aus dem Elarien gemacht ist.)", "who": "hero" },
+      { "say": "(Wenn ich ihn berühre, wird mir warm, und meine Kraft für Zauber ist wieder ganz voll.)", "who": "hero" },
+      { "say": "(Und er merkt sich, wie weit ich gekommen bin. Falls ich einmal falle, wache ich beim letzten Liedstein wieder auf.)", "who": "hero" },
+      { "say": "(Vielleicht singen irgendwo noch andere Steine. Oder sie sind verstummt und warten auf jemanden.)", "who": "hero" }
+    ]
+  },
+  {
+    "id": "drachenstatue_erklaerung",
+    "steps": [
+      { "say": "(Eine kleine Drachenstatue aus Stein. Sie sieht aus wie die Drachen aus den alten Geschichten.)", "who": "hero" },
+      { "say": "(Unten ist etwas eingeritzt: «Fünf Wächter für den goldenen Drachen. Wer sie alle findet, dem leuchtet sie.»)", "who": "hero" },
+      { "say": "(Fünf Stück also. Die anderen sind bestimmt gut versteckt. Ich halte die Augen offen.)", "who": "hero" }
+    ]
+  }
+]

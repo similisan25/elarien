@@ -53,7 +53,9 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
   // Song stones save the game and fill up mana (design.md, sections 6 and 14).
   const songStones = createSongStones({ scene: root, map, grid, onVisit });
   const windmills = createWindmills({ scene: root, map, grid, toast });
-  const interactions = createInteractions({ npcs, chests, others: songStones.list });
+  // The first song stone the hero looks at (E) gets a thought about what it does.
+  const examine = [{ things: songStones.list, flag: 'liedstein_erklaert', cutscene: 'liedstein_erklaerung' }];
+  const interactions = createInteractions({ npcs, chests, others: songStones.list, examine });
   scene.add(root);
 
   // Frees the terrain models on the graphics card and takes the area out of the scene.

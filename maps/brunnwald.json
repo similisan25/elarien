@@ -710,33 +710,18 @@
      "id": 44
     },
     {
-     "type": "enemy",
-     "name": "schemen",
-     "x": 152,
+     "type": "npc",
+     "name": "elsi",
+     "x": 360,
      "y": 264,
      "width": 0,
      "height": 0,
      "point": true,
      "properties": [
       {
-       "name": "flag",
-       "type": "string",
-       "value": "prolog_nacht"
-      },
-      {
        "name": "notFlag",
        "type": "string",
-       "value": "prolog_morgen"
-      },
-      {
-       "name": "respawn",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "group",
-       "type": "string",
-       "value": "nachtschemen"
+       "value": "nacht_laeuft"
       }
      ],
      "rotation": 0,
@@ -744,33 +729,18 @@
      "id": 45
     },
     {
-     "type": "enemy",
-     "name": "schemen",
-     "x": 376,
-     "y": 216,
+     "type": "npc",
+     "name": "tobi",
+     "x": 264,
+     "y": 232,
      "width": 0,
      "height": 0,
      "point": true,
      "properties": [
       {
-       "name": "flag",
-       "type": "string",
-       "value": "prolog_nacht"
-      },
-      {
        "name": "notFlag",
        "type": "string",
-       "value": "prolog_morgen"
-      },
-      {
-       "name": "respawn",
-       "type": "bool",
-       "value": false
-      },
-      {
-       "name": "group",
-       "type": "string",
-       "value": "nachtschemen"
+       "value": "nacht_laeuft"
       }
      ],
      "rotation": 0,
@@ -780,7 +750,7 @@
     {
      "type": "enemy",
      "name": "schemen",
-     "x": 488,
+     "x": 152,
      "y": 264,
      "width": 0,
      "height": 0,
@@ -814,7 +784,7 @@
     {
      "type": "enemy",
      "name": "schemen",
-     "x": 88,
+     "x": 376,
      "y": 216,
      "width": 0,
      "height": 0,
@@ -848,8 +818,8 @@
     {
      "type": "enemy",
      "name": "schemen",
-     "x": 440,
-     "y": 328,
+     "x": 488,
+     "y": 264,
      "width": 0,
      "height": 0,
      "point": true,
@@ -880,6 +850,74 @@
      "id": 49
     },
     {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 88,
+     "y": 216,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 50
+    },
+    {
+     "type": "enemy",
+     "name": "schemen",
+     "x": 440,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "prolog_nacht"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "prolog_morgen"
+      },
+      {
+       "name": "respawn",
+       "type": "bool",
+       "value": false
+      },
+      {
+       "name": "group",
+       "type": "string",
+       "value": "nachtschemen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 51
+    },
+    {
      "type": "trigger",
      "name": "prolog_start",
      "x": 64,
@@ -900,7 +938,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 50
+     "id": 52
     },
     {
      "type": "trigger",
@@ -928,7 +966,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 51
+     "id": 53
     },
     {
      "type": "exit",
@@ -961,7 +999,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 52
+     "id": 54
     },
     {
      "type": "exit",
@@ -994,11 +1032,11 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 53
+     "id": 55
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 54
+ "nextobjectid": 56
 }

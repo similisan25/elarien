@@ -3,6 +3,8 @@ import weapons from '../../data/weapons.json';
 import texts from '../../data/texts.json';
 import { fill } from '../ui/text.js';
 import { MAX_STACK } from './inventory.js';
+import { hasFlag, setFlag } from './flags.js';
+import { hooks } from './dialogRunner.js';
 
 const t = texts.pickup;
 
@@ -41,6 +43,12 @@ export function createRewards({ getInventory, toast }) {
     const name = items[gift.item].name;
     const fitted = inventory.add(gift.item, count);
     if (fitted > 0) toast.show(fill(fitted > 1 ? t.itemCount : t.item, { count: fitted, name }));
+    // Important things get a short thought the first time (items.json: firstCutscene).
+    const first = items[gift.item].firstCutscene;
+    if (fitted > 0 && first && !hasFlag(first)) {
+      setFlag(first);
+      hooks.cutscene?.(first);
+    }
     if (fitted < count) toast.show(fill(t.full, { name }), 'warn');
     return fitted === count;
   }

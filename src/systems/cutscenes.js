@@ -123,7 +123,10 @@ export function createCutscenes({ dialogBox, toast, context }) {
     playing = true;
     const ctx = { ...context() };
     try {
-      for (const step of scene.steps) await runStep(step, ctx);
+      for (const step of scene.steps) {
+        // A broken step is skipped: the scene must never get stuck halfway.
+        await runStep(step, ctx).catch((error) => console.error(`Cutscene ${id} failed at`, step, error));
+      }
     } finally {
       dialogBox.close();
       ctx.player.stopWalking();
