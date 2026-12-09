@@ -111,11 +111,13 @@
   "elsi": {
     "name": "Grossmutter Elsi",
     "sprite": "OldWoman",
+    "rows": 2,
     "dialogs": ["elsi_ende", "elsi_nebel", "elsi_geschichte"]
   },
   "tobi": {
     "name": "Tobi",
     "sprite": "Child",
+    "rows": 2,
     "dialogs": ["tobi_ende", "tobi_ring"]
   },
   "beni": {
