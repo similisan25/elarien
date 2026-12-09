@@ -1,11 +1,12 @@
 import * as THREE from 'three';
 
 // Soft evening light: violet sky light from above, warm sun from the side with soft shadows.
-// night: dim blue moonlight instead. mood "moor": a violet sunset (Nebelmoor).
+// night: dim blue moonlight instead. mood "moor": a violet sunset (Nebelmoor), "indoor": inside a house.
 const MOODS = {
   day: { sky: ['#ffe6f2', '#5a3a7a', 1.5], sun: ['#ffd2a8', 2.0] },
   night: { sky: ['#7a8cff', '#1a1030', 0.7], sun: ['#9fb4ff', 0.9] },
   moor: { sky: ['#d8b0ff', '#3a1a5a', 1.35], sun: ['#ff9cc8', 1.7] },
+  indoor: { sky: ['#ffe2c0', '#4a2a1a', 1.6], sun: ['#ffc890', 1.6] }, // warm lamp light in a house
 };
 
 export function createLights(center, size, night = false, mood = null) {

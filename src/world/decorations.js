@@ -6,6 +6,7 @@ import natureUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/Tileset
 import houseUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetHouse.png';
 import templeUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetTemple.png';
 import elementUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/TilesetElement.png';
+import bedUrl from '../../assets/ninja-adventure/Backgrounds/Tilesets/tileset_bed.png';
 import eggUrl from '../../assets/ninja-adventure/Items/Food/SeedLargeWhite.png';
 import bookUrl from '../../assets/ninja-adventure/Items/Object/Book.png';
 import decorations from '../../data/decorations.json';
@@ -37,7 +38,8 @@ const SHEETS = {
   nature: { url: natureUrl, width: 384, height: 336 },
   house: { url: houseUrl, width: 528, height: 368 },
   temple: { url: templeUrl, width: 320, height: 240 }, // pillars, statues and gates of the citadel
-  element: { url: elementUrl, width: 256, height: 240 }, // small things such as the festival lanterns
+  element: { url: elementUrl, width: 256, height: 240 }, // small things: lanterns, furniture
+  bed: { url: bedUrl, width: 224, height: 192 }, // beds inside the houses
   egg: { url: eggUrl, width: 14, height: 13 }, // the humming stone egg of the prologue
   book: { url: bookUrl, width: 16, height: 16 }, // the diary in the tower
 };

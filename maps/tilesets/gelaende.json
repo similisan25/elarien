@@ -4,12 +4,12 @@
  "tiledversion": "1.11.0",
  "name": "gelaende",
  "image": "gelaende.png",
- "imagewidth": 208,
+ "imagewidth": 240,
  "imageheight": 16,
  "tilewidth": 16,
  "tileheight": 16,
- "tilecount": 13,
- "columns": 13,
+ "tilecount": 15,
+ "columns": 15,
  "margin": 0,
  "spacing": 0,
  "tiles": [
@@ -140,6 +140,26 @@
      "name": "level",
      "type": "int",
      "value": 9
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "properties": [
+    {
+     "name": "ground",
+     "type": "string",
+     "value": "f"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "properties": [
+    {
+     "name": "ground",
+     "type": "string",
+     "value": "m"
     }
    ]
   }

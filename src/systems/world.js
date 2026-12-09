@@ -32,7 +32,7 @@ export function createWorld({ renderer, scene, rig, areaOptions, toast, onArea }
     area?.dispose();
     area = createArea({ mapId, scene, ...areaOptions });
     nightTint.hidden = !area.night;
-    scene.background = area.map.dark ? caveDark : sky;
+    scene.background = area.map.dark || area.map.indoor ? caveDark : sky;
     if (!keepFog) fog.setGrey(area.fogged);
     onArea(area);
     return area;
