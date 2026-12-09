@@ -564,6 +564,306 @@
      "id": 35
     },
     {
+     "type": "deco",
+     "name": "laterne",
+     "x": 264,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 36
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 344,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 37
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 72,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 38
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 392,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 39
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 488,
+     "y": 200,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 40
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 440,
+     "y": 264,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 41
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 184,
+     "y": 248,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 42
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 232,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laterne_1"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 43
+    },
+    {
+     "type": "deco",
+     "name": "laternenkorb",
+     "x": 232,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_1"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 44
+    },
+    {
+     "type": "spot",
+     "name": "laterne_1",
+     "x": 232,
+     "y": 328,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laternen_auftrag"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_1"
+      },
+      {
+       "name": "setFlag",
+       "type": "string",
+       "value": "laterne_1"
+      },
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "laterne_aufstellen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 45
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 360,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laterne_2"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 46
+    },
+    {
+     "type": "deco",
+     "name": "laternenkorb",
+     "x": 360,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_2"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 47
+    },
+    {
+     "type": "spot",
+     "name": "laterne_2",
+     "x": 360,
+     "y": 344,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laternen_auftrag"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_2"
+      },
+      {
+       "name": "setFlag",
+       "type": "string",
+       "value": "laterne_2"
+      },
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "laterne_aufstellen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 48
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 328,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laterne_3"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 49
+    },
+    {
+     "type": "deco",
+     "name": "laternenkorb",
+     "x": 328,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_3"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 50
+    },
+    {
+     "type": "spot",
+     "name": "laterne_3",
+     "x": 328,
+     "y": 392,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "laternen_auftrag"
+      },
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "laterne_3"
+      },
+      {
+       "name": "setFlag",
+       "type": "string",
+       "value": "laterne_3"
+      },
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "laterne_aufstellen"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 51
+    },
+    {
      "type": "chest",
      "name": "brunnwald_truhe",
      "x": 536,
@@ -573,7 +873,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 36
+     "id": 52
     }
    ]
   },
@@ -597,7 +897,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 37
+     "id": 53
     },
     {
      "type": "spawn",
@@ -609,7 +909,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 38
+     "id": 54
     },
     {
      "type": "spawn",
@@ -621,7 +921,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 39
+     "id": 55
     },
     {
      "type": "npc",
@@ -633,7 +933,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 40
+     "id": 56
     },
     {
      "type": "spawn",
@@ -645,7 +945,7 @@
      "point": true,
      "rotation": 0,
      "visible": true,
-     "id": 41
+     "id": 57
     },
     {
      "type": "npc",
@@ -664,7 +964,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 42
+     "id": 58
     },
     {
      "type": "npc",
@@ -688,7 +988,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 43
+     "id": 59
     },
     {
      "type": "npc",
@@ -707,7 +1007,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 44
+     "id": 60
     },
     {
      "type": "npc",
@@ -726,7 +1026,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 45
+     "id": 61
     },
     {
      "type": "npc",
@@ -745,7 +1045,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 46
+     "id": 62
     },
     {
      "type": "enemy",
@@ -779,7 +1079,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 47
+     "id": 63
     },
     {
      "type": "enemy",
@@ -813,7 +1113,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 48
+     "id": 64
     },
     {
      "type": "enemy",
@@ -847,7 +1147,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 49
+     "id": 65
     },
     {
      "type": "enemy",
@@ -881,7 +1181,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 50
+     "id": 66
     },
     {
      "type": "enemy",
@@ -915,7 +1215,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 51
+     "id": 67
     },
     {
      "type": "trigger",
@@ -938,7 +1238,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 52
+     "id": 68
     },
     {
      "type": "trigger",
@@ -966,7 +1266,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 53
+     "id": 69
     },
     {
      "type": "exit",
@@ -999,7 +1299,7 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 54
+     "id": 70
     },
     {
      "type": "exit",
@@ -1032,11 +1332,11 @@
      ],
      "rotation": 0,
      "visible": true,
-     "id": 55
+     "id": 71
     }
    ]
   }
  ],
  "nextlayerid": 5,
- "nextobjectid": 56
+ "nextobjectid": 72
 }

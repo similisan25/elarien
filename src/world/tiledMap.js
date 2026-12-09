@@ -87,6 +87,7 @@ export function readTiledMap(json, id) {
     triggers: [],
     decorations: [],
     windmills: [],
+    spots: [],
   };
 
   const objects = json.layers.filter((l) => l.type === 'objectgroup').flatMap((l) => l.objects);
@@ -104,6 +105,8 @@ export function readTiledMap(json, id) {
     else if (kind === 'chest') map.chests.push({ id: o.name, x, z, ...when });
     else if (kind === 'songstone') map.songStones.push({ id: o.name, x, z, ...when });
     else if (kind === 'deco') map.decorations.push({ type: o.name, x, z, ...when });
+    // A place to use with E (e.g. where a lantern belongs): sets "setFlag", then plays "cutscene".
+    else if (kind === 'spot') map.spots.push({ id: o.name, x, z, ...when, setFlag: props.setFlag, cutscene: props.cutscene });
     else if (kind === 'windmill') {
       // Turns once a gust of wind hits it: sets the flag "setFlag" and shows "text".
       map.windmills.push({ id: o.name, x, z, setFlag: props.setFlag, text: props.text });

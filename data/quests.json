@@ -25,6 +25,20 @@
     ],
     "doneText": "Meister Odran hat dich vergessen. Bring das Ei zum Reiterturm."
   },
+  "laternen": {
+    "title": "Laternen für Mira",
+    "steps": [
+      {
+        "text": "Stell die drei Laternen an die leeren Plätze beim Teich.",
+        "doneWhen": "laternen_aufgestellt"
+      },
+      {
+        "text": "Sag Mira, dass alle Laternen stehen.",
+        "doneWhen": "laternen_geholfen"
+      }
+    ],
+    "doneText": "Der Teich ist bereit für das Laternenfest."
+  },
   "akt1": {
     "title": "Der Flüsterwald",
     "steps": [

@@ -31,7 +31,8 @@
         "choices": [
           {
             "text": "Klar, ich helfe dir.",
-            "setFlag": "laternen_geholfen",
+            "setFlag": "laternen_auftrag",
+            "startQuest": "laternen",
             "next": "mira_danke"
           },
           {
@@ -61,8 +62,30 @@
         "only": "simon"
       },
       {
+        "text": "Die drei Laternen liegen schon am Teich bereit. Stell sie einfach an die leeren Plätze."
+      },
+      {
         "text": "Heute Abend leuchtet ganz Brunnwald. Das wird wunderschön."
       }
+    ]
+  },
+  {
+    "id": "mira_laternen_unterwegs",
+    "speaker": "Mira",
+    "condition": { "flag": "laternen_auftrag", "notFlag": "laternen_geholfen" },
+    "lines": [
+      { "text": "Die Laternen liegen am Teich. Drei leere Plätze, drei Laternen. Du schaffst das!" }
+    ]
+  },
+  {
+    "id": "mira_laternen_belohnung",
+    "speaker": "Mira",
+    "condition": { "flag": "laternen_aufgestellt", "notFlag": "laternen_geholfen" },
+    "lines": [
+      { "text": "Alle drei Laternen stehen! Jetzt ist der Teich bereit für das Fest." },
+      { "text": "Hier, das ist für dich. Ein Kirschblütenblatt bringt Glück, sagt meine Grossmutter. Und zwei Heilelixiere, falls das Glück einmal nicht reicht." },
+      { "text": "Danke dir!", "give": { "item": "kirschbluetenblatt", "count": 1 } },
+      { "text": "Wir sehen uns heute Abend beim Fest!", "give": { "item": "heilelixier", "count": 2 }, "setFlag": "laternen_geholfen" }
     ]
   },
   {

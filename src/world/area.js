@@ -55,6 +55,11 @@ export function createArea({ mapId, scene, effects, rewards, toast, dialogBox, o
   const windmills = createWindmills({ scene: root, map, grid, toast });
   // The first song stone the hero looks at (E) gets a thought about what it does.
   const examine = [{ things: songStones.list, flag: 'liedstein_erklaert', cutscene: 'liedstein_erklaerung' }];
+  // Spots of the map (e.g. where Mira's lanterns belong): usable while their conditions hold.
+  for (const spot of map.spots ?? []) {
+    const position = new THREE.Vector3(spot.x + 0.5, grid.surfaceHeight(spot.x + 0.5, spot.z + 0.5), spot.z + 0.5);
+    examine.push({ things: [{ position, radius: 0.4 }], flag: spot.setFlag, cutscene: spot.cutscene, when: spot });
+  }
   const interactions = createInteractions({ npcs, chests, others: songStones.list, examine });
   scene.add(root);
 
