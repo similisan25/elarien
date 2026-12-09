@@ -1,6 +1,7 @@
 // Turns a map made with the Tiled editor (JSON export) into the game's map format.
 // Layers (design.md, section 10):
-//   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water)
+//   ground   – tile layer, each tile has the property "ground" (g = grass, p = path, w = water,
+//              f = stone floor in a house, m = wooden house wall)
 //   height   – tile layer, each tile has the property "level" (0-9, 0.5 world units each)
 //   objects  – object layer: chests, song stones, windmills, decorations (trees, houses, rocks)
 //   entities – object layer: start, spawn points, enemies, villagers, exits, triggers
@@ -65,6 +66,7 @@ export function readTiledMap(json, id) {
     nightEnd: propsOf(json).nightEnd ?? null,
     nightMusic: propsOf(json).nightMusic ?? null, // played instead of "music" at night
     dark: propsOf(json).dark === true, // always night light (caves)
+    indoor: propsOf(json).indoor === true, // inside a house: dark around the room, warm light
     mood: propsOf(json).mood ?? null, // light colour, e.g. "moor" (violet sunset)
     // In the fog of forgetting (grey) while the flag "fog" is set (or always, without it)
     // and "fogEnd" is not (e.g. until the song stone is freed).

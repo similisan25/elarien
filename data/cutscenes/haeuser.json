@@ -1,0 +1,28 @@
+[
+  {
+    "id": "zuhause_bett",
+    "steps": [
+      { "say": "(Mein Bett. Heute Nacht schlafe ich bestimmt kaum, so aufgeregt bin ich wegen des Fests.)", "who": "hero" },
+      { "say": "(Auf der Kommode liegt noch mein Kräuterbuch. Die Heilerin sagt, ich soll jeden Abend eine Seite lernen.)", "who": "hero", "only": "ana" },
+      { "say": "(Auf der Kommode liegt noch mein erster Nagel aus der Schmiede. Krumm, aber meiner.)", "who": "hero", "only": "simon" },
+      { "say": "(In der Truhe habe ich ein paar Sachen für Notfälle. Die nehme ich lieber mit.)", "who": "hero" }
+    ]
+  },
+  {
+    "id": "laternenwerkstatt",
+    "steps": [
+      { "say": "(Miras Werkstatt. Überall Papier, Leim und halb fertige Laternen.)", "who": "hero" },
+      { "say": "(Auf jede Laterne hat sie einen kleinen Drachen gemalt. Wie in Grossmutter Elsis Geschichten.)", "who": "hero" },
+      { "say": "(Sie hat bestimmt die halbe Nacht gebastelt. Kein Wunder, dass sie Hilfe braucht.)", "who": "hero" }
+    ]
+  },
+  {
+    "id": "odrans_buecher",
+    "steps": [
+      { "say": "(Meister Odrans Bücher. Die meisten sind uralt und riechen nach Staub.)", "who": "hero" },
+      { "say": "(Eines liegt offen da: «Jeder Liedstein singt eine Stimme des grossen Liedes. Verstummen sie alle, vergisst die Welt sich selbst.»)", "who": "hero" },
+      { "say": "(Daneben eine Zeichnung: ein Drache mit seinem Reiter. Darunter steht nur ein Name: Velra.)", "who": "hero" },
+      { "say": "(Velra … war das nicht die letzte Drachin? Ich sollte Meister Odran einmal danach fragen.)", "who": "hero" }
+    ]
+  }
+]

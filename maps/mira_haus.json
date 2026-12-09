@@ -1,0 +1,304 @@
+{
+ "type": "map",
+ "version": "1.10",
+ "tiledversion": "1.11.0",
+ "orientation": "orthogonal",
+ "renderorder": "right-down",
+ "infinite": false,
+ "width": 12,
+ "height": 8,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "properties": [
+  {
+   "name": "name",
+   "type": "string",
+   "value": "Miras Haus"
+  },
+  {
+   "name": "music",
+   "type": "string",
+   "value": "dorf"
+  },
+  {
+   "name": "indoor",
+   "type": "bool",
+   "value": true
+  },
+  {
+   "name": "mood",
+   "type": "string",
+   "value": "indoor"
+  }
+ ],
+ "tilesets": [
+  {
+   "firstgid": 1,
+   "source": "tilesets/gelaende.json"
+  }
+ ],
+ "layers": [
+  {
+   "id": 1,
+   "name": "ground",
+   "type": "tilelayer",
+   "width": 12,
+   "height": 8,
+   "x": 0,
+   "y": 0,
+   "opacity": 1,
+   "visible": true,
+   "data": [
+15,15,15,15,15,15,15,15,15,15,15,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,14,14,14,14,14,14,14,14,14,14,15,
+15,15,15,15,15,14,15,15,15,15,15,15]
+  },
+  {
+   "id": 2,
+   "name": "height",
+   "type": "tilelayer",
+   "width": 12,
+   "height": 8,
+   "x": 0,
+   "y": 0,
+   "opacity": 0.5,
+   "visible": true,
+   "data": [
+9,9,9,9,9,9,9,9,9,9,9,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,5,5,5,5,5,5,5,5,5,5,9,
+9,6,6,6,6,5,6,6,6,6,6,9]
+  },
+  {
+   "id": 3,
+   "name": "objects",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "deco",
+     "name": "bett_gruen",
+     "x": 24,
+     "y": 24,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 1
+    },
+    {
+     "type": "deco",
+     "name": "bett_blau",
+     "x": 40,
+     "y": 24,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 2
+    },
+    {
+     "type": "deco",
+     "name": "regal",
+     "x": 72,
+     "y": 24,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 3
+    },
+    {
+     "type": "deco",
+     "name": "pflanze",
+     "x": 168,
+     "y": 24,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 4
+    },
+    {
+     "type": "deco",
+     "name": "langer_tisch",
+     "x": 120,
+     "y": 56,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 5
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 104,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 6
+    },
+    {
+     "type": "deco",
+     "name": "laterne",
+     "x": 152,
+     "y": 40,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 7
+    },
+    {
+     "type": "deco",
+     "name": "laternenkorb",
+     "x": 152,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 8
+    },
+    {
+     "type": "deco",
+     "name": "laternenkorb",
+     "x": 168,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 9
+    },
+    {
+     "type": "deco",
+     "name": "stuhl",
+     "x": 120,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 10
+    },
+    {
+     "type": "deco",
+     "name": "topf",
+     "x": 24,
+     "y": 88,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 11
+    },
+    {
+     "type": "spot",
+     "name": "laternenwerkstatt",
+     "x": 120,
+     "y": 56,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "properties": [
+      {
+       "name": "notFlag",
+       "type": "string",
+       "value": "werkstatt_gesehen"
+      },
+      {
+       "name": "setFlag",
+       "type": "string",
+       "value": "werkstatt_gesehen"
+      },
+      {
+       "name": "cutscene",
+       "type": "string",
+       "value": "laternenwerkstatt"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 12
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "name": "entities",
+   "type": "objectgroup",
+   "draworder": "topdown",
+   "opacity": 1,
+   "visible": true,
+   "x": 0,
+   "y": 0,
+   "objects": [
+    {
+     "type": "spawn",
+     "name": "tuer",
+     "x": 88,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "id": 13
+    },
+    {
+     "type": "exit",
+     "name": "hinaus",
+     "x": 80,
+     "y": 120.0,
+     "width": 16,
+     "height": 8.0,
+     "properties": [
+      {
+       "name": "to",
+       "type": "string",
+       "value": "brunnwald"
+      },
+      {
+       "name": "spawn",
+       "type": "string",
+       "value": "mira_haus"
+      }
+     ],
+     "rotation": 0,
+     "visible": true,
+     "id": 14
+    }
+   ]
+  }
+ ],
+ "nextlayerid": 5,
+ "nextobjectid": 15
+}

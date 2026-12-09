@@ -1,4 +1,7 @@
 {
+  "zuhause_truhe": {
+    "contents": [{ "item": "heilelixier", "count": 2 }, { "silver": 10 }]
+  },
   "brunnwald_truhe": {
     "contents": [
       {
